@@ -446,6 +446,38 @@ body.compact .tb td,body.compact .tb th{padding:4px 8px;font-size:12px;line-heig
 .gate-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:15px}.gate-logo{height:38px;width:38px}
 .whol{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .lnk{background:none;border:0;padding:0;color:inherit;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;opacity:.85}.lnk:hover{opacity:1}
+
+.entb{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;font-size:10.5px;font-weight:600;letter-spacing:.2px;vertical-align:middle;line-height:1.5;background:#FFF1E6;color:#B4540A;border:1px solid #F7C9A0}
+.entb.EMD{background:#E8F0FE;color:#1D4FA8;border-color:#BCD0F5}
+:root[data-theme="dark"] .entb{background:#3A2A1B;color:#F2B27C;border-color:#5B4129}:root[data-theme="dark"] .entb.EMD{background:#1B2A44;color:#9DB9F2;border-color:#2F4A78}
+.entsw{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px}.entsw select{padding:4px 8px;border:1px solid var(--line2);border-radius:6px;background:var(--card,#fff);color:inherit}
+.gs-row{display:block;width:100%;text-align:left;padding:9px 10px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer}.gs-row:hover,.gs-row:focus{background:var(--chip);outline:none}
+.tabs .tabgrp{margin-left:14px;position:relative}.tabs .tabgrp::before{content:'';position:absolute;left:-8px;top:22%;bottom:22%;border-left:1px solid var(--line2)}
+
+/* ---- compact, consistent look (Comfortable spacing in the profile menu restores roomy sizes) ---- */
+.entseg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;margin-left:6px}.entseg button{border:0;background:var(--panel);color:inherit;font:inherit;font-size:12px;padding:5px 11px;cursor:pointer;border-right:1px solid var(--line2)}.entseg button:last-child{border-right:0}.entseg button.on{background:var(--accent);color:#fff;font-weight:600}.entseg button[data-ent=EMD].on{background:#1D4FA8}
+.entsw{gap:4px}.entsw .btn.sm{padding:4px 9px}
+.tipbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 12px;border:1px solid #F7C9A0;background:#FFF8F1;border-radius:10px;font-size:13px}.tipbar .tipi{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:12px}.tipbar .tipt{flex:1;min-width:200px}
+:root[data-theme="dark"] .tipbar{background:#2A2016;border-color:#5B4129}
+.qh{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:5px;border-radius:50%;border:1px solid var(--line2);color:var(--muted);font-size:10px;font-weight:700;cursor:help;vertical-align:middle}.qh:hover,.qh:focus{background:var(--accent);color:#fff;border-color:var(--accent);outline:none}
+.kpi.tile.emd{border-left-color:#1D4FA8}.trd{font-size:11px;color:var(--muted);margin-left:6px}.trd.ok{color:var(--ok)}.trd.bad{color:var(--late)}
+.ecb{height:7px;background:var(--panel2);border-radius:4px;margin:3px 0;overflow:hidden}.ecb i,.lg{display:block;height:100%;border-radius:4px}.ecb i.ENP,.lg.ENP,.mpair i.ENP{background:var(--accent)}.ecb i.EMD,.lg.EMD,.mpair i.EMD{background:#1D4FA8}
+.lgd .lg{display:inline-block;width:10px;height:10px;margin:0 4px 0 10px;vertical-align:middle}
+.ecb>i{display:block!important;height:7px!important}.mpair>i{display:block!important}
+.mbars{display:flex;gap:14px;align-items:flex-end;height:170px;padding-top:6px}.mcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;justify-content:flex-end}.mpair{display:flex;gap:4px;align-items:flex-end;height:120px;width:100%;justify-content:center}.mpair i{width:34%;max-width:28px;min-height:2px;border-radius:3px 3px 0 0}
+body:not(.roomy) .card{padding:14px;margin-bottom:12px;border-radius:10px}
+body:not(.roomy) .ph{margin-bottom:12px}
+body:not(.roomy) .ph h1{font-size:22px;margin:0 0 3px}
+body:not(.roomy) .ph p{font-size:13px;margin:0;line-height:1.45}
+body:not(.roomy) .kpis{gap:8px;margin-bottom:12px}
+body:not(.roomy) .kpi{border:1px solid var(--line);border-left:4px solid var(--muted);padding:8px 12px;border-radius:10px}
+body:not(.roomy) .kpi.late{border-left-color:var(--late)}body:not(.roomy) .kpi.ok{border-left-color:var(--ok)}body:not(.roomy) .kpi.acc{border-left-color:var(--accent)}
+body:not(.roomy) .kpi b{font-size:22px;line-height:1.2}body:not(.roomy) .kpi small{font-size:11.5px}
+body:not(.roomy) .tb td{padding:6px 10px}body:not(.roomy) .tb th{padding:7px 10px}
+body:not(.roomy) .tabs{gap:16px;margin-bottom:10px}
+.tb tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 60%,transparent)}.tb tr:hover td{background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+.tb th{position:sticky;top:0;z-index:1}
+@media(max-width:640px){.entsw .mu{display:none}.entseg button{padding:5px 8px}.tipbar{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -574,7 +606,9 @@ const TAB_BY_LABEL=Object.assign(Object.fromEntries(TABS.map(t=>[t.label,t.id]))
 const MS={Pickup:{plan:'PickupPlanned',act:'PickupActual',status:'Picked up',label:'Pickup'},ETD:{plan:'ETDPlanned',act:'ETDActual',status:'In transit',label:'ETD (departure)'},
  ETA:{plan:'ETA',act:'ETAActual',status:'Out for delivery',label:'ETA (arrival)'},Delivery:{plan:'',act:'DeliveredOn',status:'Delivered',label:'Delivery'}};
 const SEARCH_FIELDS=[['PONumber','PO number'],['InvoiceNumber','Invoice number'],['ItemNumber','Item number'],['HBL_HAWB_Tracking','Tracking number'],['ContainerNumber','Container number']];
-const BULK_COLS=['ShipmentGroup','Shipper','Consignee','Carrier','Mode','IncoTerm','Freight','MovementType','ShipmentType','NatureOfGoods','OriginCountry','OriginPort','DestinationCountry','DestinationPort','WarehouseDestination','PickupPlanned','ETDPlanned','ETA','ESTDelivery','NominatedOn','PickupActual','ETDActual','ETAActual','DeliveredOn','CurrentLocation','MBL_MAWB','HBL_HAWB_Tracking','ContainerType','Containers','ContainerNumber','ReeferSetPoint','Packages','WeightKg','Cbm','PONumber','InvoiceNumber','InvoiceDate','ItemNumber','ItemQty'];
+const ENTITIES=['Enphase','EMD'],ENT_CODE={Enphase:'ENP',EMD:'EMD'};let _entSkip=0;
+const entNorm=v=>{const s=String(v==null?'':v).trim().toLowerCase();return s==='enphase'||s==='enp'?'Enphase':s==='emd'?'EMD':''};
+const BULK_COLS=['Entity','ShipmentGroup','Shipper','Consignee','Carrier','Mode','IncoTerm','Freight','MovementType','ShipmentType','NatureOfGoods','OriginCountry','OriginPort','DestinationCountry','DestinationPort','WarehouseDestination','PickupPlanned','ETDPlanned','ETA','ESTDelivery','NominatedOn','PickupActual','ETDActual','ETAActual','DeliveredOn','CurrentLocation','MBL_MAWB','HBL_HAWB_Tracking','ContainerType','Containers','ContainerNumber','ReeferSetPoint','Packages','WeightKg','Cbm','PONumber','InvoiceNumber','InvoiceDate','ItemNumber','ItemQty'];
 const ICON={
  track:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
  request:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg>',
@@ -673,7 +707,7 @@ const can=id=>(S.access[S.role]||[]).includes(id);
 /* ---------- shipments derived from item lines ---------- */
 const carriersList=()=>uniq(visLines().map(l=>l.Carrier)).sort();
 const carrierEmail=c=>{const u=(S.users||[]).find(u=>u.Role==='Carrier Partner'&&u.Carrier===c);return u?u.UserEmail:'dispatch@'+c.toLowerCase().replace(/[^a-z0-9]+/g,'')+'.example'};
-function shipsAll(){const a=shipsAll0(),sc=partnerScope();return sc?a.filter(s=>sc.has(s.shipper,s.consignee)):a}
+function shipsAll(){let a=shipsAll0();if(!_entSkip&&S.ui&&S.ui.entF&&S.ui.entF!=='All')a=a.filter(s=>s.entity===S.ui.entF);const sc=partnerScope();return sc?a.filter(s=>sc.has(s.shipper,s.consignee)):a}
 function shipsAll0(){
   const m=new Map();
   S.lines.forEach(l=>{if(!m.has(l.ShipmentRef))m.set(l.ShipmentRef,[]);m.get(l.ShipmentRef).push(l)});
@@ -682,11 +716,11 @@ function shipsAll0(){
     return {ref,lines:ls,f,shipper:f.Shipper,consignee:f.Consignee,carrier:f.Carrier,mode:f.Mode,inco:f.IncoTerm,freight:f.Freight,status:f.CurrentStatus,
       nominated:(ls.find(l=>l.NominatedOn)||{}).NominatedOn||'',weight:sum('WeightKg'),packages:sum('Packages'),cbm:sum('Cbm'),
       due:f.ESTDelivery||f.ETA||'',dueRev:f.DeliveryRevised||'',dueL:f.DeliveryRevised||f.ESTDelivery||f.ETA||'',pos:uniq(ls.map(l=>l.PONumber)),containers:uniq(ls.map(l=>l.ContainerNumber)),
-      route:(f.OriginPort||'')+' to '+(f.DestinationPort||''),stype:(()=>{const t=uniq(ls.map(l=>l.ShipmentType));return t.length>1?'Mixed':(t[0]||f.ShipmentType||'')})(),types:uniq(ls.map(l=>l.ShipmentType)),nature:ls.some(l=>l.NatureOfGoods==='DG')?'DG':(f.NatureOfGoods||''),sample:f.Notes==='Sample history',cancelled:f.CurrentStatus==='Cancelled'};
+      route:(f.OriginPort||'')+' to '+(f.DestinationPort||''),stype:(()=>{const t=uniq(ls.map(l=>l.ShipmentType));return t.length>1?'Mixed':(t[0]||f.ShipmentType||'')})(),types:uniq(ls.map(l=>l.ShipmentType)),nature:ls.some(l=>l.NatureOfGoods==='DG')?'DG':(f.NatureOfGoods||''),sample:f.Notes==='Sample history',cancelled:f.CurrentStatus==='Cancelled',entity:ENTITIES.includes(f.Entity)?f.Entity:'Enphase'};
   });
 }
 function ships(){return shipsAll().filter(s=>!s.cancelled)}
-const getShip=ref=>shipsAll().find(s=>s.ref===ref);
+const getShip=ref=>{_entSkip++;try{let s=shipsAll().find(x=>x.ref===ref);if(!s&&S.prevIds){const nr=Object.keys(S.prevIds).find(k=>(S.prevIds[k]||[]).includes(ref));if(nr)s=shipsAll().find(x=>x.ref===nr)}return s}finally{_entSkip--}};
 const assignedTo=c=>ships().filter(sh=>sh.carrier===c&&(sh.nominated||sh.freight==='Shipper'));
 const myCarrier=()=>S.role==='Carrier Partner'?S.carrier:(S.ui.cu.carrier||carriersList()[0]||'');
 const stageIdx=sh=>Math.max(0,STAGES.indexOf(sh.status));
@@ -698,8 +732,11 @@ const msPlanL=(sh,k)=>{const r=msRevOf(sh,k);return r&&!msAct(sh,k)?r:msPlan(sh,
 const doneBy=(sh,k,D)=>{const a=msAct(sh,k);return !!a&&a<=D};
 const overdueAt=(sh,k,D)=>{const p=msPlanL(sh,k);return !sh.cancelled&&!!p&&p<D&&!doneBy(sh,k,D)};     // overdue: needs an update, uses the latest estimate
 const isLateNow=sh=>!sh.cancelled&&sh.status!=='Delivered'&&!!sh.due&&sh.due<S.today;                     // delayed: always the original planned date
-function nextRef(){
-  const [y,m]=S.today.split('-'),pre='YC-'+y.slice(2)+m+'-';
+function nextRef(ent){
+  const [y,m]=S.today.split('-');return nextRefFor(ENT_CODE[ent]||'ENP',y.slice(2)+m);
+}
+function nextRefFor(code,yymm){
+  const pre=code+'-'+yymm+'-';
   let mx=0;S.lines.forEach(l=>{const r=String(l.ShipmentRef);if(r.startsWith(pre)){const n=parseInt(r.slice(pre.length),10);if(n>mx)mx=n}});
   return pre+String(mx+1).padStart(4,'0');
 }
@@ -1005,7 +1042,7 @@ function parseCSV(t){
   return rows;
 }
 const csvCell=v=>{v=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(v)&&!/^[+-]?\d+([.,]\d+)?$/.test(v))v="'"+v;return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
-const toCSV=(cols,rows)=>[cols.join(',')].concat(rows.map(r=>cols.map(c=>csvCell(r[c])).join(','))).join('\n');
+const toCSV=(cols,rows)=>{[cols,rows]=entInj(cols,rows);return [cols.join(',')].concat(rows.map(r=>cols.map(c=>csvCell(r[c])).join(','))).join('\n')};
 function csvObjects(text){
   const rows=parseCSV(text);if(rows.length<2)return {err:'The file needs a header row and at least one data row.'};
   const hdr=rows[0].map(h=>h.trim());
@@ -1013,7 +1050,8 @@ function csvObjects(text){
 }
 function xlsxBook(sheets){
   const wb=XLSX.utils.book_new();
-  sheets.forEach(s=>{const aoa=[s.headers,...s.rows.map(r=>s.headers.map(h=>r[h]==null?'':r[h]))],ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=s.headers.map(h=>({wch:Math.min(48,Math.max(12,String(h).length+2))}));XLSX.utils.book_append_sheet(wb,ws,s.name)});
+  sheets=sheets.map(s=>{const a=entInj(s.headers,s.rows);return Object.assign({},s,{headers:a[0],rows:a[1]})});
+    sheets.forEach(s=>{const aoa=[s.headers,...s.rows.map(r=>s.headers.map(h=>r[h]==null?'':r[h]))],ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=s.headers.map(h=>({wch:Math.min(48,Math.max(12,String(h).length+2))}));XLSX.utils.book_append_sheet(wb,ws,s.name)});
   return wb;
 }
 function xlsxSave(name,sheets){
@@ -1845,7 +1883,7 @@ function whTableHTML(){
 }
 /* ========== edit shipments, update by upload, data quality ========== */
 const SH_FIELDS=[
- ['Shipper','Shipper','text',1],['Consignee','Consignee','text',1],['Carrier','Carrier','text',1],
+ ['Entity','Entity','list',1], ['Shipper','Shipper','text',1],['Consignee','Consignee','text',1],['Carrier','Carrier','text',1],
  ['Mode','Mode','list',1],['IncoTerm','Incoterm','list',1],['Freight','Freight paid by','list',1],
  ['ShipmentType','Shipment type','list',1],['NatureOfGoods','Nature of goods','list',1],
  ['OriginCountry','Origin country','text',1],['OriginPort','Origin port','text',1],
@@ -1857,7 +1895,7 @@ const SH_FIELDS=[
  ['PickupPlanned','Planned pickup','date',1,'plan'],['ETDPlanned','Planned ETD','date',0,'plan'],['ETA','Planned ETA','date',1,'plan'],['ESTDelivery','Planned delivery','date',0,'plan'],
  ['FreeDays','Free days after arrival','int',0],
  ['Notes','Notes','text',0]];
-const SH_LISTS={Mode:()=>MODES,ContainerType:()=>CTYPES,IncoTerm:()=>INCOS,Freight:()=>['Your Company','Shipper'],ShipmentType:()=>TYPES,NatureOfGoods:()=>NATURES};
+const SH_LISTS={Entity:()=>ENTITIES,Mode:()=>MODES,ContainerType:()=>CTYPES,IncoTerm:()=>INCOS,Freight:()=>['Your Company','Shipper'],ShipmentType:()=>TYPES,NatureOfGoods:()=>NATURES};
 const shF=k=>SH_FIELDS.find(f=>f[0]===k);
 const shHeader=sh=>{const o={};SH_FIELDS.forEach(([k,l,t,req,tag])=>{if(tag==='first'){const s=sh.lines.reduce((a,x)=>a+num(x[k]),0);o[k]=s>0?String(Math.round(s*1000)/1000):''}else o[k]=sh.lines[0][k]==null?'':String(sh.lines[0][k])});return o};
 const shConv=(f,v)=>{v=String(v==null?'':v).trim();return (f[2]==='num'||f[2]==='int'||f[2]==='temp')?(v===''?'':num(v)):v};
@@ -1955,7 +1993,7 @@ function editRender(){
   const grp=(title,keys,note)=>`<h3 class="sec">${title}</h3>${note?`<p class="hint" style="margin:0 0 8px">${note}</p>`:''}<div class="g3">${keys.map(k=>fld(shF(k))).join('')}</div>`;
   openModal(`<div class="mh"><div><h2>Edit ${esc(E.ref)}</h2><div class="mu">${esc(sh.route)}, ${esc(sh.status)}. Every change is recorded in the audit log.${sh.status==='Delivered'?' This shipment is delivered, so its carrier, mode, warehouse and planned dates are locked.':''}</div></div><button class="x" data-act="close" aria-label="Close">&times;</button></div>
   ${E.errs.length?`<div class="err" role="alert"><b>Please fix ${E.errs.length} thing${E.errs.length>1?'s':''} before saving</b><ul>${E.errs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
-  ${grp('Parties and goods',['Shipper','Consignee','Carrier','NatureOfGoods','Freight'])}
+  ${grp('Parties and goods',['Entity','Shipper','Consignee','Carrier','NatureOfGoods','Freight'])}
   ${grp('Route',['Mode','IncoTerm','OriginCountry','OriginPort','DestinationCountry','DestinationPort','WarehouseDestination'])}
   ${grp('Cargo',['Packages','WeightKg','Cbm','ContainerType','Containers','ContainerNumber','ReeferSetPoint','MBL_MAWB','FreeDays','Notes'])}
   ${grp('Planned dates',['PickupPlanned','ETDPlanned','ETA','ESTDelivery'],'Changing a planned date corrects the original plan that on-time figures are measured against. To move a date because of a delay, record a new estimate in Milestone Management instead.')}
@@ -2415,7 +2453,7 @@ function dvLocate(){
   navigator.geolocation.getCurrentPosition(p=>{document.getElementById('dv_loc').value=p.coords.latitude.toFixed(4)+', '+p.coords.longitude.toFixed(4);out.textContent='Location added'},()=>{out.textContent='Location is switched off. Type where you are.'},{timeout:8000});
 }
 /* ========== go live: storage, sign-in and roles, flows ========== */
-const PERSIST_KEYS=['today','lines','events','users','access','subs','quotes','invoices','remind','revisions','warehouses','slots','slotBlocks','whLog','whNotified','wh','utcTime','whFail','outbox','audit','settings','brand','views','reports','whSince','customRoles','accounts','docs','rg','rgs','redirects','remarks','msgs','msgReads'];
+const PERSIST_KEYS=['today','lines','events','users','access','subs','quotes','invoices','remind','revisions','warehouses','slots','slotBlocks','whLog','whNotified','wh','utcTime','whFail','outbox','audit','settings','brand','views','reports','whSince','customRoles','accounts','docs','rg','rgs','redirects','remarks','msgs','msgReads','prevIds'];
 const Store={key:'ect.state.v1',modeKey:'ect.mode',last:null,err:'',
   available(){try{localStorage.setItem('ect.test','1');localStorage.removeItem('ect.test');return true}catch(e){return false}},
   mode(){if(window.ECT_LOGIN&&window.ECT_LOGIN.storage==='shared'&&window.ECT_LOGIN.shared&&window.ECT_LOGIN.shared.url)return 'shared';const d=window.ECT_LOGIN&&window.ECT_LOGIN.storage==='browser'?'browser':'demo';try{return localStorage.getItem(this.modeKey)||d}catch(e){return d}},
@@ -2804,8 +2842,8 @@ const MODULES=[
  {id:'trackmod',label:'Track & Trace',V:['track'],C:[],E:[],D:[],note:'View: the Track & Trace page.'},
  {id:'warehouse',label:'Warehouse Operations',V:['warehouse'],C:['slotreq'],E:['slotmgmt'],D:[],note:'View: Warehouse Operations. Create: request delivery slots. Edit: Delivery Management (approve, propose, block).'},
  {id:'freight',label:'Freight Cost',V:['commercial','freighttrends','faudit'],C:[],E:['invoices','auditedit'],D:[],note:'View: Freight Commercials, Freight Trends and Freight Audit. Edit: invoices, actual freight, and the freight audit.'},
- {id:'rgmod',label:'Receipt of Goods (RG)',V:['rg'],C:[],E:['rgedit'],D:[],note:'View: the Receipts page. Edit: record RG details and upload them.'},
- {id:'analysis',label:'Analysis',V:['dashboard','carrier','transit','reports'],C:[],E:[],D:[],note:'View: Control Tower Overview, Carrier Performance, Transit Analytics, Scheduled reports.'},
+ {id:'rgmod',label:'Receipt of Goods (RG)',V:['rg'],C:[],E:['rgedit'],D:[],note:'View: the Receipts Record page. Edit: record RG details and upload them.'},
+ {id:'analysis',label:'Analysis',V:['dashboard','carrier','transit','entcmp','reports'],C:[],E:[],D:[],note:'View: Control Tower Overview, Carrier Performance, Transit Analytics, Entity Comparison, Scheduled reports.'},
  {id:'users',label:'Users',V:['usersview'],C:['usersadd'],E:['usersedit'],D:['usersdel'],note:'View: the Users and roles tab. Create, edit (including password reset) and remove users.'},
  {id:'settings',label:'Settings',V:['admin'],C:[],E:['settingsedit'],D:[],note:'View: the other Administration tabs. Edit: change roles and access, warehouses, branding, settings and restore a backup.'}];
 const PERM_KEYS=[['V','View'],['C','Create'],['E','Edit'],['D','Delete']];
@@ -2852,7 +2890,7 @@ function migratePerms(){
 {const m0=migrateData;migrateData=function(){m0.apply(this,arguments);migratePerms()}}
 /* ========== export all data (ZIP or JSON) and restore from a dump ========== */
 const DATASETS=[
- {id:'shipments',file:'shipments.json',label:'Shipment data',keys:['lines','subs','revisions','docs','rg','rgs','redirects','remarks','msgs','msgReads']},
+ {id:'shipments',file:'shipments.json',label:'Shipment data',keys:['lines','subs','revisions','docs','rg','rgs','redirects','remarks','msgs','msgReads','prevIds']},
  {id:'milestones',file:'milestones.json',label:'Milestones',keys:['events']},
  {id:'slots',file:'delivery_slots.json',label:'Delivery slots',keys:['slots','slotBlocks']},
  {id:'users',file:'user_list.json',label:'User list, roles and access',keys:['users','access','customRoles','accounts']},
@@ -3073,7 +3111,7 @@ function monBarHTML(){
 {const s0=addSampleHistory;addSampleHistory=function(){const r=s0.apply(this,arguments);S.lines.forEach(l=>{if(l.Mode)l.Mode=normMode(l.Mode);if(l.ContainerType)l.ContainerType=normCtype(l.ContainerType)});return r}}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='f_ctype'){const b=document.getElementById('setptBox');if(b){b.style.display=isReefer(e.target.value)?'':'none';if(!isReefer(e.target.value)){const i=document.getElementById('f_setpt');if(i)i.value=''}}}});
 /* ========== demo sign-in (email and password), problem log, report a problem ========== */
-const APP_BUILD='site build 2026-11-21 06:19 UTC';
+const APP_BUILD='site build 2026-12-15 18:29 UTC';
 const ErrLog={key:'ect.errors',max:60,
   add(kind,msg,src){try{const a=JSON.parse(localStorage.getItem(this.key)||'[]');a.push({t:new Date().toISOString(),kind,msg:String(msg==null?'':msg).slice(0,300),src:String(src||'').slice(0,160),view:(typeof S!=='undefined'&&S&&S.view)||'',role:(typeof S!=='undefined'&&S&&S.role)||''});while(a.length>this.max)a.shift();localStorage.setItem(this.key,JSON.stringify(a))}catch(e){}},
   list(){try{return JSON.parse(localStorage.getItem(this.key)||'[]')}catch(e){return []}},
@@ -3718,7 +3756,8 @@ function singlePanel(){
    <div class="tbw" style="margin-top:8px"><table class="tb"><tr><th>LineID</th><th>PO number</th><th>Invoice</th><th>Item</th><th class="r">Qty</th><th class="r">Packages</th><th class="r">Weight kg</th></tr>${S.lastSaved.rows.map(l=>`<tr><td>${esc(l.LineID)}</td><td>${esc(l.PONumber)}</td><td>${esc(l.InvoiceNumber)}</td><td>${esc(l.ItemNumber)}</td><td class="r">${esc(l.ItemQty)}</td><td class="r">${esc(l.Packages)}</td><td class="r">${esc(l.WeightKg)}</td></tr>`).join('')}</table></div>
    <div class="row sec"><button class="btn sm" data-act="open" data-ref="${esc(S.lastSaved.ref)}">Open shipment</button><button class="btn sm" data-act="dismissSaved">Dismiss</button></div></div>`:'';
   return saved+`<div id="formErr"></div>
-  <div class="card"><h3>Shipment</h3><p class="hint" style="margin:-4px 0 10px">Reference <b>${nextRef()}</b> will be assigned when you save.</p>
+  <div class="card"><h3>Shipment</h3><p class="hint" style="margin:-4px 0 10px">Reference <b id="refHint">${S.ui.entity?nextRef(S.ui.entity):'(select an Entity)'}</b> will be assigned when you save. The prefix follows the Entity: ENP for Enphase, EMD for EMD.</p>
+   <div class="g3" style="margin-bottom:12px"><label class="f">Entity *<select id="f_entity" class="in"><option value="">Select an Entity</option>${ENTITIES.map(x=>`<option ${S.ui.entity===x?'selected':''}>${x}</option>`).join('')}</select></label></div>
    <div class="g3">
    <label class="f">Shipper${shipperFieldHTML()}</label>
    <label class="f">Consignee${consigneeFieldHTML()}</label>
@@ -3755,10 +3794,10 @@ function draftHTML(){
   return `<div class="tbw"><table class="tb"><tr><th>#</th><th>Type</th><th>PO number</th><th>Invoice</th><th>Invoice date</th><th>Item</th><th class="r">Qty</th><th></th></tr>${S.draft.map((d,i)=>`<tr><td>${i+1}</td><td>${esc(d.stype||'Shipment type')}</td><td>${esc(d.po)||'<span class="late-t">Missing</span>'}</td><td>${esc(d.inv)}</td><td>${fmt(d.date)}</td><td>${esc(d.item)}</td><td class="r">${esc(d.qty)}</td><td class="r"><button class="btn sm danger" data-act="draftRemove" data-i="${i}">Remove</button></td></tr>`).join('')}</table></div>`;
 }
 function createShipment(b,items){
-  const ref=nextRef();
+  const ref=nextRef(b.entity);
   const st=b.deliveredOn?'Delivered':b.etaA?'Out for delivery':b.etdA?'In transit':b.pickupA?'Picked up':'Booked';
   const loc=b.loc||(b.deliveredOn?b.wh:b.op);
-  items.forEach((it,i)=>{S.lines.push({ShipmentRef:ref,LineID:ref+'-'+pad(i+1),Shipper:b.shipper,Consignee:b.consignee,InvoiceNumber:it.inv,InvoiceDate:it.date||'',PONumber:it.po,ItemNumber:it.item,ItemQty:it.qty,
+  items.forEach((it,i)=>{S.lines.push({ShipmentRef:ref,Entity:ENTITIES.includes(b.entity)?b.entity:'Enphase',LineID:ref+'-'+pad(i+1),Shipper:b.shipper,Consignee:b.consignee,InvoiceNumber:it.inv,InvoiceDate:it.date||'',PONumber:it.po,ItemNumber:it.item,ItemQty:it.qty,
     Packages:i===0?b.packages:'',WeightKg:i===0?b.weight:'',Cbm:i===0?(b.cbm||''):'',Containers:b.containers||'',ContainerType:b.ctype||'',IncoTerm:b.inco,Freight:b.freight,MovementType:b.move,ShipmentType:it.stype||b.stype||'',NatureOfGoods:b.nature||'',Mode:b.mode,
     OriginCountry:b.oc,OriginPort:b.op,DestinationPort:b.dp,DestinationCountry:b.dc,WarehouseDestination:b.wh,Carrier:b.carrier,MBL_MAWB:b.mbl,HBL_HAWB_Tracking:b.hbl,ContainerNumber:b.cno,
     NominatedOn:b.nominated||'',PickupPlanned:b.pickup,PickupActual:b.pickupA||'',ETDPlanned:b.etd||'',ETDActual:b.etdA||'',ETA:b.eta,ETAActual:b.etaA||'',ESTDelivery:b.est||'',DeliveredOn:b.deliveredOn||'',CurrentStatus:st,CurrentLocation:loc,Notes:b.notes||''})});
@@ -3772,7 +3811,7 @@ function createShipment(b,items){
 function saveShip(){
   const e=[],bad=new Set();
   const need=(id,label)=>{if(!val(id)){e.push(label+' is required');bad.add(id)}};
-  [['f_stype','Shipment type'],['f_nature','Nature of goods'],['f_shipper','Shipper'],['f_consignee','Consignee'],['f_carrier','Carrier'],['f_ocountry','Origin country'],['f_oport','Origin port'],['f_dcountry','Destination country'],['f_dport','Destination port'],['f_wh','Warehouse destination'],['f_pickup','Pickup planned'],['f_eta','ETA']].forEach(([i,l])=>need(i,l));
+  [['f_entity','Entity'],['f_stype','Shipment type'],['f_nature','Nature of goods'],['f_shipper','Shipper'],['f_consignee','Consignee'],['f_carrier','Carrier'],['f_ocountry','Origin country'],['f_oport','Origin port'],['f_dcountry','Destination country'],['f_dport','Destination port'],['f_wh','Warehouse destination'],['f_pickup','Pickup planned'],['f_eta','ETA']].forEach(([i,l])=>need(i,l));
   {const sc=partnerScope();if(sc&&!sc.has(val('f_shipper'),val('f_consignee'))){e.push('The shipper or receiver must be one assigned to your company');bad.add('f_shipper');bad.add('f_consignee')}}
   {const dc=docFormCheck();if(dc)e.push(dc)}
   {const pc=partnerEntryCheck({shipper:val('f_shipper'),consignee:val('f_consignee'),wh:val('f_wh')});if(pc)pc.forEach(x=>{if(!e.includes(x))e.push(x)})}
@@ -3790,7 +3829,7 @@ function saveShip(){
   {const w=dqCreateWarnings({mode:val('f_mode'),wh:val('f_wh'),hbl:val('f_hbl'),cbm:val('f_cbm'),ctype:val('f_ctype'),cno:val('f_cno')},S.draft.map(d=>({po:d.po,item:d.item})));
    if(w.length&&!S._dqOk){openModal(`<div class="mh"><h2>Check before saving</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div><p class="mu" style="margin-bottom:8px">${w.length} thing${w.length>1?'s':''} may cause problems later. You can save anyway, or go back and fix ${w.length>1?'them':'it'}.</p><ul style="margin:0 0 0 18px;line-height:1.7">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row sec"><button class="btn pri" data-act="dqSaveAnyway">Save anyway</button><button class="btn" data-act="close">Go back and fix</button></div>`);return}S._dqOk=false}
   const sea=isOcean(val('f_mode'));
-  const ref=createShipment({nature:val('f_nature'),stype:val('f_stype'),shipper:val('f_shipper'),consignee:val('f_consignee'),carrier:val('f_carrier'),mode:val('f_mode'),inco:val('f_inco'),freight:val('f_freight'),move:val('f_move'),
+  const ref=createShipment({entity:val('f_entity'),nature:val('f_nature'),stype:val('f_stype'),shipper:val('f_shipper'),consignee:val('f_consignee'),carrier:val('f_carrier'),mode:val('f_mode'),inco:val('f_inco'),freight:val('f_freight'),move:val('f_move'),
     oc:val('f_ocountry'),op:val('f_oport'),dc:val('f_dcountry'),dp:val('f_dport'),wh:val('f_wh'),pickup:val('f_pickup'),etd:val('f_etd'),eta:val('f_eta'),est:val('f_est'),mbl:val('f_mbl'),hbl:val('f_hbl'),
     ctype:sea?val('f_ctype'):'',containers:sea&&val('f_ccount')?num(val('f_ccount')):'',cno:val('f_cno'),packages:num(val('f_pkgs')),weight:num(val('f_wt')),cbm:val('f_cbm')?num(val('f_cbm')):'',notes:val('f_notes')},
     S.draft.map(d=>({po:d.po,inv:d.inv,date:d.date,item:d.item,qty:num(d.qty),stype:d.stype})));
@@ -3798,6 +3837,7 @@ function saveShip(){
   S.draft=[];toast('Saved '+ref+' with '+S.lastSaved.rows.length+' item row(s)');render();window.scrollTo(0,0);
 }
 const BULK_HELP=[
+ ['Entity','Yes','Which company the shipment belongs to. It sets the Shipment ID prefix: ENP for Enphase, EMD for EMD','Enphase or EMD','Enphase'],
  ['ShipmentGroup','Optional','Rows with the same group label become one shipment with several item lines. Leave empty for a one-item shipment. If the rows of a group show different dates, the latest date is used and the rows are listed as loaded with a notice.','Any text, for example A, B or 1','A'],
  ['Shipper','Yes','Supplier or origin party','Text','Jiangsu SINCEN Electronics Co., Ltd.'],
  ['Consignee','Yes','Receiving Your Company entity','Text','Your Company - Fremont'],
@@ -3837,7 +3877,7 @@ const BULK_HELP=[
  ['ItemNumber','Yes','Item number','Text','150-00700'],
  ['ItemQty','Yes','Quantity of this item','Number above 0','500']];
 function templateRows(){
-  const base={ShipmentGroup:'EXAMPLE-1',Shipper:'Example Supplier Ltd',Consignee:'Your Company - Fremont',Carrier:'Dimerco',Mode:'Air',IncoTerm:'EXW',Freight:'Your Company',MovementType:'Freight',ShipmentType:'Finished Goods',NatureOfGoods:'Non-DG',OriginCountry:'China',OriginPort:'Shanghai',DestinationCountry:'USA',DestinationPort:'San Francisco',WarehouseDestination:'RD - Fremont',PickupPlanned:S.today,ETDPlanned:'',ETA:addDays(S.today,6),ESTDelivery:addDays(S.today,8),NominatedOn:'',PickupActual:'',ETDActual:'',ETAActual:'',DeliveredOn:'',CurrentLocation:'',MBL_MAWB:'',HBL_HAWB_Tracking:'',ContainerType:'',Containers:'',ContainerNumber:'',Packages:12,WeightKg:340,Cbm:'',PONumber:'ENUSA240001',InvoiceNumber:'INV-1001',InvoiceDate:S.today,ItemNumber:'150-00700',ItemQty:500};
+  const base={Entity:'Enphase',ShipmentGroup:'EXAMPLE-1',Shipper:'Example Supplier Ltd',Consignee:'Your Company - Fremont',Carrier:'Dimerco',Mode:'Air',IncoTerm:'EXW',Freight:'Your Company',MovementType:'Freight',ShipmentType:'Finished Goods',NatureOfGoods:'Non-DG',OriginCountry:'China',OriginPort:'Shanghai',DestinationCountry:'USA',DestinationPort:'San Francisco',WarehouseDestination:'RD - Fremont',PickupPlanned:S.today,ETDPlanned:'',ETA:addDays(S.today,6),ESTDelivery:addDays(S.today,8),NominatedOn:'',PickupActual:'',ETDActual:'',ETAActual:'',DeliveredOn:'',CurrentLocation:'',MBL_MAWB:'',HBL_HAWB_Tracking:'',ContainerType:'',Containers:'',ContainerNumber:'',Packages:12,WeightKg:340,Cbm:'',PONumber:'ENUSA240001',InvoiceNumber:'INV-1001',InvoiceDate:S.today,ItemNumber:'150-00700',ItemQty:500};
   const done=Object.assign({},base,{ShipmentGroup:'EXAMPLE-2',Mode:'Ocean',PickupPlanned:addDays(S.today,-40),ETDPlanned:addDays(S.today,-37),ETA:addDays(S.today,-8),ESTDelivery:addDays(S.today,-6),NominatedOn:addDays(S.today,-45),PickupActual:addDays(S.today,-39),ETDActual:addDays(S.today,-36),ETAActual:addDays(S.today,-7),DeliveredOn:addDays(S.today,-5),CurrentLocation:'RD - Fremont',ContainerType:'40GP',Containers:1,ContainerNumber:'EXPU1234567',Packages:40,WeightKg:12500,PONumber:'ENUSA240002',InvoiceNumber:'INV-1002',InvoiceDate:addDays(S.today,-46)});
   return [base,Object.assign({},base,{Packages:'',WeightKg:'',ItemNumber:'150-00701',ItemQty:250}),done];
 }
@@ -3896,11 +3936,11 @@ function readUpload(file,cb){
   }catch(e){cb('Could not read this file: '+e.message)}};
   fr.readAsArrayBuffer(file);
 }
-const GROUP_KEYS=['ShipmentType','NatureOfGoods','Shipper','Consignee','Carrier','Mode','IncoTerm','OriginPort','DestinationPort'];
+const GROUP_KEYS=['Entity','ShipmentType','NatureOfGoods','Shipper','Consignee','Carrier','Mode','IncoTerm','OriginPort','DestinationPort'];
 const BULK_DATE_COLS=['PickupPlanned','ETDPlanned','ETA','ESTDelivery','NominatedOn','PickupActual','ETDActual','ETAActual','DeliveredOn'];
 function bulkRowBasic(r){const e=bulkRowBasic0(r),sc=partnerScope();if(sc&&(r.Shipper||r.Consignee))(partnerEntryCheck({shipper:r.Shipper,consignee:r.Consignee,wh:r.WarehouseDestination})||[]).forEach(x=>e.push(x));return e}
 function bulkRowBasic0(r){
-  const e=[];
+  const e=[];{const n=entNorm(r.Entity);if(!String(r.Entity==null?'':r.Entity).trim())e.push('Entity is empty');else if(!n)e.push('Entity "'+r.Entity+'" must be Enphase or EMD');else r.Entity=n}
   ['Shipper','Consignee','Carrier','OriginCountry','OriginPort','DestinationCountry','DestinationPort','WarehouseDestination','InvoiceNumber','ItemNumber'].forEach(c=>{if(!r[c])e.push(c+' is empty')});
   if(!r.ShipmentType)e.push('ShipmentType is empty');else if(!TYPES.includes(r.ShipmentType))e.push('ShipmentType "'+r.ShipmentType+'" must be Raw Materials, Consumables, Finished Goods, Machineries or Others');
   if(!r.NatureOfGoods)e.push('NatureOfGoods is empty');else if(!NATURES.includes(r.NatureOfGoods))e.push('NatureOfGoods "'+r.NatureOfGoods+'" must be DG or Non-DG');
@@ -3933,7 +3973,7 @@ function validateBulkRow(r){
 }
 function bulkCheck(objs,hdr,fileName){
   const bulkInvSeen={},bulkInvIx=invIndex();
-  const miss=['ShipmentType','NatureOfGoods','Shipper','Consignee','Carrier','Mode','IncoTerm','PickupPlanned','ETA','PONumber','InvoiceNumber','ItemNumber','ItemQty'].filter(c=>!hdr.includes(c));
+  const miss=['Entity','ShipmentType','NatureOfGoods','Shipper','Consignee','Carrier','Mode','IncoTerm','PickupPlanned','ETA','PONumber','InvoiceNumber','ItemNumber','ItemQty'].filter(c=>!hdr.includes(c));
   if(miss.length){toast('Missing columns: '+miss.join(', ')+'. Use the template.','bad');return false}
   let skipped=0;const items=[];
   objs.forEach(r=>{
@@ -3968,7 +4008,7 @@ function bulkCommit(){
   const created=[];let lines=0;
   groups.forEach(rows=>{
     const f=Object.assign({},rows[0],bulkMerge(rows).m),nt=rows[0]._notes||[];
-    const ref=createShipment({nature:f.NatureOfGoods,stype:f.ShipmentType,shipper:f.Shipper,consignee:f.Consignee,carrier:f.Carrier,mode:f.Mode,inco:f.IncoTerm,freight:f.Freight||autoFreight(f.IncoTerm),move:f.MovementType||'Freight',oc:f.OriginCountry,op:f.OriginPort,dc:f.DestinationCountry,dp:f.DestinationPort,wh:f.WarehouseDestination,
+    const ref=createShipment({entity:entNorm(f.Entity)||'Enphase',nature:f.NatureOfGoods,stype:f.ShipmentType,shipper:f.Shipper,consignee:f.Consignee,carrier:f.Carrier,mode:f.Mode,inco:f.IncoTerm,freight:f.Freight||autoFreight(f.IncoTerm),move:f.MovementType||'Freight',oc:f.OriginCountry,op:f.OriginPort,dc:f.DestinationCountry,dp:f.DestinationPort,wh:f.WarehouseDestination,
       pickup:f.PickupPlanned||'',etd:f.ETDPlanned,eta:f.ETA||'',est:f.ESTDelivery,nominated:f.NominatedOn,pickupA:f.PickupActual,etdA:f.ETDActual,etaA:f.ETAActual,deliveredOn:f.DeliveredOn,loc:f.CurrentLocation,mbl:f.MBL_MAWB,hbl:f.HBL_HAWB_Tracking,ctype:f.ContainerType,setpt:f.ReeferSetPoint,containers:f.Containers?num(f.Containers):'',cno:f.ContainerNumber,
       packages:f.Packages?num(f.Packages):'',weight:f.WeightKg?num(f.WeightKg):'',cbm:f.Cbm?num(f.Cbm):'',notes:nt.length?'Bulk upload: '+nt.join('. '):''},rows.map(r=>({po:r.PONumber,inv:r.InvoiceNumber,date:r.InvoiceDate,item:r.ItemNumber,qty:num(r.ItemQty),stype:r.ShipmentType})));
     created.push(ref);lines+=rows.length;
@@ -5170,11 +5210,11 @@ function addSampleHistory(){
   const P={Sea:{pu:1,etd:[2,7],tr:[16,34],ds:[2,9],w:[800,9000]},Air:{pu:1,etd:[0,2],tr:[1,5],ds:[0,3],w:[40,900]},Road:{pu:1,etd:[0,1],tr:[1,5],ds:[0,2],w:[300,4000]}};
   const start=addDays(S.today,-97),span=90,N=60;
   for(let i=0;i<N;i++){
-    const t=tpl[i%tpl.length],f=t.f,m=P[t.mode]||P.Air,ref='SMP-'+pad(i+1,4);
+    const t=tpl[i%tpl.length],f=t.f,m=P[t.mode]||P.Air,ent=(i%4===3?'EMD':'Enphase'),ref=ENT_CODE[ent]+'-'+S.today.slice(2,4)+S.today.slice(5,7)+'-'+pad(i+1,4);
     const dlv=addDays(start,ri(30,span)),ds=sk(m.ds[0],m.ds[1]),tr=sk(m.tr[0],m.tr[1]),et=sk(m.etd[0],m.etd[1]);
     const etaA=addDays(dlv,-ds),etdA=addDays(etaA,-tr),puA=addDays(etdA,-et);
     const dueLate=R()<0.22?ri(1,5):0,etaLate=R()<0.25?ri(1,6):0,etdLate=R()<0.3?ri(1,3):0,puLate=R()<0.2?ri(1,2):0;
-    const l=Object.assign({},clone(f),{ShipmentRef:ref,LineID:ref+'-01',PONumber:'SMPPO'+pad(i+1,4),InvoiceNumber:'SMPINV'+pad(i+1,4),InvoiceDate:addDays(puA,-2),ItemNumber:'150-0'+(1000+ri(0,800)),ItemQty:ri(10,500),
+    const l=Object.assign({},clone(f),{ShipmentRef:ref,Entity:ent,LineID:ref+'-01',PONumber:'SMPPO'+pad(i+1,4),InvoiceNumber:'SMPINV'+pad(i+1,4),InvoiceDate:addDays(puA,-2),ItemNumber:'150-0'+(1000+ri(0,800)),ItemQty:ri(10,500),
       Packages:ri(2,60),WeightKg:ri(m.w[0],m.w[1]),Cbm:'',ContainerNumber:'',NominatedOn:addDays(puA,-4),PickupPlanned:addDays(puA,-puLate),PickupActual:puA,
       ETDPlanned:addDays(etdA,-etdLate),ETDActual:etdA,ETA:addDays(etaA,-etaLate),ETAActual:etaA,ESTDelivery:dueLate?addDays(dlv,-dueLate):addDays(dlv,ri(0,2)),DeliveredOn:dlv,
       CurrentStatus:'Delivered',CurrentLocation:f.WarehouseDestination||'',ShipmentType:['Raw Materials','Finished Goods','Finished Goods','Consumables','Machineries','Raw Materials','Finished Goods','Others'][(i*3)%8],NatureOfGoods:i%7===0?'DG':'Non-DG',Notes:'Sample history'});
@@ -5356,7 +5396,7 @@ function reportAccessCard(){
 }
 {const ap=accessPanel;accessPanel=function(){return ap()+reportAccessCard()}}
 /* ----- wiring: tabs, nav, icons, default access ----- */
-[['rptdl','Reports'],['faudit','Freight Audit'],['rg','Receipts']].forEach(([id,label])=>{TABS.push({id,label});ACCESS_ITEMS.push({id,label})});
+[['rptdl','Reports'],['faudit','Freight Audit'],['rg','Receipts Record']].forEach(([id,label])=>{TABS.push({id,label});ACCESS_ITEMS.push({id,label})});
 ACCESS_ITEMS.push({id:'auditedit',label:'Freight Audit: record costs, invoices and payments'},{id:'rgedit',label:'RG: record and upload RG details'});
 {const g=NAV_GROUPS;g[0][1].splice(g[0][1].indexOf('dataquality')+1,0,'rg');g[2][1].splice(g[2][1].indexOf('reports'),0,'rptdl');g[3][1].splice(g[3][1].indexOf('commercial')+1,0,'faudit');g[3][0]='Freight Cost';g[3][1].splice(g[3][1].indexOf('admin'),1);g.push(['Settings',['admin']])}
 ICON.rptdl='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>';
@@ -5920,7 +5960,7 @@ function viewRG(){
   const list=(F.f==='ASN'?asnP:F.f==='Pending'?P:F.f==='It'?ip:F.f==='Fin'?fp:dn),shown=list.slice(0,300),nSh=a=>uniq(a.map(x=>x.sh.ref)).length;
   const tile=(id,l,a,cls)=>`<button class="kpi tile fa-t ${cls||''} ${F.f===id?'sel':''}" data-act="rgTile" data-id="${id}" aria-pressed="${F.f===id}"><small>${l}</small><b>${a.length} <span class="fa-u">line${a.length===1?'':'s'}</span></b><span class="fa-i">${nSh(a)} shipment${nSh(a)===1?'':'s'}</span></button>`;
   const selRefs=uniq(F.sel.map(k=>k.split('|')[0]));
-  return pageHead('Receipts','Receipt of Goods in Oracle, tracked for every PO and item line. DAP and DDP shipments need only a Final RG after delivery. All other terms need an In-Transit RG once the shipment is in transit, then a Final RG after delivery. One shipment can have several RG numbers, one RG can cover several lines or POs, and a line can be received in parts. A stage is complete when the full quantity is received or the line is marked NA.')+
+  return pageHead('Receipts Record','Receipt of Goods in Oracle, tracked for every PO and item line. DAP and DDP shipments need only a Final RG after delivery. All other terms need an In-Transit RG once the shipment is in transit, then a Final RG after delivery. One shipment can have several RG numbers, one RG can cover several lines or POs, and a line can be received in parts. A stage is complete when the full quantity is received or the line is marked NA.')+
   `<div class="fa-tiles">${tile('Pending','All Pending',P,P.length?'late':'')}${tile('It','In-Transit RG Pending',ip,ip.length?'acc':'')}${tile('Fin','Final RG Pending',fp,fp.length?'acc':'')}${tile('Done','RG Complete',dn,'ok')}${tile('ASN','ASN Pending',asnP,asnP.length?'acc':'')}</div>
   <div class="card"><div class="row"><label class="f grow">Search<input id="rg_q" class="in" value="${esc(F.q||'')}" placeholder="HBL, MBL, invoice, container, PO, item or RG number"></label>
   <span class="row" style="align-self:flex-end;gap:6px;flex-wrap:wrap">${may?`<button class="btn sm pri" data-act="rgRecSel" ${F.sel.length?'':'disabled'}>Record RG for Selected Lines (${F.sel.length})</button>`:''}<button class="btn sm" data-act="rdQuick" data-id="rgpending">Download RG Pending Report</button>${may?'<label class="btn sm pri" style="cursor:pointer">Upload RG Details<input type="file" id="rgFile" accept=".xlsx,.xls,.csv" hidden></label>':''}${may?'<button class="btn sm" data-act="asnTpl">ASN Template</button><button class="btn sm" data-act="asnPendDl">Download ASN Pending (Excel)</button><label class="btn sm pri" style="cursor:pointer">Upload ASN Numbers<input type="file" id="asnFile" accept=".xlsx,.xls,.csv" hidden></label>':''}</span></div></div>
@@ -6898,7 +6938,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
   if(!['asnTpl','asnApply','asnErr','projPick'].includes(a))return;e.stopImmediatePropagation();
   if(a==='projPick'){S.ui.projSel=carrKey(S.ui.projSel||'')===carrKey(t.dataset.n)?'':t.dataset.n;render();return}
-  if(a==='asnTpl'){xlsxSave('ASN-template.xlsx',[{name:'ASN',headers:['Shipment Reference','Item Code','ASN Number'],rows:[{'Shipment Reference':'YC-2611-0001','Item Code':'ITEM-001','ASN Number':'ASN-12345'}]}]);return}
+  if(a==='asnTpl'){xlsxSave('ASN-template.xlsx',[{name:'ASN',headers:['Shipment Reference','Item Code','ASN Number'],rows:[{'Shipment Reference':'ENP-2611-0001','Item Code':'ITEM-001','ASN Number':'ASN-12345'}]}]);return}
   if(a==='asnApply'){if(!can('rgedit')){toast('Your role is not allowed to do this','bad');return}const n=asnApply((S.ui.asnPrev||{items:[]}).items);closeModal();render();toast(n+' line(s) updated');return}
   if(a==='asnErr'){const bad=(S.ui.asnPrev||{items:[]}).items.filter(x=>x.errs.length);downloadText('ASN-error-rows.csv','\uFEFF'+toCSV(['Row','Shipment Reference','Item Code','ASN Number','Problem'],bad.map(x=>[x.row,x.ref,x.item,x.asn,x.errs.join('; ')])),'text/csv');return}
 },true);
@@ -7317,6 +7357,350 @@ document.addEventListener('click',e=>{
 },true);
 document.addEventListener('keydown',e=>{const t=e.target;if(t&&t.id==='asn_in'){if(e.key==='Enter'){e.preventDefault();const b=document.querySelector('[data-act=asnSave]');if(b)b.click()}else if(e.key==='Escape'){e.preventDefault();S.ui.asnEdit=null;render()}}});
 
+/* ===== Entity (Enphase / EMD): IDs, migration, filter, badges, exports, search ===== */
+function refRewrite(map){
+  const olds=Object.keys(map);if(!olds.length)return;
+  const rx=new RegExp('(?<![A-Za-z0-9-])('+olds.sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z0-9])','g');
+  const keep=(S.docs||[]).map(d=>d.path);
+  PERSIST_KEYS.forEach(k=>{if(k==='today'||S[k]==null)return;const t=JSON.stringify(S[k]);if(!t)return;const u=t.replace(rx,m=>map[m]);if(u!==t)S[k]=JSON.parse(u)});
+  (S.docs||[]).forEach((d,i)=>{if(keep[i]!==undefined)d.path=keep[i]});
+}
+function entMigrate(){
+  const lines=S.lines||[];if(!lines.length)return;
+  let changed=false;const used=new Set(lines.map(l=>l.ShipmentRef)),first=new Map(),map={},made=new Set();
+  lines.forEach(l=>{if(!first.has(l.ShipmentRef))first.set(l.ShipmentRef,l)});
+  [...first.entries()].sort((a,b)=>(/^YC-/.test(a[0])?0:1)-(/^YC-/.test(b[0])?0:1)).forEach(([ref,f])=>{
+    if(/^(ENP|EMD)-\d{4}-\d+$/.test(ref))return;
+    const yc=/^YC-(\d{4})-(\d+)$/.exec(ref),sm=/^(SHP|SMP)-(\d+)$/.exec(ref);
+    if(!yc&&!sm)return;
+    let yymm,num,ent=ENTITIES.includes(f.Entity)?f.Entity:'Enphase';
+    if(yc){yymm=yc[1];num=yc[2]}else{const d=String(f.PickupPlanned||f.PickupActual||f.ETA||S.today);yymm=d.slice(2,4)+d.slice(5,7);num=sm[2];if(!ENTITIES.includes(f.Entity)&&(+num)%3===0)ent='EMD'}
+    const code=ENT_CODE[ent];let nr=code+'-'+yymm+'-'+num;
+    if(used.has(nr)||made.has(nr)){let n=parseInt(num,10);do{n++;nr=code+'-'+yymm+'-'+String(n).padStart(4,'0')}while(used.has(nr)||made.has(nr))}
+    map[ref]=nr;made.add(nr);
+    lines.forEach(l=>{if(l.ShipmentRef===ref&&!ENTITIES.includes(l.Entity))l.Entity=ent});
+  });
+  lines.forEach(l=>{if(!ENTITIES.includes(l.Entity)){l.Entity='Enphase';changed=true}});
+  if(Object.keys(map).length){
+    refRewrite(map);S.prevIds=S.prevIds||{};
+    Object.entries(map).forEach(([o,n])=>{S.prevIds[n]=[...(S.prevIds[o]||[]),o]});
+    changed=true;
+  }
+  if(changed&&typeof persistSoon==='function')persistSoon();
+}
+{const m0=migrateData;migrateData=function(){m0.apply(this,arguments);try{entMigrate()}catch(e){console.error('Entity migration',e)}}}
+function entRename(ref,ent){
+  const m=/^[A-Z]+-(\d{4})-\d+$/.exec(ref),t=S.today.split('-'),yymm=m?m[1]:t[0].slice(2)+t[1];
+  const nr=nextRefFor(ENT_CODE[ent],yymm),map={};map[ref]=nr;
+  refRewrite(map);
+  S.prevIds=S.prevIds||{};S.prevIds[nr]=[...(S.prevIds[ref]||[]),ref];delete S.prevIds[ref];
+  return nr;
+}
+{const x0=shipEditApply;shipEditApply=function(ref,h,ops,reason){
+  const sh=getShip(ref),old=sh?sh.entity:'Enphase',r=x0.apply(this,arguments);
+  if(r&&r.ok&&sh){const s2=getShip(ref),ne=s2&&s2.f.Entity;
+    if(ne&&ENTITIES.includes(ne)&&ne!==old&&s2.ref.slice(0,3)!==ENT_CODE[ne]){
+      const nr=entRename(ref,ne);r.newRef=nr;r.msg=nr+': Entity changed from '+old+' to '+ne+'. New ID '+nr+' (previous ID '+ref+' stays searchable)';
+      audit('Entity changed',nr,old+' to '+ne+', ID was '+ref);
+    }}
+  return r}}
+/* sample shipments use the same ID style */
+/* remember the Entity picked on the request form, and update the ID preview */
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.id==='f_entity'){S.ui.entity=t.value;const b=document.getElementById('refHint');if(b)b.textContent=t.value?nextRef(t.value):'(select an Entity)'}});
+/* Entity switch in the top bar (filters every screen) */
+function entSwitchInit(){
+  const bar=document.querySelector('.titlebar');if(!bar||document.getElementById('entSel'))return;
+  const w=document.createElement('label');w.className='entsw';w.innerHTML='Entity <select id="entSel" aria-label="Show shipments for Entity"><option>All</option>'+ENTITIES.map(x=>'<option>'+x+'</option>').join('')+'</select>';
+  bar.appendChild(w);
+  document.getElementById('entSel').addEventListener('change',e=>{S.ui.entF=e.target.value;render();toast(e.target.value==='All'?'Showing both entities':'Showing '+e.target.value+' only')});
+}
+{const r0=render;render=function(){const x=r0.apply(this,arguments);entSwitchInit();const s=document.getElementById('entSel');if(s&&s.value!==(S.ui.entF||'All'))s.value=S.ui.entF||'All';entDecorate();return x}}
+/* Entity chip beside every shipment ID, and a friendly empty row for empty tables */
+const ENT_RX=/^(ENP|EMD)-\d{4}-\d{4,}$/;
+function entDecorate(root){
+  try{
+    (root||document).querySelectorAll('#view td, #view b, #view a, #view span, #view button, #modal td, #modal b, #modal h2, #modal span').forEach(el=>{
+      if(el.children.length||el.dataset.entb||el.closest('.entb,select,textarea,option'))return;
+      const t=el.textContent.trim();if(!ENT_RX.test(t))return;
+      el.dataset.entb='1';const c=t.slice(0,3),sp=document.createElement('span');sp.className='entb '+c;sp.textContent=c==='EMD'?'EMD':'Enphase';sp.title='Entity: '+sp.textContent;
+      el.insertAdjacentElement('afterend',sp);
+    });
+    document.querySelectorAll('#view table.tb').forEach(tb=>{
+      const hasData=[...tb.querySelectorAll('tr')].some(r=>r.querySelector('td'));
+      const ex=tb.querySelector('tr.emptyrow');
+      if(!hasData&&!ex&&tb.querySelector('th')){const n=tb.querySelector('tr').children.length||1;const tr=document.createElement('tr');tr.className='emptyrow';tr.innerHTML='<td colspan="'+n+'" class="mu" style="text-align:center;padding:26px 12px">Nothing to show here yet. Clear a filter or change the Entity switch at the top to see more.</td>';tb.appendChild(tr)}
+      else if(hasData&&ex&&[...tb.querySelectorAll('tr')].some(r=>r.querySelector('td')&&!r.classList.contains('emptyrow')))ex.remove();
+    });
+  }catch(e){}
+}
+{let _t=null;const mo=new MutationObserver(()=>{clearTimeout(_t);_t=setTimeout(entDecorate,60)});['#view','#modal'].forEach(s=>{const n=document.querySelector(s);if(n)mo.observe(n,{childList:true,subtree:true})})}
+/* Entity column in every export that lists shipments */
+const ENT_REFCOLS=['Shipment Reference','ShipmentRef','ShipmentID','Shipment','Shipment ID','Internal Reference','Reference','Ref'];
+function entInj(cols,rows){
+  try{
+    if(!Array.isArray(cols)||!Array.isArray(rows)||cols.includes('Entity'))return [cols,rows];
+    const rc=ENT_REFCOLS.find(c=>cols.includes(c));if(!rc)return [cols,rows];
+    const mp=new Map();shipsAll0().forEach(s=>mp.set(s.ref,s.entity));
+    if(!rows.some(r=>r&&!Array.isArray(r)&&mp.has(String(r[rc]).trim())))return [cols,rows];
+    const i=cols.indexOf(rc);
+    return [[...cols.slice(0,i+1),'Entity',...cols.slice(i+1)],rows.map(r=>r&&!Array.isArray(r)?Object.assign({},r,{Entity:mp.get(String(r[rc]).trim())||''}):r)];
+  }catch(e){return [cols,rows]}
+}
+/* scheduled-report style sheets (headers plus array rows) */
+function entInjArr(s){
+  try{
+    if(!s||!Array.isArray(s.headers)||s.headers.includes('Entity'))return s;
+    const rc=ENT_REFCOLS.find(c=>s.headers.includes(c));if(!rc||!s.rows.length||!Array.isArray(s.rows[0]))return s;
+    const mp=new Map();shipsAll0().forEach(x=>mp.set(x.ref,x.entity));const i=s.headers.indexOf(rc);
+    if(!s.rows.some(r=>mp.has(String(r[i]).trim())))return s;
+    return Object.assign({},s,{headers:[...s.headers.slice(0,i+1),'Entity',...s.headers.slice(i+1)],rows:s.rows.map(r=>[...r.slice(0,i+1),mp.get(String(r[i]).trim())||'',...r.slice(i+1)])});
+  }catch(e){return s}
+}
+/* global search, Ctrl+K */
+function gsOpen(){
+  openModal(`<div class="mh"><h2>Search shipments</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div>
+  <input id="gs_q" class="in" style="width:100%" placeholder="Shipment ID, container, HBL, invoice, PO, item, carrier" autocomplete="off" aria-label="Search shipments"><div id="gs_r" class="gs-r" style="margin-top:10px"></div><p class="hint" style="margin-top:8px">Press Ctrl+K any time to search. Old IDs (for example YC-...) still work.</p>`);
+  const q=document.getElementById('gs_q');q.focus();gsRun('');
+}
+function gsRun(v){
+  const box=document.getElementById('gs_r');if(!box)return;
+  const t=String(v||'').trim().toLowerCase();
+  _entSkip++;let all;try{all=shipsAll().filter(s=>!s.cancelled)}finally{_entSkip--}
+  const prev=S.prevIds||{};
+  const hit=(t?all.filter(s=>(shipHay(s)+' '+(prev[s.ref]||[]).join(' ')+' '+s.entity).toLowerCase().includes(t)):all.slice().sort((a,b)=>b.ref.localeCompare(a.ref))).slice(0,12);
+  box.innerHTML=hit.length?hit.map(s=>`<button type="button" class="gs-row" data-gs="${esc(s.ref)}"><b>${esc(s.ref)}</b> <span class="entb ${s.ref.slice(0,3)}">${s.entity==='EMD'?'EMD':'Enphase'}</span> <span class="mu">${esc(s.carrier)} · ${esc(s.route)} · ${esc(s.status)}</span></button>`).join(''):'<p class="mu">No shipment matches.</p>';
+}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='gs_q')gsRun(e.target.value)});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gs]');if(!b)return;const ref=b.dataset.gs;closeModal();const x=document.createElement('button');x.dataset.act='open';x.dataset.ref=ref;x.style.display='none';document.body.appendChild(x);x.click();x.remove()});
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='k'){e.preventDefault();gsOpen();return}
+  if(e.key==='Enter'&&e.target&&e.target.id==='gs_q'){const f=document.querySelector('#gs_r [data-gs]');if(f)f.click()}
+});
+
+/* ===== Settings as top-level tabs; Scheduled reports merged into Reports ===== */
+const SET_TABS=[['master','Master data'],['people','People and IDs'],['finance','Finance and payment'],['rules','Rules and alerts'],['data','Data and demo']];
+{const s1=settingsPanel;settingsPanel=function(){
+  const html=s1.apply(this,arguments);
+  return html.replace(/<div class="tabs" role="tablist" aria-label="Settings sections">[\s\S]*?<\/button><\/div>/,'');
+}}
+function viewAdmin(){
+  const A=adminTabCurrent(),sub=S.ui.setTab||'master';
+  const base=adminTabsAllowed([['users','Users and roles'],['access','Role access'],['warehouses','Warehouses'],['outbox','Email outbox'],['audit','Audit log'],['branding','Branding'],['settings','Settings'],['golive','Go live']]);
+  const tabs=[];base.forEach(([k,l])=>{if(k==='settings')SET_TABS.forEach(([s,sl],i)=>tabs.push(['settings:'+s,sl,i===0]));else tabs.push([k,l,false])});
+  const cur=A==='settings'?'settings:'+sub:A;
+  return pageHead('Administration','Assign roles, control which tabs each role can open, manage warehouses and their team contacts, and review emails and changes.')+
+  `<div class="tabs" role="tablist" aria-label="Administration sections">${tabs.map(([k,l,g])=>`<button role="tab" aria-selected="${cur===k}" class="${cur===k?'on':''}${g?' tabgrp':''}" data-act="adminTab2" data-t="${k}"${g?' title="Settings"':''}>${l}</button>`).join('')}</div>`+
+  ({users:usersPanel,access:accessPanel,warehouses:warehousesPanel,outbox:outboxPanel,audit:auditPanel,branding:brandingPanel,settings:settingsPanel,golive:goLivePanel}[A])();
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('[data-act="adminTab2"]');if(!t)return;
+  e.stopImmediatePropagation();const k=t.dataset.t;
+  if(k.startsWith('settings:')){S.ui.admin='settings';S.ui.setTab=k.slice(9)}else S.ui.admin=k;
+  render();
+},true);
+/* one Reports page: downloads, then the email schedules */
+NAV_GROUPS.forEach(g=>{const i=g[1].indexOf('reports');if(i>=0&&g[1].includes('rptdl'))g[1].splice(i,1)});
+{const v0=viewRptDl;viewRptDl=function(){
+  let a=v0.apply(this,arguments);
+  if(canTab('reports')){
+    const root=new DOMParser().parseFromString('<div id="r">'+viewReports()+'</div>','text/html').getElementById('r');
+    if(root.firstElementChild&&root.firstElementChild.classList.contains('ph'))root.firstElementChild.remove();
+    a+='<div class="ph" style="margin-top:26px" id="emailSchedules"><h1 style="font-size:20px">Email schedules</h1><p>Send the lists people ask for every week, by email. In this demo a report is sent when you choose Send reports due now or Send now. In production a Power Automate flow runs it on the real clock.</p></div>'+root.innerHTML;
+  }
+  return a;
+}}
+{const r1=render;render=function(){if(S.view==='reports'&&canTab('rptdl')&&canTab('reports'))S.view='rptdl';return r1.apply(this,arguments)}}
+
+/* ===== Guidance, Help, Entity comparison, smart defaults, copy shipment, compact look ===== */
+const TIPS={
+ tasks:'Start here. This list shows what needs your attention today. Click a row to open it.',
+ track:'Type a PO, invoice, item, tracking or container number to find a shipment. Press Ctrl+K to search from anywhere.',
+ scm:'Search by item, PO, invoice, shipment, HBL, container or project. Click a column heading to sort.',
+ request:'Pick the Entity first: it sets the shipment ID. Use Bulk Upload for many shipments at once.',
+ milestones:'Record pickup, departure, arrival and delivery dates here. Use the calendar to see what is due.',
+ dataquality:'These are gaps that can cause problems later. Click an issue to fix it.',
+ carrierupdates:'Update your shipments here. Pick a date on the calendar, then record the milestone reached.',
+ team:'Add and manage the people in your company. Each person gets their own sign-in.',
+ slotreq:'Book a delivery slot for a shipment that is on its way. Pick a warehouse, a date and a time.',
+ slotmgmt:'Review slot requests, approve or propose another time, and see the day schedule.',
+ warehouse:'See what is arriving at each warehouse and what needs a slot.',
+ redirects:'Change where a shipment is going. Pick the shipment, the new warehouse and a reason.',
+ dashboard:'A live picture of all shipments. Click any tile to see the shipments behind it.',
+ carrier:'Compare carriers on on-time delivery and volume. Use the filters to narrow the view.',
+ transit:'See how many days shipments take door to door. Change the period or mode above.',
+ entcmp:'Compare Enphase and EMD side by side. The arrows compare with the period before.',
+ rptdl:'Download a report as Excel or CSV. Email schedules are at the bottom of this page.',
+ commercial:'Quotes, invoices and spending. Select a quote for each shipment, then record the invoice.',
+ freighttrends:'See how freight cost moves over time. Switch between quote and actual.',
+ faudit:'Check carrier invoices against quotes. Aging shows what is waiting to be paid.',
+ rg:'Record the receipt of goods (RG) for each item line, and add ASN numbers. Click a tile to filter.',
+ admin:'Manage users, roles, warehouses and settings. Changes are saved in the audit log.'
+};
+const TIPS_ROLE={'Carrier Partner':{milestones:'Update your shipments here. Add dates as each milestone is reached.',commercial:'Submit your invoices for delivered shipments. Attach the freight invoice and quote approval.'}};
+const HINTS={'Entity':'Pick the company this shipment belongs to. It sets the ID prefix: ENP for Enphase, EMD for EMD.','Shipper':'The supplier or sending party.','Consignee':'The receiving company or site.','Carrier or forwarder':'Who moves the goods. Pick from the list or type a new name.','Mode':'How it travels: ocean, air, truck or courier.','Shipment type (what is shipping)':'What is shipping, for example Raw Materials or Finished Goods.','Nature of goods':'Choose DG for dangerous goods, otherwise Non-DG.','Incoterm':'The delivery terms agreed with the supplier. They also decide who arranges freight.','Freight arranged by':'Who books and pays for the freight.','Movement type':'Freight for normal cargo, Courier for parcels.','Warehouse destination':'Where the goods are delivered. Delivery slots and notices follow this warehouse.','Pickup planned':'The date the carrier is due to collect the goods.','ETA':'The expected arrival date at the destination.'};
+const tipKey=()=>'ect.tips.'+(S.email||'demo');
+const tipState=()=>{try{return JSON.parse(localStorage.getItem(tipKey())||'{}')}catch(e){return {}}};
+const tipSave=o=>{try{localStorage.setItem(tipKey(),JSON.stringify(o))}catch(e){}};
+const tipText=v=>((TIPS_ROLE[S.role]||{})[v])||TIPS[v]||'';
+let _tipView='',_tipShown=false;
+function tipRender(){
+  try{
+    if(S.view!==_tipView){if(_tipShown&&_tipView){const o=tipState();(o.seen=o.seen||{})[_tipView]=1;tipSave(o)}_tipView=S.view;_tipShown=false}
+    const o=tipState(),v=document.getElementById('view'),ph=v&&v.querySelector('.ph'),t=tipText(S.view);
+    document.querySelectorAll('.tipbar').forEach(x=>x.remove());
+    if(!ph||!t||o.off||(o.seen||{})[S.view])return;
+    const d=document.createElement('div');d.className='tipbar';d.setAttribute('role','note');
+    d.innerHTML='<span class="tipi" aria-hidden="true">i</span><span class="tipt"><b>Tip.</b> '+esc(t)+'</span><button type="button" class="btn sm" data-act="tipGot">Got it</button><button type="button" class="lnk" data-act="tipOff">Turn tips off</button>';
+    ph.insertAdjacentElement('afterend',d);_tipShown=true;
+  }catch(e){}
+}
+function hintRender(){
+  try{document.querySelectorAll('#view label.f').forEach(l=>{
+    if(l.dataset.qh)return;const tn=[...l.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!tn)return;
+    const k=tn.textContent.replace(/\s*\*\s*$/,'').trim(),h=HINTS[k];if(!h)return;
+    l.dataset.qh='1';const s=document.createElement('span');s.className='qh';s.tabIndex=0;s.setAttribute('role','button');s.setAttribute('aria-label','Help: '+k);s.title=h;s.dataset.hint=h;s.textContent='?';tn.after(s);
+  })}catch(e){}
+}
+function helpOpen(){
+  const t=tipText(S.view),tb=TABS.find(x=>x.id===S.view),role=S.role;
+  openModal(`<div class="mh"><h2>Help: ${esc(tb?tb.label:'this page')}</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div>
+  <p style="margin:0 0 12px">${esc(t||'Use the menu on the left to move between pages.')}</p>
+  <h3 class="sec">Shortcuts</h3><ul style="margin:0 0 12px 18px;line-height:1.7"><li><b>Ctrl+K</b> (Cmd+K on Mac): search any shipment, including old IDs</li><li><b>?</b>: open this help</li><li><b>Entity switch</b> (top right): show All, Enphase or EMD</li></ul>
+  <p class="mu" style="margin:0 0 12px">You are signed in as <b>${esc(role)}</b>. You see only the pages your role allows.</p>
+  <div class="row sec"><button class="btn" data-act="tipReplay">Show the tips again</button><button class="btn pri" data-act="close">Close</button></div>`);
+}
+/* ---- density, profile switches ---- */
+{const u0=uiApply;uiApply=function(){u0.apply(this,arguments);document.body.classList.toggle('roomy',!!uiGet().roomy)}}
+{const p0=addPrefs;addPrefs=function(){p0.apply(this,arguments);const w=document.querySelector('#who .prof-prefs');if(!w||w.querySelector('[data-ch="roomySw"]'))return;const u=uiGet(),o=tipState();
+  w.insertAdjacentHTML('afterbegin',`<label class="sw"><input type="checkbox" role="switch" data-ch="roomySw" ${u.roomy?'checked':''}><span class="sw-t"></span><span>Comfortable spacing</span></label><label class="sw" style="margin-top:8px"><input type="checkbox" role="switch" data-ch="tipsSw" ${o.off?'':'checked'}><span class="sw-t"></span><span>Show tips</span></label>`)}}
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset)return;
+  if(t.dataset.ch==='roomySw'){uiSet({roomy:t.checked})}
+  if(t.dataset.ch==='tipsSw'){const o=tipState();o.off=!t.checked;if(t.checked)o.seen={};tipSave(o);_tipView='';render();toast(t.checked?'Tips are on':'Tips are off')}
+  if(t.id==='ec_days'){S.ui.ecDays=Number(t.value);render()}
+});
+/* ---- actions ---- */
+document.addEventListener('click',e=>{
+  const q=e.target.closest&&e.target.closest('.qh');if(q){e.preventDefault();e.stopPropagation();toast(q.dataset.hint);return}
+  const t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+  if(!['tipGot','tipOff','tipReplay','helpOpen','copyShip','goSlot'].includes(a))return;
+  e.stopImmediatePropagation();
+  if(a==='tipGot'){const o=tipState();(o.seen=o.seen||{})[S.view]=1;tipSave(o);document.querySelectorAll('.tipbar').forEach(x=>x.remove());_tipShown=false}
+  else if(a==='tipOff'){const o=tipState();o.off=true;tipSave(o);document.querySelectorAll('.tipbar').forEach(x=>x.remove());toast('Tips are off. Turn them on again in your profile menu, under Show tips.')}
+  else if(a==='tipReplay'){tipSave({});_tipView='';closeModal();render();toast('Tips will show again as you visit each page')}
+  else if(a==='helpOpen')helpOpen();
+  else if(a==='goSlot'){S.view=canTab('slotreq')?'slotreq':'slotmgmt';closeModal();render()}
+  else if(a==='copyShip'){S._copy=t.dataset.ref;closeModal();S.view='request';S.ui.reqTab='single';render()}
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='?'&&!e.ctrlKey&&!e.metaKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||'')&&!(e.target&&e.target.isContentEditable)){e.preventDefault();helpOpen()}});
+/* ---- Entity switch as a segmented control, with Help ---- */
+function entSwitchInit(){
+  const bar=document.querySelector('.titlebar');if(!bar||document.getElementById('entSeg'))return;
+  const w=document.createElement('div');w.className='entsw';
+  w.innerHTML='<button type="button" class="btn sm" data-act="helpOpen" title="Help for this page (press ?)">? Help</button><span class="mu" style="margin-left:6px">Entity</span><div class="entseg" id="entSeg" role="group" aria-label="Show shipments for Entity"><button type="button" data-ent="All">All</button><button type="button" data-ent="Enphase">Enphase</button><button type="button" data-ent="EMD">EMD</button></div>';
+  bar.appendChild(w);
+  document.getElementById('entSeg').addEventListener('click',e=>{const b=e.target.closest('[data-ent]');if(!b)return;S.ui.entF=b.dataset.ent;render();toast(b.dataset.ent==='All'?'Showing both entities':'Showing '+b.dataset.ent+' only')});
+}
+/* ---- smart defaults and copy shipment ---- */
+const defKey=()=>'ect.defs.'+(S.email||'demo');
+const DEF_IDS=['f_carrier','f_wh','f_shipper'];
+function defsApply(){
+  try{
+    if(S.view!=='request'||!document.getElementById('f_entity'))return;
+    const f=document.getElementById('f_entity').closest('form,.card')||document;
+    if(S._copy){
+      const ref=S._copy;S._copy=null;const sh=getShip(ref);
+      if(sh){const l=sh.lines[0],set=(id,v)=>{const x=document.getElementById(id);if(x&&v!=null&&v!==''){x.value=v;x.dispatchEvent(new Event('change',{bubbles:true}))}};
+        S.ui.entity=sh.entity;set('f_entity',sh.entity);
+        [['f_shipper','Shipper'],['f_consignee','Consignee'],['f_carrier','Carrier'],['f_mode','Mode'],['f_stype','ShipmentType'],['f_nature','NatureOfGoods'],['f_inco','IncoTerm'],['f_freight','Freight'],['f_move','MovementType'],['f_ocountry','OriginCountry'],['f_oport','OriginPort'],['f_dcountry','DestinationCountry'],['f_dport','DestinationPort'],['f_wh','WarehouseDestination']].forEach(([id,k])=>set(id,l[k]));
+        const b=document.getElementById('refHint');if(b)b.textContent=nextRef(sh.entity);
+        toast('Details copied from '+ref+'. Add the dates and item lines.');
+      }
+      return;
+    }
+    const first=document.getElementById('f_carrier');if(!first||first.dataset.def)return;first.dataset.def='1';
+    let d={};try{d=JSON.parse(localStorage.getItem(defKey())||'{}')}catch(e){}
+    DEF_IDS.forEach(id=>{const x=document.getElementById(id);if(x&&!x.value&&d[id]){x.value=d[id];if(x.tagName==='SELECT'&&x.value!==d[id])x.value=''}});
+  }catch(e){}
+}
+{const s0=saveShip;saveShip=function(){
+  const before=S.lastSaved&&S.lastSaved.ref,vals={};DEF_IDS.forEach(id=>{const x=document.getElementById(id);if(x&&x.value)vals[id]=x.value});
+  const r=s0.apply(this,arguments);
+  if(S.lastSaved&&S.lastSaved.ref!==before){try{localStorage.setItem(defKey(),JSON.stringify(vals))}catch(e){}}
+  return r}}
+function shipExtraButtons(){
+  try{
+    document.querySelectorAll('#modal [data-act="editOpen"]').forEach(b=>{
+      if(b.dataset.cp||!canTab('request'))return;b.dataset.cp='1';
+      const c=document.createElement('button');c.className='btn';c.dataset.act='copyShip';c.dataset.ref=b.dataset.ref;c.textContent='Copy as new request';b.after(c);
+    });
+    document.querySelectorAll('#view [data-act="dismissSaved"]').forEach(b=>{
+      if(b.dataset.nx)return;b.dataset.nx='1';const ref=(S.lastSaved||{}).ref;if(!ref)return;
+      const mk=(act,txt)=>{const c=document.createElement('button');c.className='btn sm';c.dataset.act=act;c.dataset.ref=ref;c.textContent=txt;return c};
+      if(canTab('request'))b.before(mk('copyShip','Copy as new request'));
+      if(canTab('slotreq')||canTab('slotmgmt'))b.before(mk('goSlot','Book a delivery slot'));
+    });
+  }catch(e){}
+}
+/* ---- duplicate warnings (warn, never block) ---- */
+{const w0=dqCreateWarnings;dqCreateWarnings=function(b,items){
+  _entSkip++;let w;try{w=w0.apply(this,arguments);
+    const all=shipsAll();
+    (S.draft||[]).forEach(d=>{const inv=String(d.inv||'').trim();if(!inv)return;const k=normInvNo(inv),hit=all.filter(s=>s.lines.some(l=>normInvNo(l.InvoiceNumber)===k));if(hit.length)w.push('Invoice '+inv+' is already on '+hit.map(s=>s.ref).join(', '))});
+    const cn=String(b.cno||'').trim().toUpperCase();if(cn){const hit=all.filter(s=>s.status!=='Delivered'&&s.lines.some(l=>String(l.ContainerNumber||'').toUpperCase()===cn));if(hit.length)w.push('Container '+cn+' is already on the open shipment '+hit.map(s=>s.ref).join(', '))}
+  }finally{_entSkip--}
+  return uniq(w)}}
+{const n0=dqBulkNotes;dqBulkNotes=function(rows){
+  _entSkip++;let w;try{w=n0.apply(this,arguments);
+    const all=shipsAll();
+    uniq(rows.map(r=>String(r.ContainerNumber||'').trim().toUpperCase()).filter(Boolean)).forEach(c=>{const hit=all.filter(s=>s.status!=='Delivered'&&s.lines.some(l=>String(l.ContainerNumber||'').toUpperCase()===c));if(hit.length)w.push('Check: container '+c+' is already on the open shipment '+hit.map(s=>s.ref).join(', '))});
+  }finally{_entSkip--}
+  return w}}
+/* ---- Entity comparison ---- */
+function entCmpCalc(days){
+  _entSkip++;let all;try{all=ships()}finally{_entSkip--}
+  const t=S.today,from=days?addDays(t,-days):'',pf=days?addDays(t,-2*days):'';
+  const refD=s=>s.f.DeliveredOn||s.f.PickupActual||s.f.PickupPlanned||'';
+  const calc=(ent,a,b)=>{
+    const L=all.filter(s=>{const d=refD(s);return s.entity===ent&&d&&(!a||d>a)&&d<=b});
+    const dl=L.filter(s=>s.status==='Delivered'&&s.due&&s.f.DeliveredOn),on=dl.filter(s=>s.f.DeliveredOn<=s.due);
+    const tr=dl.filter(s=>s.f.PickupActual&&s.f.DeliveredOn).map(s=>diffDays(s.f.DeliveredOn,s.f.PickupActual));
+    let q=0,iv=0,ivWt=0,ivN=0;L.forEach(s=>{const sq=selQuote(s.ref),it=invTotal(s.ref);if(sq)q+=sq.amount;if(it){iv+=it;ivWt+=s.weight;ivN++}});
+    return {n:L.length,open:L.filter(s=>s.status!=='Delivered').length,late:L.filter(isLateNow).length,ontime:dl.length?Math.round(100*on.length/dl.length):null,transit:tr.length?Math.round(10*tr.reduce((x,y)=>x+y,0)/tr.length)/10:null,wt:Math.round(L.reduce((x,s)=>x+s.weight,0)/100)/10,q,iv,perKg:ivWt>0?iv/ivWt:null,perShip:ivN?iv/ivN:null,list:L};
+  };
+  const out={};ENTITIES.forEach(e=>{out[e]={cur:calc(e,from,t),prev:days?calc(e,pf,from):null}});
+  return out;
+}
+function viewEntCmp(){
+  const days=S.ui.ecDays===undefined?90:S.ui.ecDays,D=entCmpCalc(days),cost=can('commercial');
+  const trend=(c,p,good)=>{if(p==null||c==null)return '';const d=c-p;if(!d)return '<span class="trd">no change</span>';const up=d>0,ok=good==='up'?up:good==='down'?!up:null;return `<span class="trd ${ok===null?'':ok?'ok':'bad'}">${up?'&#9650;':'&#9660;'} ${Math.abs(Math.round(d*10)/10)}</span>`};
+  const money=v=>v==null?'-':usd(v),kg=v=>v==null?'-':'$'+v.toFixed(2);
+  const rows=[
+    ['Shipments',x=>x.n,x=>String(x.n),'up',false],['Open now',x=>x.open,x=>String(x.open),null,false],['Delayed now',x=>x.late,x=>String(x.late),'down',false],
+    ['On-time delivery',x=>x.ontime,x=>x.ontime==null?'-':x.ontime+'%','up',false],['Average transit, days',x=>x.transit,x=>x.transit==null?'-':String(x.transit),'down',false],['Weight, tonnes',x=>x.wt,x=>String(x.wt),null,false],
+    ['Quoted freight',x=>x.q,x=>money(x.q),null,true],['Invoiced freight',x=>x.iv,x=>money(x.iv),null,true],['Freight cost per kg',x=>x.perKg,x=>kg(x.perKg),'down',true],['Freight cost per shipment',x=>x.perShip,x=>money(x.perShip),'down',true]
+  ].filter(r=>!r[4]||cost);
+  const cell=(e,r)=>{const x=D[e];return `<td class="r"><b>${esc(r[2](x.cur))}</b> ${trend(r[1](x.cur),x.prev&&x.prev.n>0?r[1](x.prev):null,r[3])}</td>`};
+  const bar=(r)=>{const a=r[1](D.Enphase.cur)||0,b=r[1](D.EMD.cur)||0,m=Math.max(a,b,0.0001);return `<td style="width:26%"><div class="ecb"><i class="ENP" style="width:${Math.round(100*a/m)}%"></i></div><div class="ecb"><i class="EMD" style="width:${Math.round(100*b/m)}%"></i></div></td>`};
+  const mons=[];for(let i=5;i>=0;i--){const d=new Date(S.today+'T00:00:00Z');d.setUTCMonth(d.getUTCMonth()-i,1);mons.push(d.toISOString().slice(0,7))}
+  const cnt=e=>mons.map(m=>D[e].cur.list.length?0:0);
+  _entSkip++;let all;try{all=ships()}finally{_entSkip--}
+  const byM=e=>mons.map(m=>all.filter(s=>s.entity===e&&(s.f.DeliveredOn||s.f.PickupActual||s.f.PickupPlanned||'').slice(0,7)===m).length);
+  const A=byM('Enphase'),B=byM('EMD'),mx=Math.max(1,...A,...B);
+  const sel=`<select id="ec_days" class="in" style="width:auto">${[[30,'Last 30 days'],[90,'Last 90 days'],[180,'Last 180 days'],[365,'Last 12 months'],[0,'All time']].map(([v,l])=>`<option value="${v}" ${days===v?'selected':''}>${l}</option>`).join('')}</select>`;
+  return pageHead('Entity Comparison','Enphase and EMD side by side'+(cost?', with delivery performance and freight cost.':', with delivery performance.'))+
+  `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div class="row" style="gap:8px"><label class="f" style="margin:0">Period ${sel}</label><span class="mu">${days?'Arrows compare with the '+days+' days before.':'All shipments on record.'}</span></div><span class="lgd"><i class="lg ENP"></i> Enphase <i class="lg EMD"></i> EMD</span></div></div>
+  <div class="kpis">${ENTITIES.map(e=>{const x=D[e].cur;return `<div class="kpi tile ${e==='EMD'?'emd':'acc'}"><small>${e}: shipments</small><b>${x.n}</b>${trend(x.n,D[e].prev&&D[e].prev.n>0?D[e].prev.n:null,'up')}</div><div class="kpi tile ${e==='EMD'?'emd':'acc'}"><small>${e}: on-time delivery</small><b>${x.ontime==null?'-':x.ontime+'%'}</b>${trend(x.ontime,D[e].prev&&D[e].prev.n>0?D[e].prev.ontime:null,'up')}</div>${cost?`<div class="kpi tile ${e==='EMD'?'emd':'acc'}"><small>${e}: freight per kg</small><b>${kg(x.perKg)}</b>${trend(x.perKg,D[e].prev&&D[e].prev.n>0?D[e].prev.perKg:null,'down')}</div>`:''}`}).join('')}</div>
+  <div class="card" style="padding:0"><div class="tbw"><table class="tb"><tr><th>Measure</th><th class="r">Enphase</th><th class="r">EMD</th><th>Head to head</th></tr>${rows.map(r=>`<tr><td>${esc(r[0])}${r[4]?' <span class="pill warn">Costs</span>':''}</td>${cell('Enphase',r)}${cell('EMD',r)}${bar(r)}</tr>`).join('')}</table></div></div>
+  <div class="card"><h3>Shipments by month</h3><div class="mbars">${mons.map((m,i)=>`<div class="mcol"><div class="mpair"><i class="ENP" style="height:${Math.round(100*A[i]/mx)}%" title="Enphase ${A[i]}"></i><i class="EMD" style="height:${Math.round(100*B[i]/mx)}%" title="EMD ${B[i]}"></i></div><small>${m.slice(5)}/${m.slice(2,4)}</small><small class="mu">${A[i]} | ${B[i]}</small></div>`).join('')}</div></div>`;
+}
+TABS.push({id:'entcmp',label:'Entity Comparison'});ACCESS_ITEMS.push({id:'entcmp',label:'Entity Comparison'});ICON.entcmp=ICON.dashboard;
+{const g=NAV_GROUPS.find(x=>x[0]==='Insights');if(g&&!g[1].includes('entcmp'))g[1].splice(g[1].indexOf('transit')+1,0,'entcmp')}
+{const m0=migrateData;migrateData=function(){m0.apply(this,arguments);S.settings=S.settings||{};if(!S.settings.entcmpV1&&S.access){S.settings.entcmpV1=1;Object.keys(S.access).forEach(r=>{const a=S.access[r];if(Array.isArray(a)&&a.includes('dashboard')&&!a.includes('entcmp'))a.push('entcmp')});if(typeof persistSoon==='function')persistSoon()}}}
+/* ---- render hook ---- */
+{const r2=render;render=function(){const x=r2.apply(this,arguments);try{const seg=document.getElementById('entSeg');if(seg)[...seg.children].forEach(b=>b.classList.toggle('on',b.dataset.ent===(S.ui.entF||'All')));tipRender();hintRender();defsApply();shipExtraButtons()}catch(e){}return x}}
+{let _t2=null;const mo2=new MutationObserver(()=>{clearTimeout(_t2);_t2=setTimeout(()=>{hintRender();shipExtraButtons()},80)});['#view','#modal'].forEach(s=>{const n=document.querySelector(s);if(n)mo2.observe(n,{childList:true,subtree:true})})}
+uiApply();
+
 const pickupCol=()=>colx('Pickup vs plan',sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '-';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?'<span class="ok-t">'+(d===0?'On time':(-d)+' day(s) early')+'</span>':'<span class="late-t">'+d+' day(s) late</span>'},sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?(d===0?'On time':(-d)+' early'):d+' late'});
 const pickupDatesCol=()=>colx('Pickup planned / actual',sh=>fmtS(sh.f.PickupPlanned)+' / '+fmtS(sh.f.PickupActual),sh=>(sh.f.PickupPlanned||'')+' / '+(sh.f.PickupActual||''));
 document.addEventListener('click',e=>{
@@ -7420,7 +7804,7 @@ const refsCell=sh=>`<div class="refs">${refPill('Inv',shipInvL(sh))}${refPill('M
 function shipIdCell(sh,line2){
   return `<b>${esc(sh.ref)}</b><br><small class="mu">${line2||[esc(sh.mode),esc(sh.stype||'Type not set')+(sh.nature==='DG'?' \u00b7 DG':''),esc(sh.route)].join(' \u00b7 ')}</small>`;
 }
-const shipHay=sh=>[sh.ref,sh.carrier,sh.route,sh.pos.join(' '),shipHbl(sh).join(' '),shipMbl(sh).join(' '),shipInvL(sh).join(' '),shipCont(sh).join(' '),(sh.lines.find(l=>l.ProjectName)||{}).ProjectName||'',sh.lines.map(l=>l.ASN||'').join(' '),sh.lines.map(l=>l.ItemNumber||'').join(' ')].join(' ').toLowerCase();
+const shipHay=sh=>[sh.ref,(S.prevIds&&S.prevIds[sh.ref]||[]).join(' '),sh.entity,sh.carrier,sh.route,sh.pos.join(' '),shipHbl(sh).join(' '),shipMbl(sh).join(' '),shipInvL(sh).join(' '),shipCont(sh).join(' '),(sh.lines.find(l=>l.ProjectName)||{}).ProjectName||'',sh.lines.map(l=>l.ASN||'').join(' '),sh.lines.map(l=>l.ItemNumber||'').join(' ')].join(' ').toLowerCase();
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='ms_q'){S.ui.msQ=t.value;clearTimeout(window._mst);window._mst=setTimeout(()=>{const p=t.selectionStart;render();const n=document.getElementById('ms_q');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}},250)}});
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.ch==='msRefs'){uiSet({refs:t.checked});render()}});
 
@@ -7467,7 +7851,7 @@ function render(){
   $('#demoDate').value=S.today;$('#roleSel').value=S.role;{const dl=$('#demoDate').closest('label');if(dl)dl.style.display=CLOCK.mode==='real'?'none':''}
   {const isC=S.role==='Carrier Partner';$('#carrierLbl').style.display=isC?'':'none';if(isC)$('#carrierSel').innerHTML=carriersList().map(c=>`<option ${c===S.carrier?'selected':''}>${esc(c)}</option>`).join('')}
   {const isW=S.role==='Warehouse Team';$('#whTeamLbl').style.display=isW?'':'none';if(isW)$('#whTeamSel').innerHTML=S.users.filter(u=>u.Role==='Warehouse Team').map(u=>`<option value="${esc(u.UserEmail)}" ${u.UserEmail===S.whTeam?'selected':''}>${esc(u.DisplayName)} (${esc(u.Warehouses||'no warehouse')})</option>`).join('')}
-  const V={track:viewTrack,request:viewRequest,milestones:viewMilestones,carrierupdates:viewCarrierUpdates,warehouse:viewWarehouse,dataquality:viewDataQuality,tasks:viewTasks,reports:viewReports,rptdl:viewRptDl,faudit:viewFAudit,rg:viewRG,redirects:viewRedirects,scm:viewScm,slotreq:viewSlotReq,slotmgmt:viewSlotMgmt,freighttrends:viewFreightTrends,dashboard:viewDash,carrier:viewCarrier,transit:viewTransit,commercial:viewCommercial,admin:viewAdmin,team:viewTeam};
+  const V={track:viewTrack,request:viewRequest,milestones:viewMilestones,carrierupdates:viewCarrierUpdates,warehouse:viewWarehouse,dataquality:viewDataQuality,tasks:viewTasks,reports:viewReports,entcmp:viewEntCmp,rptdl:viewRptDl,faudit:viewFAudit,rg:viewRG,redirects:viewRedirects,scm:viewScm,slotreq:viewSlotReq,slotmgmt:viewSlotMgmt,freighttrends:viewFreightTrends,dashboard:viewDash,carrier:viewCarrier,transit:viewTransit,commercial:viewCommercial,admin:viewAdmin,team:viewTeam};
   $('#sampleFlag').innerHTML=hasSample()?'<span class="pill warn">Sample history loaded</span><button class="btn sm" data-act="sampleRemove">Remove</button>':'';
   $('#view').innerHTML=towerStrip()+V[S.view]();
   if(S.view==='request'&&S.ui.reqTab!=='bulk')syncForm();
