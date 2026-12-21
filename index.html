@@ -478,6 +478,16 @@ body:not(.roomy) .tabs{gap:16px;margin-bottom:10px}
 .tb tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 60%,transparent)}.tb tr:hover td{background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
 .tb th{position:sticky;top:0;z-index:1}
 @media(max-width:640px){.entsw .mu{display:none}.entseg button{padding:5px 8px}.tipbar{font-size:12.5px}}
+
+.titlebar .tb-right{margin-left:auto}.helpbtn{margin-left:10px;white-space:nowrap}
+.entsw2{float:right;display:flex;align-items:center;gap:8px;margin:2px 0 8px 16px}.entsw2.solo{float:none;justify-content:flex-end;margin:0 0 8px}
+.entsw2 .entseg{border:0;gap:6px;overflow:visible;margin-left:0}
+.entsw2 .entseg button{border:1px solid currentColor;border-radius:8px;background:transparent;padding:5px 13px;font-weight:600;cursor:pointer}
+.entsw2 .entseg button[data-ent=All]{color:#334155}.entsw2 .entseg button[data-ent=Enphase]{color:#C2570C}.entsw2 .entseg button[data-ent=EMD]{color:#1D4FA8}
+.entsw2 .entseg button.on[data-ent=All]{background:#334155;border-color:#334155;color:#fff}.entsw2 .entseg button.on[data-ent=Enphase]{background:var(--accent);border-color:var(--accent);color:#fff}.entsw2 .entseg button.on[data-ent=EMD]{background:#1D4FA8;border-color:#1D4FA8;color:#fff}
+:root[data-theme="dark"] .entsw2 .entseg button[data-ent=All]{color:#CBD5E1}:root[data-theme="dark"] .entsw2 .entseg button.on[data-ent=All]{background:#E2E8F0;border-color:#E2E8F0;color:#0F172A}
+.previd{margin-left:14px;white-space:nowrap}
+@media(max-width:640px){.entsw2{float:none;margin:0 0 8px}}
 </style>
 </head>
 <body>
@@ -735,10 +745,19 @@ const isLateNow=sh=>!sh.cancelled&&sh.status!=='Delivered'&&!!sh.due&&sh.due<S.t
 function nextRef(ent){
   const [y,m]=S.today.split('-');return nextRefFor(ENT_CODE[ent]||'ENP',y.slice(2)+m);
 }
+function entDemoRefs(){
+  const d=new Set();S.lines.forEach(l=>{if(l.Notes==='Sample history')d.add(String(l.ShipmentRef))});
+  Object.keys(S.prevIds||{}).forEach(k=>{const a=S.prevIds[k];if(Array.isArray(a)&&/^(SHP|SMP)-/.test(a[0]||''))d.add(k)});
+  return d;
+}
 function nextRefFor(code,yymm){
-  const pre=code+'-'+yymm+'-';
-  let mx=0;S.lines.forEach(l=>{const r=String(l.ShipmentRef);if(r.startsWith(pre)){const n=parseInt(r.slice(pre.length),10);if(n>mx)mx=n}});
-  return pre+String(mx+1).padStart(4,'0');
+  /* one running number per Entity for the whole calendar year; demo shipments are not counted; a number is never reused */
+  const yy=yymm.slice(0,2),demo=entDemoRefs(),rx=new RegExp('^'+code+'-'+yy+'\\d{2}-(\\d+)$'),used=new Set();
+  let mx=0;
+  S.lines.forEach(l=>{const r=String(l.ShipmentRef);used.add(r);const m=rx.exec(r);if(m&&!demo.has(r)){const n=parseInt(m[1],10);if(n>mx)mx=n}});
+  let n=mx+1,ref;
+  do{ref=code+'-'+yymm+'-'+String(n).padStart(4,'0');n++}while(used.has(ref));
+  return ref;
 }
 
 function pill(sh){
@@ -3111,7 +3130,7 @@ function monBarHTML(){
 {const s0=addSampleHistory;addSampleHistory=function(){const r=s0.apply(this,arguments);S.lines.forEach(l=>{if(l.Mode)l.Mode=normMode(l.Mode);if(l.ContainerType)l.ContainerType=normCtype(l.ContainerType)});return r}}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='f_ctype'){const b=document.getElementById('setptBox');if(b){b.style.display=isReefer(e.target.value)?'':'none';if(!isReefer(e.target.value)){const i=document.getElementById('f_setpt');if(i)i.value=''}}}});
 /* ========== demo sign-in (email and password), problem log, report a problem ========== */
-const APP_BUILD='site build 2026-12-15 18:29 UTC';
+const APP_BUILD='site build 2026-12-21 09:53 UTC';
 const ErrLog={key:'ect.errors',max:60,
   add(kind,msg,src){try{const a=JSON.parse(localStorage.getItem(this.key)||'[]');a.push({t:new Date().toISOString(),kind,msg:String(msg==null?'':msg).slice(0,300),src:String(src||'').slice(0,160),view:(typeof S!=='undefined'&&S&&S.view)||'',role:(typeof S!=='undefined'&&S&&S.role)||''});while(a.length>this.max)a.shift();localStorage.setItem(this.key,JSON.stringify(a))}catch(e){}},
   list(){try{return JSON.parse(localStorage.getItem(this.key)||'[]')}catch(e){return []}},
@@ -7390,8 +7409,7 @@ function entMigrate(){
 }
 {const m0=migrateData;migrateData=function(){m0.apply(this,arguments);try{entMigrate()}catch(e){console.error('Entity migration',e)}}}
 function entRename(ref,ent){
-  const m=/^[A-Z]+-(\d{4})-\d+$/.exec(ref),t=S.today.split('-'),yymm=m?m[1]:t[0].slice(2)+t[1];
-  const nr=nextRefFor(ENT_CODE[ent],yymm),map={};map[ref]=nr;
+  const nr=nextRef(ent),map={};map[ref]=nr;
   refRewrite(map);
   S.prevIds=S.prevIds||{};S.prevIds[nr]=[...(S.prevIds[ref]||[]),ref];delete S.prevIds[ref];
   return nr;
@@ -7700,6 +7718,41 @@ TABS.push({id:'entcmp',label:'Entity Comparison'});ACCESS_ITEMS.push({id:'entcmp
 {const r2=render;render=function(){const x=r2.apply(this,arguments);try{const seg=document.getElementById('entSeg');if(seg)[...seg.children].forEach(b=>b.classList.toggle('on',b.dataset.ent===(S.ui.entF||'All')));tipRender();hintRender();defsApply();shipExtraButtons()}catch(e){}return x}}
 {let _t2=null;const mo2=new MutationObserver(()=>{clearTimeout(_t2);_t2=setTimeout(()=>{hintRender();shipExtraButtons()},80)});['#view','#modal'].forEach(s=>{const n=document.querySelector(s);if(n)mo2.observe(n,{childList:true,subtree:true})})}
 uiApply();
+
+/* ===== Layout: Help in the top bar, Entity switch in the page title row ===== */
+function entSwitchInit(){
+  const bar=document.querySelector('.titlebar');if(!bar||document.getElementById('helpBtn'))return;
+  const b=document.createElement('button');b.type='button';b.id='helpBtn';b.className='btn sm helpbtn';b.dataset.act='helpOpen';b.title='Help for this page (press ?)';b.textContent='? Help';
+  bar.appendChild(b);
+}
+function entPlace(){
+  try{
+    const v=document.getElementById('view');if(!v||!v.firstElementChild)return;
+    document.querySelectorAll('.entsw2').forEach(x=>x.remove());
+    const cur=S.ui.entF||'All',w=document.createElement('div');w.className='entsw2';
+    w.innerHTML='<span class="mu">Entity</span><div class="entseg" role="group" aria-label="Show shipments for Entity">'+['All','Enphase','EMD'].map(e=>`<button type="button" data-ent="${e}" class="${cur===e?'on':''}" aria-pressed="${cur===e}">${e}</button>`).join('')+'</div>';
+    const ph=v.querySelector('.ph');
+    if(ph)ph.prepend(w);else{w.classList.add('solo');v.prepend(w)}
+  }catch(e){}
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.entsw2 [data-ent]');if(!b)return;S.ui.entF=b.dataset.ent;render();toast(b.dataset.ent==='All'?'Showing both entities':'Showing '+b.dataset.ent+' only')});
+{const r3=render;render=function(){const x=r3.apply(this,arguments);entPlace();return x}}
+{let _t3=null;const mo3=new MutationObserver(()=>{clearTimeout(_t3);_t3=setTimeout(()=>{const v=document.getElementById('view');if(v&&v.firstElementChild&&!v.querySelector('.entsw2'))entPlace()},80)});const n=document.getElementById('view');if(n)mo3.observe(n,{childList:true})}
+/* Previous ID in the shipment window, and a note in the Edit window */
+function prevIdRender(){
+  try{
+    document.querySelectorAll('#modal .revhdr').forEach(h=>{
+      if(h.dataset.pv)return;const a=[...h.querySelectorAll('.idlink')].find(x=>ENT_RX.test(x.textContent.trim()));if(!a)return;
+      const p=(S.prevIds||{})[a.textContent.trim()];h.dataset.pv='1';if(!p||!p.length)return;
+      const s=document.createElement('span');s.className='previd';s.innerHTML='<span class="mu">Previous ID</span> <b>'+p.map(esc).join(', ')+'</b>';h.appendChild(s);
+    });
+    document.querySelectorAll('#modal label').forEach(l=>{
+      if(l.dataset.entnote)return;const tn=[...l.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
+      if(tn&&tn.textContent.replace(/\s*\*\s*$/,'').trim()==='Entity'&&l.querySelector('select')){l.dataset.entnote='1';const s=document.createElement('small');s.className='mu';s.style.display='block';s.textContent='Changing the Entity gives this shipment a new ID. The old ID is kept and stays searchable.';l.appendChild(s)}
+    });
+  }catch(e){}
+}
+{let _t4=null;const mo4=new MutationObserver(()=>{clearTimeout(_t4);_t4=setTimeout(prevIdRender,80)});const n=document.getElementById('modal');if(n)mo4.observe(n,{childList:true,subtree:true})}
 
 const pickupCol=()=>colx('Pickup vs plan',sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '-';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?'<span class="ok-t">'+(d===0?'On time':(-d)+' day(s) early')+'</span>':'<span class="late-t">'+d+' day(s) late</span>'},sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?(d===0?'On time':(-d)+' early'):d+' late'});
 const pickupDatesCol=()=>colx('Pickup planned / actual',sh=>fmtS(sh.f.PickupPlanned)+' / '+fmtS(sh.f.PickupActual),sh=>(sh.f.PickupPlanned||'')+' / '+(sh.f.PickupActual||''));

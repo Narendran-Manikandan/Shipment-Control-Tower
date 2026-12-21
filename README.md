@@ -28,9 +28,9 @@ A live demo of a shipment control tower for global logistics: track every shipme
 | ![Entity comparison](docs/09-entity-comparison.png) | ![Entity filter](docs/08-entity-filter-emd.png) |
 
 ## Shipment IDs and Entities
-- `ENP-2612-0001` is an Enphase shipment, `EMD-2612-0001` an EMD shipment: Entity code, year and month, running number.
-- Each Entity has its own running number.
-- Entity can be changed later. The ID follows, and the old ID stays searchable as the **Previous ID**.
+- `ENP-2612-1385` is an Enphase shipment, `EMD-2612-0042` an EMD shipment: Entity code, year and month, then a running number.
+- Each Entity has its own running number for the whole calendar year. It restarts at 1 each 1 January (`ENP-2701-0001`).
+- Entity can be changed later. The shipment gets the next ID for the new Entity, and the old ID stays searchable as the **Previous ID**.
 - **Bulk upload:** the template has an `Entity` column (Enphase or EMD) on every row.
 
 ## Files in this repository
