@@ -1,5 +1,16 @@
 # Change log
 
+## 24 Dec 2026 (late)
+
+- **Movement Type (Inbound / Outbound / Transfers)** is a required field on every shipment: request form, bulk upload (column `MovementType`), edit window, Update Existing, Data Quality, audit log, Control Tower strip, Entity Comparison table, a coloured chip beside the Entity chip, and a Movement column after Entity in every shipment export and emailed report. A Movement switch beside the Entity switch filters every page.
+- **Renamed:** the old "Movement type" (Freight / Courier) is now **Service** (optional). Existing values were moved across.
+- **Existing shipments** were set to Inbound and flagged in Data Quality (Low) for confirmation. Sample shipments got a mix of the three types.
+- **Invoice types are configurable** (Administration, Finance and payment, Invoice Types): up to 11 own types plus Other. Add, rename, reorder, switch off, remove (a used type can only be switched off).
+- **Fix:** "Describe the other charge" is greyed out until Other is ticked (hidden boxes were showing on several forms).
+- **Logistics users can submit invoices on behalf of a carrier** from the shipment window, and see them under "Invoices I Submitted" on the Freight Audit page.
+- **Visual polish:** softer shadows, glossy buttons, sidebar gradient, equal KPI tiles, striped rows, merged Control Tower filters, phone tables as cards, fade-in animation (respects reduced-motion). Light, Dark and Auto kept.
+- **Live mode:** when shared (Supabase) storage is on, the demo bar and master-file dock are hidden.
+
 ## 24 Dec 2026
 
 - **Freight Audit Team.** The old "Payment Party" setting is now the Freight Audit Team (Administration, Finance and payment). It takes a group mailbox or several addresses. The team does not reply by email.

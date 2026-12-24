@@ -26,6 +26,12 @@
 - The first time this build opens existing data, old IDs (`YC-...`) are converted to `ENP-...` with Entity = Enphase. This is a one-time, in-place change. **Export a backup first** (Administration, Settings, Data and demo, Data backup).
 - Access is not limited by Entity. It follows shipper, consignee, warehouse and carrier, as agreed.
 
+## 3b. Movement Type, invoice types, live look
+
+- Every shipment has a required Movement Type (Inbound / Outbound / Transfers). Bulk files need a `MovementType` column; the old Freight/Courier column is now `Service`.
+- Invoice types are managed in Administration, Finance and payment.
+- With shared storage configured the app hides the demo bar and master-file dock automatically (no code change needed for go-live).
+
 ## 3a. Guidance and personal settings
 - Tips, field hints, remembered carrier/warehouse/shipper and spacing choice are stored in each user's own browser (`localStorage`). They are not shared between devices and hold no shipment data.
 

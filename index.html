@@ -51,7 +51,7 @@ nav{padding:8px 0}
 .in,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line2);border-radius:6px;background:var(--panel);color:var(--ink);width:100%}
 textarea{min-height:110px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
 .in.bad{border-color:var(--late)}
-label.f{display:block;font-size:12px;color:var(--muted)}label.f>.in,label.f>select{margin-top:3px;color:var(--ink);font-size:14px}
+[hidden]{display:none!important}label.f{display:block;font-size:12px;color:var(--muted)}label.f>.in,label.f>select{margin-top:3px;color:var(--ink);font-size:14px}
 .btn{border:1px solid var(--line2);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600;font-size:13px}
 .btn:hover{border-color:var(--muted)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -448,6 +448,11 @@ body.compact .tb td,body.compact .tb th{padding:4px 8px;font-size:12px;line-heig
 .lnk{background:none;border:0;padding:0;color:inherit;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;opacity:.85}.lnk:hover{opacity:1}
 
 .entb{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;font-size:10.5px;font-weight:600;letter-spacing:.2px;vertical-align:middle;line-height:1.5;background:#FFF1E6;color:#B4540A;border:1px solid #F7C9A0}
+.mvb{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:9px;font-size:10.5px;font-weight:600;letter-spacing:.2px;vertical-align:middle;line-height:1.5;border:1px solid transparent}
+.mvb.Inbound{background:#E4F4EA;color:#1D6B3F;border-color:#B7E0C6}.mvb.Outbound{background:#F0E8FA;color:#5B3492;border-color:#D4C0EE}.mvb.Transfers{background:#DFF3F5;color:#0B6B74;border-color:#B2DDE2}
+:root[data-theme="dark"] .mvb.Inbound{background:#16301F;color:#8FD3A9;border-color:#245536}:root[data-theme="dark"] .mvb.Outbound{background:#2A1F3D;color:#C7A9EE;border-color:#46346A}:root[data-theme="dark"] .mvb.Transfers{background:#12303A;color:#8DD0D8;border-color:#1F5560}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mvb.Inbound{background:#16301F;color:#8FD3A9;border-color:#245536}:root:not([data-theme="light"]) .mvb.Outbound{background:#2A1F3D;color:#C7A9EE;border-color:#46346A}:root:not([data-theme="light"]) .mvb.Transfers{background:#12303A;color:#8DD0D8;border-color:#1F5560}}
+.movseg{margin-left:4px}.entsw2{flex-wrap:wrap;row-gap:6px}@media (max-width:760px){.entsw2>.mu:nth-of-type(2){flex-basis:100%;margin-left:0!important}.movseg{margin-left:0}}
 .entb.EMD{background:#E8F0FE;color:#1D4FA8;border-color:#BCD0F5}
 :root[data-theme="dark"] .entb{background:#3A2A1B;color:#F2B27C;border-color:#5B4129}:root[data-theme="dark"] .entb.EMD{background:#1B2A44;color:#9DB9F2;border-color:#2F4A78}
 .entsw{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px}.entsw select{padding:4px 8px;border:1px solid var(--line2);border-radius:6px;background:var(--card,#fff);color:inherit}
@@ -488,6 +493,63 @@ body:not(.roomy) .tabs{gap:16px;margin-bottom:10px}
 :root[data-theme="dark"] .entsw2 .entseg button[data-ent=All]{color:#CBD5E1}:root[data-theme="dark"] .entsw2 .entseg button.on[data-ent=All]{background:#E2E8F0;border-color:#E2E8F0;color:#0F172A}
 .previd{margin-left:14px;white-space:nowrap}
 @media(max-width:640px){.entsw2{float:none;margin:0 0 8px}}
+/* ===== visual polish (24 Dec 2026): depth, buttons, tiles, tables, focus, readability, motion ===== */
+:root{--muted:#565B5D;--radius:12px;--sh1:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.06);--sh2:0 2px 4px rgba(16,24,40,.06),0 12px 28px rgba(16,24,40,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--muted:#A9AFB0;--sh1:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.28);--sh2:0 2px 4px rgba(0,0,0,.4),0 12px 28px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--muted:#A9AFB0;--sh1:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.28);--sh2:0 2px 4px rgba(0,0,0,.4),0 12px 28px rgba(0,0,0,.4)}
+.card{box-shadow:var(--sh1);border-radius:var(--radius)}
+.mbox{box-shadow:0 24px 64px rgba(0,0,0,.28);border-radius:14px}
+.side{background:linear-gradient(180deg,color-mix(in srgb,var(--side) 88%,#fff),var(--side) 55%)}
+.brand{border-bottom:1px solid rgba(255,255,255,.07)}
+.nav-g,.nav-gh{color:#AEB6BB;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.nav-i{transition:background .15s ease,color .15s ease}.nav-i:hover{background:rgba(255,255,255,.07)}
+.nav-i.on{background:linear-gradient(90deg,rgba(243,112,33,.30),rgba(243,112,33,.08));color:#fff;box-shadow:inset 3px 0 0 var(--accent)}
+.btn{background:linear-gradient(180deg,var(--panel),var(--panel2));border-color:var(--line2);box-shadow:0 1px 1px rgba(16,24,40,.05);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+.btn:hover{box-shadow:0 3px 8px rgba(16,24,40,.12);transform:translateY(-1px)}.btn:active{transform:none;box-shadow:none}
+.btn.pri{background:linear-gradient(180deg,#FF8A3D,#F26A1B 60%,#E85F10);border-color:#D9560C;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(150,60,0,.35)}
+.btn.pri:hover{filter:brightness(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px rgba(243,112,33,.38)}
+.btn[disabled],.btn:disabled{opacity:.5;transform:none;box-shadow:none;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.in:focus,select:focus,textarea:focus,input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent)}
+select.in,label.f>select,select.in.sm{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237A8084' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:32px}
+select[multiple]{background-image:none;padding-right:10px}
+.kpis{grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:14px}
+.kpi{min-height:96px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh1);transition:transform .15s ease,box-shadow .15s ease}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.kpi small{min-height:2.4em;line-height:1.2}
+body:not(.compact) .tb td{padding:13px 12px}
+.tb tr:nth-child(even) td{background:color-mix(in srgb,var(--panel2) 55%,transparent)}
+.tb tr:hover td{background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
+.tb th{text-transform:none;letter-spacing:.01em;color:var(--muted);font-weight:600}
+.pill{box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.mu,.hint{color:var(--muted)}
+.ph p{font-size:14px;line-height:1.5;max-width:78ch}
+.ph h1{letter-spacing:-.015em}
+.demobar{padding:3px 24px;font-size:11.5px;gap:10px}
+.demobar .btn{padding:3px 9px;font-size:11.5px}
+.mfdock{opacity:.97}
+@media (min-width:981px){.mfdock{left:12px!important;right:auto!important;bottom:12px!important;max-width:238px;flex-wrap:wrap;gap:6px;padding:8px 10px;font-size:12px}}
+.movseg button{border:1px solid var(--line2);background:transparent;color:var(--ink);font-weight:600}
+.movseg button[data-mov=Inbound]{color:#1D6B3F;border-color:#9CD3B1}.movseg button[data-mov=Outbound]{color:#5B3492;border-color:#C7AEE8}.movseg button[data-mov=Transfers]{color:#0B6B74;border-color:#9DD3D9}
+.movseg button.on{color:#fff!important;border-color:transparent}
+.movseg button[data-mov=All].on{background:#2B3945}.movseg button[data-mov=Inbound].on{background:#1F8A52}.movseg button[data-mov=Outbound].on{background:#6B3FB0}.movseg button[data-mov=Transfers].on{background:#0E8791}
+:root[data-theme="dark"] .movseg button[data-mov=Inbound]{color:#8FD3A9}:root[data-theme="dark"] .movseg button[data-mov=Outbound]{color:#C7A9EE}:root[data-theme="dark"] .movseg button[data-mov=Transfers]{color:#8DD0D8}
+body.live .demobar,body.live .mfdock{display:none!important}
+.tbw{border-radius:10px}
+.view>*{animation:fadeUp .22s ease both}
+.modal .mbox{animation:popIn .18s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.98) translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#fbMerged{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
+@media (max-width:620px){
+ table.tb.cards{display:block;border:0}table.tb.cards tr{display:block;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:6px 12px;background:var(--panel);box-shadow:var(--sh1)}
+ table.tb.cards tr:has(th){display:none}
+ table.tb.cards td{display:flex;justify-content:space-between;gap:14px;border:0;padding:6px 0;background:none!important;text-align:right}
+ table.tb.cards td::before{content:attr(data-label);color:var(--muted);font-size:12px;text-align:left;flex:none;max-width:45%}
+ table.tb.cards td:empty,table.tb.cards td[data-label=""]:empty{display:none}
+ .tbw{overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -616,9 +678,10 @@ const TAB_BY_LABEL=Object.assign(Object.fromEntries(TABS.map(t=>[t.label,t.id]))
 const MS={Pickup:{plan:'PickupPlanned',act:'PickupActual',status:'Picked up',label:'Pickup'},ETD:{plan:'ETDPlanned',act:'ETDActual',status:'In transit',label:'ETD (departure)'},
  ETA:{plan:'ETA',act:'ETAActual',status:'Out for delivery',label:'ETA (arrival)'},Delivery:{plan:'',act:'DeliveredOn',status:'Delivered',label:'Delivery'}};
 const SEARCH_FIELDS=[['PONumber','PO number'],['InvoiceNumber','Invoice number'],['ItemNumber','Item number'],['HBL_HAWB_Tracking','Tracking number'],['ContainerNumber','Container number']];
+const MOVES=['Inbound','Outbound','Transfers'];const movNorm=v=>{const s=String(v==null?'':v).trim().toLowerCase();return MOVES.find(m=>m.toLowerCase()===s)||(s==='transfer'?'Transfers':'')};
 const ENTITIES=['Enphase','EMD'],ENT_CODE={Enphase:'ENP',EMD:'EMD'};let _entSkip=0;
 const entNorm=v=>{const s=String(v==null?'':v).trim().toLowerCase();return s==='enphase'||s==='enp'?'Enphase':s==='emd'?'EMD':''};
-const BULK_COLS=['Entity','ShipmentGroup','Shipper','Consignee','Carrier','Mode','IncoTerm','Freight','MovementType','ShipmentType','NatureOfGoods','OriginCountry','OriginPort','DestinationCountry','DestinationPort','WarehouseDestination','PickupPlanned','ETDPlanned','ETA','ESTDelivery','NominatedOn','PickupActual','ETDActual','ETAActual','DeliveredOn','CurrentLocation','MBL_MAWB','HBL_HAWB_Tracking','ContainerType','Containers','ContainerNumber','ReeferSetPoint','Packages','WeightKg','Cbm','PONumber','InvoiceNumber','InvoiceDate','ItemNumber','ItemQty'];
+const BULK_COLS=['Entity','MovementType','ShipmentGroup','Shipper','Consignee','Carrier','Mode','IncoTerm','Freight','Service','ShipmentType','NatureOfGoods','OriginCountry','OriginPort','DestinationCountry','DestinationPort','WarehouseDestination','PickupPlanned','ETDPlanned','ETA','ESTDelivery','NominatedOn','PickupActual','ETDActual','ETAActual','DeliveredOn','CurrentLocation','MBL_MAWB','HBL_HAWB_Tracking','ContainerType','Containers','ContainerNumber','ReeferSetPoint','Packages','WeightKg','Cbm','PONumber','InvoiceNumber','InvoiceDate','ItemNumber','ItemQty'];
 const ICON={
  track:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
  request:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg>',
@@ -717,7 +780,7 @@ const can=id=>(S.access[S.role]||[]).includes(id);
 /* ---------- shipments derived from item lines ---------- */
 const carriersList=()=>uniq(visLines().map(l=>l.Carrier)).sort();
 const carrierEmail=c=>{const u=(S.users||[]).find(u=>u.Role==='Carrier Partner'&&u.Carrier===c);return u?u.UserEmail:'dispatch@'+c.toLowerCase().replace(/[^a-z0-9]+/g,'')+'.example'};
-function shipsAll(){let a=shipsAll0();if(!_entSkip&&S.ui&&S.ui.entF&&S.ui.entF!=='All')a=a.filter(s=>s.entity===S.ui.entF);const sc=partnerScope();return sc?a.filter(s=>sc.has(s.shipper,s.consignee)):a}
+function shipsAll(){let a=shipsAll0();if(!_entSkip&&S.ui&&S.ui.entF&&S.ui.entF!=='All')a=a.filter(s=>s.entity===S.ui.entF);if(!_entSkip&&S.ui&&S.ui.movF&&S.ui.movF!=='All')a=a.filter(s=>s.movement===S.ui.movF);const sc=partnerScope();return sc?a.filter(s=>sc.has(s.shipper,s.consignee)):a}
 function shipsAll0(){
   const m=new Map();
   S.lines.forEach(l=>{if(!m.has(l.ShipmentRef))m.set(l.ShipmentRef,[]);m.get(l.ShipmentRef).push(l)});
@@ -726,7 +789,7 @@ function shipsAll0(){
     return {ref,lines:ls,f,shipper:f.Shipper,consignee:f.Consignee,carrier:f.Carrier,mode:f.Mode,inco:f.IncoTerm,freight:f.Freight,status:f.CurrentStatus,
       nominated:(ls.find(l=>l.NominatedOn)||{}).NominatedOn||'',weight:sum('WeightKg'),packages:sum('Packages'),cbm:sum('Cbm'),
       due:f.ESTDelivery||f.ETA||'',dueRev:f.DeliveryRevised||'',dueL:f.DeliveryRevised||f.ESTDelivery||f.ETA||'',pos:uniq(ls.map(l=>l.PONumber)),containers:uniq(ls.map(l=>l.ContainerNumber)),
-      route:(f.OriginPort||'')+' to '+(f.DestinationPort||''),stype:(()=>{const t=uniq(ls.map(l=>l.ShipmentType));return t.length>1?'Mixed':(t[0]||f.ShipmentType||'')})(),types:uniq(ls.map(l=>l.ShipmentType)),nature:ls.some(l=>l.NatureOfGoods==='DG')?'DG':(f.NatureOfGoods||''),sample:f.Notes==='Sample history',cancelled:f.CurrentStatus==='Cancelled',entity:ENTITIES.includes(f.Entity)?f.Entity:'Enphase'};
+      route:(f.OriginPort||'')+' to '+(f.DestinationPort||''),stype:(()=>{const t=uniq(ls.map(l=>l.ShipmentType));return t.length>1?'Mixed':(t[0]||f.ShipmentType||'')})(),types:uniq(ls.map(l=>l.ShipmentType)),nature:ls.some(l=>l.NatureOfGoods==='DG')?'DG':(f.NatureOfGoods||''),sample:f.Notes==='Sample history',cancelled:f.CurrentStatus==='Cancelled',entity:ENTITIES.includes(f.Entity)?f.Entity:'Enphase',movement:MOVES.includes(f.MovementType)?f.MovementType:'Inbound'};
   });
 }
 function ships(){return shipsAll().filter(s=>!s.cancelled)}
@@ -1902,7 +1965,7 @@ function whTableHTML(){
 }
 /* ========== edit shipments, update by upload, data quality ========== */
 const SH_FIELDS=[
- ['Entity','Entity','list',1], ['Shipper','Shipper','text',1],['Consignee','Consignee','text',1],['Carrier','Carrier','text',1],
+ ['Entity','Entity','list',1], ['MovementType','Movement type','list',1], ['Shipper','Shipper','text',1],['Consignee','Consignee','text',1],['Carrier','Carrier','text',1],
  ['Mode','Mode','list',1],['IncoTerm','Incoterm','list',1],['Freight','Freight paid by','list',1],
  ['ShipmentType','Shipment type','list',1],['NatureOfGoods','Nature of goods','list',1],
  ['OriginCountry','Origin country','text',1],['OriginPort','Origin port','text',1],
@@ -1914,7 +1977,7 @@ const SH_FIELDS=[
  ['PickupPlanned','Planned pickup','date',1,'plan'],['ETDPlanned','Planned ETD','date',0,'plan'],['ETA','Planned ETA','date',1,'plan'],['ESTDelivery','Planned delivery','date',0,'plan'],
  ['FreeDays','Free days after arrival','int',0],
  ['Notes','Notes','text',0]];
-const SH_LISTS={Entity:()=>ENTITIES,Mode:()=>MODES,ContainerType:()=>CTYPES,IncoTerm:()=>INCOS,Freight:()=>['Your Company','Shipper'],ShipmentType:()=>TYPES,NatureOfGoods:()=>NATURES};
+const SH_LISTS={Entity:()=>ENTITIES,MovementType:()=>MOVES,Mode:()=>MODES,ContainerType:()=>CTYPES,IncoTerm:()=>INCOS,Freight:()=>['Your Company','Shipper'],ShipmentType:()=>TYPES,NatureOfGoods:()=>NATURES};
 const shF=k=>SH_FIELDS.find(f=>f[0]===k);
 const shHeader=sh=>{const o={};SH_FIELDS.forEach(([k,l,t,req,tag])=>{if(tag==='first'){const s=sh.lines.reduce((a,x)=>a+num(x[k]),0);o[k]=s>0?String(Math.round(s*1000)/1000):''}else o[k]=sh.lines[0][k]==null?'':String(sh.lines[0][k])});return o};
 const shConv=(f,v)=>{v=String(v==null?'':v).trim();return (f[2]==='num'||f[2]==='int'||f[2]==='temp')?(v===''?'':num(v)):v};
@@ -2012,7 +2075,7 @@ function editRender(){
   const grp=(title,keys,note)=>`<h3 class="sec">${title}</h3>${note?`<p class="hint" style="margin:0 0 8px">${note}</p>`:''}<div class="g3">${keys.map(k=>fld(shF(k))).join('')}</div>`;
   openModal(`<div class="mh"><div><h2>Edit ${esc(E.ref)}</h2><div class="mu">${esc(sh.route)}, ${esc(sh.status)}. Every change is recorded in the audit log.${sh.status==='Delivered'?' This shipment is delivered, so its carrier, mode, warehouse and planned dates are locked.':''}</div></div><button class="x" data-act="close" aria-label="Close">&times;</button></div>
   ${E.errs.length?`<div class="err" role="alert"><b>Please fix ${E.errs.length} thing${E.errs.length>1?'s':''} before saving</b><ul>${E.errs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
-  ${grp('Parties and goods',['Entity','Shipper','Consignee','Carrier','NatureOfGoods','Freight'])}
+  ${grp('Parties and goods',['Entity','MovementType','Shipper','Consignee','Carrier','NatureOfGoods','Freight'])}
   ${grp('Route',['Mode','IncoTerm','OriginCountry','OriginPort','DestinationCountry','DestinationPort','WarehouseDestination'])}
   ${grp('Cargo',['Packages','WeightKg','Cbm','ContainerType','Containers','ContainerNumber','ReeferSetPoint','MBL_MAWB','FreeDays','Notes'])}
   ${grp('Planned dates',['PickupPlanned','ETDPlanned','ETA','ESTDelivery'],'Changing a planned date corrects the original plan that on-time figures are measured against. To move a date because of a delay, record a new estimate in Milestone Management instead.')}
@@ -3130,7 +3193,7 @@ function monBarHTML(){
 {const s0=addSampleHistory;addSampleHistory=function(){const r=s0.apply(this,arguments);S.lines.forEach(l=>{if(l.Mode)l.Mode=normMode(l.Mode);if(l.ContainerType)l.ContainerType=normCtype(l.ContainerType)});return r}}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='f_ctype'){const b=document.getElementById('setptBox');if(b){b.style.display=isReefer(e.target.value)?'':'none';if(!isReefer(e.target.value)){const i=document.getElementById('f_setpt');if(i)i.value=''}}}});
 /* ========== demo sign-in (email and password), problem log, report a problem ========== */
-const APP_BUILD='site build 2026-12-24 16:17 UTC';
+const APP_BUILD='site build 2026-12-24 17:18 UTC';
 const ErrLog={key:'ect.errors',max:60,
   add(kind,msg,src){try{const a=JSON.parse(localStorage.getItem(this.key)||'[]');a.push({t:new Date().toISOString(),kind,msg:String(msg==null?'':msg).slice(0,300),src:String(src||'').slice(0,160),view:(typeof S!=='undefined'&&S&&S.view)||'',role:(typeof S!=='undefined'&&S&&S.role)||''});while(a.length>this.max)a.shift();localStorage.setItem(this.key,JSON.stringify(a))}catch(e){}},
   list(){try{return JSON.parse(localStorage.getItem(this.key)||'[]')}catch(e){return []}},
@@ -3776,7 +3839,7 @@ function singlePanel(){
    <div class="row sec"><button class="btn sm" data-act="open" data-ref="${esc(S.lastSaved.ref)}">Open shipment</button><button class="btn sm" data-act="dismissSaved">Dismiss</button></div></div>`:'';
   return saved+`<div id="formErr"></div>
   <div class="card"><h3>Shipment</h3><p class="hint" style="margin:-4px 0 10px">Reference <b id="refHint">${S.ui.entity?nextRef(S.ui.entity):'(select an Entity)'}</b> will be assigned when you save. The prefix follows the Entity: ENP for Enphase, EMD for EMD.</p>
-   <div class="g3" style="margin-bottom:12px"><label class="f">Entity *<select id="f_entity" class="in"><option value="">Select an Entity</option>${ENTITIES.map(x=>`<option ${S.ui.entity===x?'selected':''}>${x}</option>`).join('')}</select></label></div>
+   <div class="g3" style="margin-bottom:12px"><label class="f">Entity *<select id="f_entity" class="in"><option value="">Select an Entity</option>${ENTITIES.map(x=>`<option ${S.ui.entity===x?'selected':''}>${x}</option>`).join('')}</select></label><label class="f">Movement type *<select id="f_dir" class="in"><option value="">Select a movement type</option>${MOVES.map(x=>`<option ${S.ui.movement===x?'selected':''}>${x}</option>`).join('')}</select><small class="mu" style="display:block">Inbound: supplier to warehouse. Outbound: warehouse to customer. Transfers: warehouse to warehouse or supplier.</small></label></div>
    <div class="g3">
    <label class="f">Shipper${shipperFieldHTML()}</label>
    <label class="f">Consignee${consigneeFieldHTML()}</label>
@@ -3787,7 +3850,7 @@ function singlePanel(){
    <label class="f">Nature of goods<select id="f_nature" class="in"><option value="">Select DG or Non-DG</option>${NATURES.map(x=>`<option>${x}</option>`).join('')}</select></label>
    <label class="f">Incoterm<select id="f_inco" data-ch="inco">${opts(INCOS,'EXW')}</select></label>
    <label class="f">Freight arranged by<select id="f_freight">${opts(['Your Company','Shipper'],'Your Company')}</select></label>
-   <label class="f">Movement type<select id="f_move">${opts(['Freight','Courier'],'Freight')}</select></label>
+   <label class="f">Service<select id="f_move">${opts(['Freight','Courier'],'Freight')}</select></label>
    <label class="f">Origin country<input id="f_ocountry" class="in" list="dl_oc"></label><label class="f">Loading port (origin)<input id="f_oport" class="in" list="dl_op"></label>
    <label class="f">Destination country<input id="f_dcountry" class="in" list="dl_dc"></label><label class="f">Destination port<input id="f_dport" class="in" list="dl_dp"></label>
    <label class="f">Warehouse destination${whFieldHTML()}<small id="f_wh_type" class="mu"></small></label></div>
@@ -3817,7 +3880,7 @@ function createShipment(b,items){
   const st=b.deliveredOn?'Delivered':b.etaA?'Out for delivery':b.etdA?'In transit':b.pickupA?'Picked up':'Booked';
   const loc=b.loc||(b.deliveredOn?b.wh:b.op);
   items.forEach((it,i)=>{S.lines.push({ShipmentRef:ref,Entity:ENTITIES.includes(b.entity)?b.entity:'Enphase',LineID:ref+'-'+pad(i+1),Shipper:b.shipper,Consignee:b.consignee,InvoiceNumber:it.inv,InvoiceDate:it.date||'',PONumber:it.po,ItemNumber:it.item,ItemQty:it.qty,
-    Packages:i===0?b.packages:'',WeightKg:i===0?b.weight:'',Cbm:i===0?(b.cbm||''):'',Containers:b.containers||'',ContainerType:b.ctype||'',IncoTerm:b.inco,Freight:b.freight,MovementType:b.move,ShipmentType:it.stype||b.stype||'',NatureOfGoods:b.nature||'',Mode:b.mode,
+    Packages:i===0?b.packages:'',WeightKg:i===0?b.weight:'',Cbm:i===0?(b.cbm||''):'',Containers:b.containers||'',ContainerType:b.ctype||'',IncoTerm:b.inco,Freight:b.freight,Service:b.move,MovementType:MOVES.includes(b.direction)?b.direction:'Inbound',ShipmentType:it.stype||b.stype||'',NatureOfGoods:b.nature||'',Mode:b.mode,
     OriginCountry:b.oc,OriginPort:b.op,DestinationPort:b.dp,DestinationCountry:b.dc,WarehouseDestination:b.wh,Carrier:b.carrier,MBL_MAWB:b.mbl,HBL_HAWB_Tracking:b.hbl,ContainerNumber:b.cno,
     NominatedOn:b.nominated||'',PickupPlanned:b.pickup,PickupActual:b.pickupA||'',ETDPlanned:b.etd||'',ETDActual:b.etdA||'',ETA:b.eta,ETAActual:b.etaA||'',ESTDelivery:b.est||'',DeliveredOn:b.deliveredOn||'',CurrentStatus:st,CurrentLocation:loc,Notes:b.notes||''})});
   const early=[b.nominated,b.pickupA,b.pickup,S.today].filter(Boolean).sort()[0];
@@ -3830,7 +3893,7 @@ function createShipment(b,items){
 function saveShip(){
   const e=[],bad=new Set();
   const need=(id,label)=>{if(!val(id)){e.push(label+' is required');bad.add(id)}};
-  [['f_entity','Entity'],['f_stype','Shipment type'],['f_nature','Nature of goods'],['f_shipper','Shipper'],['f_consignee','Consignee'],['f_carrier','Carrier'],['f_ocountry','Origin country'],['f_oport','Origin port'],['f_dcountry','Destination country'],['f_dport','Destination port'],['f_wh','Warehouse destination'],['f_pickup','Pickup planned'],['f_eta','ETA']].forEach(([i,l])=>need(i,l));
+  [['f_entity','Entity'],['f_dir','Movement type'],['f_stype','Shipment type'],['f_nature','Nature of goods'],['f_shipper','Shipper'],['f_consignee','Consignee'],['f_carrier','Carrier'],['f_ocountry','Origin country'],['f_oport','Origin port'],['f_dcountry','Destination country'],['f_dport','Destination port'],['f_wh','Warehouse destination'],['f_pickup','Pickup planned'],['f_eta','ETA']].forEach(([i,l])=>need(i,l));
   {const sc=partnerScope();if(sc&&!sc.has(val('f_shipper'),val('f_consignee'))){e.push('The shipper or receiver must be one assigned to your company');bad.add('f_shipper');bad.add('f_consignee')}}
   {const dc=docFormCheck();if(dc)e.push(dc)}
   {const pc=partnerEntryCheck({shipper:val('f_shipper'),consignee:val('f_consignee'),wh:val('f_wh')});if(pc)pc.forEach(x=>{if(!e.includes(x))e.push(x)})}
@@ -3848,7 +3911,7 @@ function saveShip(){
   {const w=dqCreateWarnings({mode:val('f_mode'),wh:val('f_wh'),hbl:val('f_hbl'),cbm:val('f_cbm'),ctype:val('f_ctype'),cno:val('f_cno')},S.draft.map(d=>({po:d.po,item:d.item})));
    if(w.length&&!S._dqOk){openModal(`<div class="mh"><h2>Check before saving</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div><p class="mu" style="margin-bottom:8px">${w.length} thing${w.length>1?'s':''} may cause problems later. You can save anyway, or go back and fix ${w.length>1?'them':'it'}.</p><ul style="margin:0 0 0 18px;line-height:1.7">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row sec"><button class="btn pri" data-act="dqSaveAnyway">Save anyway</button><button class="btn" data-act="close">Go back and fix</button></div>`);return}S._dqOk=false}
   const sea=isOcean(val('f_mode'));
-  const ref=createShipment({entity:val('f_entity'),nature:val('f_nature'),stype:val('f_stype'),shipper:val('f_shipper'),consignee:val('f_consignee'),carrier:val('f_carrier'),mode:val('f_mode'),inco:val('f_inco'),freight:val('f_freight'),move:val('f_move'),
+  const ref=createShipment({entity:val('f_entity'),direction:val('f_dir'),nature:val('f_nature'),stype:val('f_stype'),shipper:val('f_shipper'),consignee:val('f_consignee'),carrier:val('f_carrier'),mode:val('f_mode'),inco:val('f_inco'),freight:val('f_freight'),move:val('f_move'),
     oc:val('f_ocountry'),op:val('f_oport'),dc:val('f_dcountry'),dp:val('f_dport'),wh:val('f_wh'),pickup:val('f_pickup'),etd:val('f_etd'),eta:val('f_eta'),est:val('f_est'),mbl:val('f_mbl'),hbl:val('f_hbl'),
     ctype:sea?val('f_ctype'):'',containers:sea&&val('f_ccount')?num(val('f_ccount')):'',cno:val('f_cno'),packages:num(val('f_pkgs')),weight:num(val('f_wt')),cbm:val('f_cbm')?num(val('f_cbm')):'',notes:val('f_notes')},
     S.draft.map(d=>({po:d.po,inv:d.inv,date:d.date,item:d.item,qty:num(d.qty),stype:d.stype})));
@@ -3856,6 +3919,7 @@ function saveShip(){
   S.draft=[];toast('Saved '+ref+' with '+S.lastSaved.rows.length+' item row(s)');render();window.scrollTo(0,0);
 }
 const BULK_HELP=[
+ ['MovementType','Yes','Which way the shipment moves. Inbound is a new shipment from a supplier to a warehouse. Outbound is from a warehouse to a customer. Transfers move from warehouse to warehouse or to a supplier','Inbound, Outbound or Transfers','Inbound'],
  ['Entity','Yes','Which company the shipment belongs to. It sets the Shipment ID prefix: ENP for Enphase, EMD for EMD','Enphase or EMD','Enphase'],
  ['ShipmentGroup','Optional','Rows with the same group label become one shipment with several item lines. Leave empty for a one-item shipment. If the rows of a group show different dates, the latest date is used and the rows are listed as loaded with a notice.','Any text, for example A, B or 1','A'],
  ['Shipper','Yes','Supplier or origin party','Text','Jiangsu SINCEN Electronics Co., Ltd.'],
@@ -3864,7 +3928,7 @@ const BULK_HELP=[
  ['Mode','Yes','Transport mode','Ocean, Ocean+Rail, Ocean+Truck, Air, Courier or Truck','Air'],
  ['IncoTerm','Yes','Incoterm','EXW, FCA, FOB, CIF, CIP, CPT, DAP or DDP','EXW'],
  ['Freight','No','Who arranges freight. Filled in from the Incoterm when empty','Your Company or Shipper','Your Company'],
- ['MovementType','No','Defaults to Freight','Freight or Courier','Freight'],
+ ['Service','No','Defaults to Freight','Freight or Courier','Freight'],
  ['ShipmentType','Yes','What is shipping','Raw Materials, Consumables, Finished Goods, Machineries or Others','Finished Goods'],
  ['NatureOfGoods','Yes','Dangerous goods or not','DG or Non-DG','Non-DG'],
  ['OriginCountry','Yes','Country of origin','Text','China'],
@@ -3896,7 +3960,7 @@ const BULK_HELP=[
  ['ItemNumber','Yes','Item number','Text','150-00700'],
  ['ItemQty','Yes','Quantity of this item','Number above 0','500']];
 function templateRows(){
-  const base={Entity:'Enphase',ShipmentGroup:'EXAMPLE-1',Shipper:'Example Supplier Ltd',Consignee:'Your Company - Fremont',Carrier:'Dimerco',Mode:'Air',IncoTerm:'EXW',Freight:'Your Company',MovementType:'Freight',ShipmentType:'Finished Goods',NatureOfGoods:'Non-DG',OriginCountry:'China',OriginPort:'Shanghai',DestinationCountry:'USA',DestinationPort:'San Francisco',WarehouseDestination:'RD - Fremont',PickupPlanned:S.today,ETDPlanned:'',ETA:addDays(S.today,6),ESTDelivery:addDays(S.today,8),NominatedOn:'',PickupActual:'',ETDActual:'',ETAActual:'',DeliveredOn:'',CurrentLocation:'',MBL_MAWB:'',HBL_HAWB_Tracking:'',ContainerType:'',Containers:'',ContainerNumber:'',Packages:12,WeightKg:340,Cbm:'',PONumber:'ENUSA240001',InvoiceNumber:'INV-1001',InvoiceDate:S.today,ItemNumber:'150-00700',ItemQty:500};
+  const base={Entity:'Enphase',ShipmentGroup:'EXAMPLE-1',Shipper:'Example Supplier Ltd',Consignee:'Your Company - Fremont',Carrier:'Dimerco',Mode:'Air',IncoTerm:'EXW',Freight:'Your Company',Service:'Freight',MovementType:'Inbound',ShipmentType:'Finished Goods',NatureOfGoods:'Non-DG',OriginCountry:'China',OriginPort:'Shanghai',DestinationCountry:'USA',DestinationPort:'San Francisco',WarehouseDestination:'RD - Fremont',PickupPlanned:S.today,ETDPlanned:'',ETA:addDays(S.today,6),ESTDelivery:addDays(S.today,8),NominatedOn:'',PickupActual:'',ETDActual:'',ETAActual:'',DeliveredOn:'',CurrentLocation:'',MBL_MAWB:'',HBL_HAWB_Tracking:'',ContainerType:'',Containers:'',ContainerNumber:'',Packages:12,WeightKg:340,Cbm:'',PONumber:'ENUSA240001',InvoiceNumber:'INV-1001',InvoiceDate:S.today,ItemNumber:'150-00700',ItemQty:500};
   const done=Object.assign({},base,{ShipmentGroup:'EXAMPLE-2',Mode:'Ocean',PickupPlanned:addDays(S.today,-40),ETDPlanned:addDays(S.today,-37),ETA:addDays(S.today,-8),ESTDelivery:addDays(S.today,-6),NominatedOn:addDays(S.today,-45),PickupActual:addDays(S.today,-39),ETDActual:addDays(S.today,-36),ETAActual:addDays(S.today,-7),DeliveredOn:addDays(S.today,-5),CurrentLocation:'RD - Fremont',ContainerType:'40GP',Containers:1,ContainerNumber:'EXPU1234567',Packages:40,WeightKg:12500,PONumber:'ENUSA240002',InvoiceNumber:'INV-1002',InvoiceDate:addDays(S.today,-46)});
   return [base,Object.assign({},base,{Packages:'',WeightKg:'',ItemNumber:'150-00701',ItemQty:250}),done];
 }
@@ -3909,19 +3973,19 @@ function templateWorkbook(){
   const wi=XLSX.utils.aoa_to_sheet([['Column','Required','What to enter','Allowed values or format','Example']].concat(BULK_HELP));
   wi['!cols']=[{wch:22},{wch:10},{wch:62},{wch:44},{wch:30}];
   XLSX.utils.book_append_sheet(wb,wi,'Instructions');
-  const L=[MODES,INCOS,['Your Company','Shipper'],['Freight','Courier'],CTYPES],lists=[['Mode','IncoTerm','Freight','MovementType','ContainerType']];
+  const L=[MODES,INCOS,['Your Company','Shipper'],['Freight','Courier'],CTYPES,MOVES],lists=[['Mode','IncoTerm','Freight','Service','ContainerType','MovementType']];
   for(let i=0;i<8;i++)lists.push(L.map(a=>a[i]||''));
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(lists),'Lists');
   return wb;
 }
 function bulkSampleText(){
-  const mk=(g,o)=>Object.assign({ShipmentGroup:g,Shipper:'Sample Supplier Co',Consignee:'Your Company - Fremont',Carrier:'Dimerco',Mode:'Air',IncoTerm:'EXW',Freight:'',MovementType:'Freight',ShipmentType:'Raw Materials',NatureOfGoods:'Non-DG',OriginCountry:'China',OriginPort:'Shenzhen',DestinationCountry:'USA',DestinationPort:'San Francisco',WarehouseDestination:'RD - Fremont',PickupPlanned:addDays(S.today,1),ETDPlanned:'',ETA:addDays(S.today,7),ESTDelivery:addDays(S.today,9),MBL_MAWB:'',HBL_HAWB_Tracking:'',ContainerType:'',Containers:'',ContainerNumber:'',Packages:'10',WeightKg:'250',Cbm:'',PONumber:'ENUSA250001',InvoiceNumber:'SMP-001',InvoiceDate:'',ItemNumber:'150-00801',ItemQty:'100'},o);
+  const mk=(g,o)=>Object.assign({ShipmentGroup:g,Shipper:'Sample Supplier Co',Consignee:'Your Company - Fremont',Carrier:'Dimerco',Mode:'Air',IncoTerm:'EXW',Freight:'',Service:'Freight',MovementType:'Inbound',ShipmentType:'Raw Materials',NatureOfGoods:'Non-DG',OriginCountry:'China',OriginPort:'Shenzhen',DestinationCountry:'USA',DestinationPort:'San Francisco',WarehouseDestination:'RD - Fremont',PickupPlanned:addDays(S.today,1),ETDPlanned:'',ETA:addDays(S.today,7),ESTDelivery:addDays(S.today,9),MBL_MAWB:'',HBL_HAWB_Tracking:'',ContainerType:'',Containers:'',ContainerNumber:'',Packages:'10',WeightKg:'250',Cbm:'',PONumber:'ENUSA250001',InvoiceNumber:'SMP-001',InvoiceDate:'',ItemNumber:'150-00801',ItemQty:'100'},o);
   return toCSV(BULK_COLS,[mk('A',{}),mk('A',{ItemNumber:'150-00802',ItemQty:'200',Packages:'',WeightKg:''}),
     mk('B',{ShipmentType:'Machineries',NatureOfGoods:'DG',Carrier:'CHR',Mode:'Truck',IncoTerm:'DAP',OriginCountry:'USA',OriginPort:'Columbia',DestinationPort:'Dallas',WarehouseDestination:'DC - US5 - Dallas',PONumber:'ENUSA250002',InvoiceNumber:'SMP-002',ItemNumber:'150-00900',ItemQty:'40'}),
     mk('C',{ETA:addDays(S.today,-3),PONumber:'ENUSA250003',InvoiceNumber:'SMP-003'})]);
 }
 function bulkSampleText2(){
-  const T=S.today,mk=(g,o)=>Object.assign({ShipmentGroup:g,Shipper:'Sample Supplier Co',Consignee:'Your Company - Fremont',Carrier:'Dimerco',Mode:'Air',IncoTerm:'EXW',Freight:'',MovementType:'Freight',ShipmentType:'Raw Materials',NatureOfGoods:'Non-DG',OriginCountry:'China',OriginPort:'Shenzhen',DestinationCountry:'USA',DestinationPort:'San Francisco',WarehouseDestination:'RD - Fremont',PickupPlanned:addDays(T,-6),ETDPlanned:addDays(T,-5),ETA:addDays(T,4),ESTDelivery:addDays(T,6),NominatedOn:'',PickupActual:'',ETDActual:'',ETAActual:'',DeliveredOn:'',CurrentLocation:'',MBL_MAWB:'',HBL_HAWB_Tracking:'',ContainerType:'',Containers:'',ContainerNumber:'',Packages:'10',WeightKg:'250',Cbm:'',PONumber:'ENUSA260001',InvoiceNumber:'HIS-001',InvoiceDate:'',ItemNumber:'150-00801',ItemQty:'100'},o);
+  const T=S.today,mk=(g,o)=>Object.assign({ShipmentGroup:g,Shipper:'Sample Supplier Co',Consignee:'Your Company - Fremont',Carrier:'Dimerco',Mode:'Air',IncoTerm:'EXW',Freight:'',Service:'Freight',MovementType:'Inbound',ShipmentType:'Raw Materials',NatureOfGoods:'Non-DG',OriginCountry:'China',OriginPort:'Shenzhen',DestinationCountry:'USA',DestinationPort:'San Francisco',WarehouseDestination:'RD - Fremont',PickupPlanned:addDays(T,-6),ETDPlanned:addDays(T,-5),ETA:addDays(T,4),ESTDelivery:addDays(T,6),NominatedOn:'',PickupActual:'',ETDActual:'',ETAActual:'',DeliveredOn:'',CurrentLocation:'',MBL_MAWB:'',HBL_HAWB_Tracking:'',ContainerType:'',Containers:'',ContainerNumber:'',Packages:'10',WeightKg:'250',Cbm:'',PONumber:'ENUSA260001',InvoiceNumber:'HIS-001',InvoiceDate:'',ItemNumber:'150-00801',ItemQty:'100'},o);
   return toCSV(BULK_COLS,[
     mk('D',{Mode:'Ocean',Carrier:'Dimerco',ContainerType:'40GP',Containers:'1',ContainerNumber:'SMPU7654321',PickupPlanned:addDays(T,-40),ETDPlanned:addDays(T,-37),ETA:addDays(T,-8),ESTDelivery:addDays(T,-6),NominatedOn:addDays(T,-45),PickupActual:addDays(T,-39),ETDActual:addDays(T,-36),ETAActual:addDays(T,-7),DeliveredOn:addDays(T,-5),CurrentLocation:'RD - Fremont',PONumber:'ENUSA260002',InvoiceNumber:'HIS-002',WeightKg:'12500',Packages:'40'}),
     mk('E',{PONumber:'ENUSA260003',InvoiceNumber:'HIS-003',NominatedOn:addDays(T,-8),PickupActual:addDays(T,-6),ETDActual:addDays(T,-5),CurrentLocation:'Anchorage'}),
@@ -3955,11 +4019,11 @@ function readUpload(file,cb){
   }catch(e){cb('Could not read this file: '+e.message)}};
   fr.readAsArrayBuffer(file);
 }
-const GROUP_KEYS=['Entity','ShipmentType','NatureOfGoods','Shipper','Consignee','Carrier','Mode','IncoTerm','OriginPort','DestinationPort'];
+const GROUP_KEYS=['Entity','MovementType','ShipmentType','NatureOfGoods','Shipper','Consignee','Carrier','Mode','IncoTerm','OriginPort','DestinationPort'];
 const BULK_DATE_COLS=['PickupPlanned','ETDPlanned','ETA','ESTDelivery','NominatedOn','PickupActual','ETDActual','ETAActual','DeliveredOn'];
 function bulkRowBasic(r){const e=bulkRowBasic0(r),sc=partnerScope();if(sc&&(r.Shipper||r.Consignee))(partnerEntryCheck({shipper:r.Shipper,consignee:r.Consignee,wh:r.WarehouseDestination})||[]).forEach(x=>e.push(x));return e}
 function bulkRowBasic0(r){
-  const e=[];{const n=entNorm(r.Entity);if(!String(r.Entity==null?'':r.Entity).trim())e.push('Entity is empty');else if(!n)e.push('Entity "'+r.Entity+'" must be Enphase or EMD');else r.Entity=n}
+  const e=[];{const m=movNorm(r.MovementType);if(!String(r.MovementType==null?'':r.MovementType).trim())e.push('MovementType is empty');else if(!m)e.push('MovementType "'+r.MovementType+'" must be Inbound, Outbound or Transfers');else r.MovementType=m}{const n=entNorm(r.Entity);if(!String(r.Entity==null?'':r.Entity).trim())e.push('Entity is empty');else if(!n)e.push('Entity "'+r.Entity+'" must be Enphase or EMD');else r.Entity=n}
   ['Shipper','Consignee','Carrier','OriginCountry','OriginPort','DestinationCountry','DestinationPort','WarehouseDestination','InvoiceNumber','ItemNumber'].forEach(c=>{if(!r[c])e.push(c+' is empty')});
   if(!r.ShipmentType)e.push('ShipmentType is empty');else if(!TYPES.includes(r.ShipmentType))e.push('ShipmentType "'+r.ShipmentType+'" must be Raw Materials, Consumables, Finished Goods, Machineries or Others');
   if(!r.NatureOfGoods)e.push('NatureOfGoods is empty');else if(!NATURES.includes(r.NatureOfGoods))e.push('NatureOfGoods "'+r.NatureOfGoods+'" must be DG or Non-DG');
@@ -3992,7 +4056,7 @@ function validateBulkRow(r){
 }
 function bulkCheck(objs,hdr,fileName){
   const bulkInvSeen={},bulkInvIx=invIndex();
-  const miss=['Entity','ShipmentType','NatureOfGoods','Shipper','Consignee','Carrier','Mode','IncoTerm','PickupPlanned','ETA','PONumber','InvoiceNumber','ItemNumber','ItemQty'].filter(c=>!hdr.includes(c));
+  const miss=['Entity','MovementType','ShipmentType','NatureOfGoods','Shipper','Consignee','Carrier','Mode','IncoTerm','PickupPlanned','ETA','PONumber','InvoiceNumber','ItemNumber','ItemQty'].filter(c=>!hdr.includes(c));
   if(miss.length){toast('Missing columns: '+miss.join(', ')+'. Use the template.','bad');return false}
   let skipped=0;const items=[];
   objs.forEach(r=>{
@@ -4027,7 +4091,7 @@ function bulkCommit(){
   const created=[];let lines=0;
   groups.forEach(rows=>{
     const f=Object.assign({},rows[0],bulkMerge(rows).m),nt=rows[0]._notes||[];
-    const ref=createShipment({entity:entNorm(f.Entity)||'Enphase',nature:f.NatureOfGoods,stype:f.ShipmentType,shipper:f.Shipper,consignee:f.Consignee,carrier:f.Carrier,mode:f.Mode,inco:f.IncoTerm,freight:f.Freight||autoFreight(f.IncoTerm),move:f.MovementType||'Freight',oc:f.OriginCountry,op:f.OriginPort,dc:f.DestinationCountry,dp:f.DestinationPort,wh:f.WarehouseDestination,
+    const ref=createShipment({entity:entNorm(f.Entity)||'Enphase',nature:f.NatureOfGoods,stype:f.ShipmentType,shipper:f.Shipper,consignee:f.Consignee,carrier:f.Carrier,mode:f.Mode,inco:f.IncoTerm,freight:f.Freight||autoFreight(f.IncoTerm),move:f.Service||'Freight',direction:movNorm(f.MovementType),oc:f.OriginCountry,op:f.OriginPort,dc:f.DestinationCountry,dp:f.DestinationPort,wh:f.WarehouseDestination,
       pickup:f.PickupPlanned||'',etd:f.ETDPlanned,eta:f.ETA||'',est:f.ESTDelivery,nominated:f.NominatedOn,pickupA:f.PickupActual,etdA:f.ETDActual,etaA:f.ETAActual,deliveredOn:f.DeliveredOn,loc:f.CurrentLocation,mbl:f.MBL_MAWB,hbl:f.HBL_HAWB_Tracking,ctype:f.ContainerType,setpt:f.ReeferSetPoint,containers:f.Containers?num(f.Containers):'',cno:f.ContainerNumber,
       packages:f.Packages?num(f.Packages):'',weight:f.WeightKg?num(f.WeightKg):'',cbm:f.Cbm?num(f.Cbm):'',notes:nt.length?'Bulk upload: '+nt.join('. '):''},rows.map(r=>({po:r.PONumber,inv:r.InvoiceNumber,date:r.InvoiceDate,item:r.ItemNumber,qty:num(r.ItemQty),stype:r.ShipmentType})));
     created.push(ref);lines+=rows.length;
@@ -7287,7 +7351,7 @@ function fiTrySend(i){
   if(!cl)miss.push('the client code');if(!c.code)miss.push('the carrier code for '+i.carrier);if(!c.number)miss.push('the carrier number for '+i.carrier);if(!to.length)miss.push('the Freight Audit Team email');
   if(miss.length){i.hold='Waiting for '+miss.join(', ');if(!i.heldLogged){i.heldLogged=1;audit('Freight invoice email held',i.ref,i.invRef+': '+i.hold)}return false}
   const cc=uniq([i.by,...emailList(c.cc),...emailList(f.cc)].filter(Boolean)),d=(S.docs||[]).find(x=>x.id===i.mergedDoc),sh=getShip(i.ref);
-  const body='Shipment Number: '+i.ref+'\nCarrier Name: '+i.carrier+'\nInvoice Number: '+i.invRef+'\nInvoice Date: '+fmt(i.date)+'\nInvoice Value: '+usd2(num(i.freight))+'\nInvoice Type: '+fiTypeTxt(i)+'\nClient Code: '+cl+'\nCarrier Code: '+c.code+(sh?'\nRoute: '+sh.route:'')+'\n\nThe combined invoice documents are attached'+(d?' ('+d.name+', '+kbTxt(d.size)+')':'')+'.';
+  const body='Shipment Number: '+i.ref+'\nCarrier Name: '+i.carrier+'\nInvoice Number: '+i.invRef+'\nInvoice Date: '+fmt(i.date)+'\nInvoice Value: '+usd2(num(i.freight))+'\nInvoice Type: '+fiTypeTxt(i)+'\nClient Code: '+cl+'\nCarrier Code: '+c.code+(i.onBehalf?'\nSubmitted by: '+(userRole(i.by).name||i.by)+' (Your Company) on behalf of the carrier':'')+(sh?'\nRoute: '+sh.route:'')+'\n\nThe combined invoice documents are attached'+(d?' ('+d.name+', '+kbTxt(d.size)+')':'')+'.';
   S.outbox.unshift({id:S.outbox.length+1,time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),to:to.join('; '),cc:cc.join('; '),subject:fiSubject(i),body:'To: '+to.join('; ')+'\nCc: '+cc.join('; ')+'\n'+(d?'Attachment: '+d.name+' ('+kbTxt(d.size)+')\n':'')+'\n'+body,type:'Freight invoice',att:i.mergedDoc||''});
   i.sentOn=S.today;i.status='Sent';i.hold='';audit('Freight invoice email sent',i.ref,i.invRef+' to '+to.join('; '));return true;
 }
@@ -7295,11 +7359,13 @@ function invHeldRelease(){let n=0;(S.invoices||[]).filter(i=>i.source==='carrier
 async function stored(ref,type){const out=[],skipped=[];for(const d of (S.docs||[]).filter(x=>x.ref===ref&&x.type===type).sort((a,b)=>(a.on||'').localeCompare(b.on||''))){try{const b=await Docs.get(d);if(!b){skipped.push(d.name+' (file not available here)');continue}const k=fileKind(d.name,d.mime||b.type);if(k==='pdf'||k==='image')out.push({kind:k,blob:new Blob([b],{type:d.mime||b.type})});else skipped.push(d.name+' (format cannot be merged)')}catch(e){skipped.push(d.name+' (could not be read)')}}return {out,skipped}}
 async function fiSubmit(ref,f,invFile,quoteFile){
   const sh=getShip(ref);if(!sh)return {ok:false,msg:'Shipment not found'};
-  if(!myOwn(sh))return {ok:false,msg:'Only the carrier of this shipment can submit its invoices'};
+  const onBehalf=S.role!=='Carrier Partner';
+  if(onBehalf?!can('auditedit'):!myOwn(sh))return {ok:false,msg:onBehalf?'Your role cannot submit invoices':'Only the carrier of this shipment can submit its invoices'};
+  const invCarrier=onBehalf?(carriersList().find(c=>canonCarrier(c)===canonCarrier(f.carrier||sh.carrier))||sh.carrier):sh.carrier;
   if(!isClosed(sh))return {ok:false,msg:'Invoices can be submitted once the shipment is closed (delivered, with the POD uploaded)'};
-  const no=String(f.no||'').trim(),val=Number(String(f.value||'').replace(/,/g,'')),types=uniq((Array.isArray(f.types)?f.types:[f.type]).filter(x=>FI_TYPES.includes(x))),type=types.join('; '),tt=String(f.typeText||'').trim(),hasOther=types.includes('Other');
+  const no=String(f.no||'').trim(),val=Number(String(f.value||'').replace(/,/g,'')),types=uniq((Array.isArray(f.types)?f.types:[f.type]).filter(x=>fiTypes().includes(x))),type=types.join('; '),tt=String(f.typeText||'').trim(),hasOther=types.includes('Other');
   if(!no)return {ok:false,msg:'Enter the invoice number'};if(!fiNoOK(no))return {ok:false,msg:'The invoice number can use letters, numbers, spaces and . / - _, up to 40 characters'};
-  if(fiOf(ref).some(i=>i.source==='carrier'&&canonCarrier(i.carrier)===canonCarrier(sh.carrier)&&carrKey(i.invRef)===carrKey(no)))return {ok:false,msg:'Invoice '+no+' was already submitted for this shipment'};
+  if(fiOf(ref).some(i=>i.source==='carrier'&&canonCarrier(i.carrier)===canonCarrier(invCarrier)&&carrKey(i.invRef)===carrKey(no)))return {ok:false,msg:'Invoice '+no+' was already submitted for this shipment'};
   if(!isoOK(f.date))return {ok:false,msg:'Enter the invoice date'};if(f.date>S.today)return {ok:false,msg:'The invoice date cannot be in the future'};
   if(!(val>0)||val>1e9)return {ok:false,msg:'Enter the invoice value as a number above zero'};
   if(!types.length)return {ok:false,msg:'Tick at least one invoice type'};if(hasOther&&(tt.length<2||tt.length>40))return {ok:false,msg:'Describe the other charge (2 to 40 characters)'};
@@ -7316,7 +7382,7 @@ async function fiSubmit(ref,f,invFile,quoteFile){
   const slug=type.replace(/[^A-Za-z0-9]+/g,'-'),tlab=types.map(x=>x==='Other'?'Other: '+tt:x).join('; '),label=no+' '+tlab;
   const dI=await docAdd(ref,invFile,'Carrier freight invoice',label),dQ=await docAdd(ref,new File([qPart.blob],'Quote-approval-'+no.replace(/[^A-Za-z0-9._-]+/g,'-')+(qk==='mail'?'.pdf':'.'+docExt(quoteFile.name)),{type:qk==='mail'?'application/pdf':quoteFile.type}),'Quote approval',label);
   const dM=await docAdd(ref,new File([m.bytes],no.replace(/[^A-Za-z0-9._-]+/g,'-')+'_'+slug+'_merged.pdf',{type:'application/pdf'}),'Freight payment (merged)',label);
-  const rec={id:nextInvId(),ref,invRef:no,freight:Math.round(val*100)/100,extra:0,extraType:types.map(x=>x==='Other'?tt:x).join('; '),date:f.date,paid:'Unpaid',source:'carrier',type,types,typeText:hasOther?tt:'',status:'Submitted',by:S.email,carrier:sh.carrier,submittedOn:S.today,mergedDoc:dM.id,invDoc:dI.id,quoteDoc:dQ.id,missing,hold:'',sentOn:'',also,ackOn:''};
+  const rec={id:nextInvId(),ref,invRef:no,freight:Math.round(val*100)/100,extra:0,extraType:types.map(x=>x==='Other'?tt:x).join('; '),date:f.date,paid:'Unpaid',source:'carrier',type,types,typeText:hasOther?tt:'',status:'Submitted',by:S.email,onBehalf,carrier:invCarrier,submittedOn:S.today,mergedDoc:dM.id,invDoc:dI.id,quoteDoc:dQ.id,missing,hold:'',sentOn:'',also,ackOn:''};
   S.invoices.push(rec);audit('Freight invoice submitted',ref,no+', '+label.replace(no+' ','')+', '+usd2(rec.freight));
   if(missing.length||skipped.length)audit('Freight invoice merge',ref,no+': left out '+[...missing.map(x=>x+' (not on file)'),...skipped].join(', '));
   const sent=fiTrySend(rec);try{fiAck(rec,sent)}catch(e){}
@@ -7332,9 +7398,9 @@ function cuClosingCard(){
 {const v0=viewCarrierUpdates;viewCarrierUpdates=function(){return v0.apply(this,arguments)+cuClosingCard()}}
 function podModal(ref){openModal(`<div class="mh"><h2>Upload POD: ${esc(ref)}</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div><p class="mu">Choose the signed proof of delivery. You can pick several pages or photos, and they are combined into one PDF. Uploading it closes the shipment.</p><div id="pod_err"></div><label class="f">POD file or files (PDF or photos, up to 10)<input type="file" id="pod_files" class="in" multiple accept=".pdf,.png,.jpg,.jpeg,.gif,.webp"></label><div class="row sec"><button class="btn pri" id="pod_go" data-act="podSave" data-ref="${esc(ref)}">Upload POD and Close Shipment</button><button class="btn" data-act="close">Cancel</button></div>`)}
 function fiModal(ref){const sh=getShip(ref),more=fiOf(ref).some(i=>i.source==='carrier'&&canonCarrier(i.carrier)===canonCarrier(sh.carrier));openModal(`<div class="mh"><h2>${more?'Additional Freight Invoice':'Submit Freight Invoice'}: ${esc(ref)}</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div><p class="mu" style="margin-bottom:8px">One form for each invoice. Tick every charge type that this invoice covers. Use a separate Additional Invoice if you have another invoice for this shipment. The shipment documents are added for you.</p><div id="inv_err"></div>
-  <div class="g2"><label class="f">Invoice number<input id="iv_no" class="in" maxlength="40" autocomplete="off"></label><label class="f">Invoice date<input type="date" id="iv_date" class="in" max="${S.today}" value="${S.today}"></label><label class="f">Invoice value (USD)<input id="iv_val" class="in" inputmode="decimal"></label></div>
-  <fieldset class="f" style="border:0;padding:0;margin:8px 0 0"><legend class="mu" style="padding:0">Invoice type (tick all that apply to this invoice)</legend><div class="row" id="iv_types" style="gap:18px;flex-wrap:wrap;margin-top:4px">${FI_TYPES.map(t=>`<label class="row" style="gap:6px;cursor:pointer"><input type="checkbox" name="iv_t" value="${t}" data-ch="ivType"> ${t}</label>`).join('')}</div></fieldset>
-  <label class="f" id="iv_other_w" style="margin-top:8px" hidden>Describe the other charge<input id="iv_other" class="in" maxlength="40" placeholder="For example, demurrage or documentation"></label>
+  ${S.role!=='Carrier Partner'?`<label class="f" style="margin-bottom:8px">Carrier this invoice is from<select id="iv_carrier" class="in">${[...carriersList()].sort((a,b)=>String(a).localeCompare(String(b))).map(c=>`<option ${canonCarrier(c)===canonCarrier(sh.carrier)?'selected':''}>${esc(c)}</option>`).join('')}</select></label>`:''}<div class="g2"><label class="f">Invoice number<input id="iv_no" class="in" maxlength="40" autocomplete="off"></label><label class="f">Invoice date<input type="date" id="iv_date" class="in" max="${S.today}" value="${S.today}"></label><label class="f">Invoice value (USD)<input id="iv_val" class="in" inputmode="decimal"></label></div>
+  <fieldset class="f" style="border:0;padding:0;margin:8px 0 0"><legend class="mu" style="padding:0">Invoice type (tick all that apply to this invoice)</legend><div class="row" id="iv_types" style="gap:18px;flex-wrap:wrap;margin-top:4px">${fiTypes().map(t=>`<label class="row" style="gap:6px;cursor:pointer"><input type="checkbox" name="iv_t" value="${t}" data-ch="ivType"> ${t}</label>`).join('')}</div></fieldset>
+  <label class="f" id="iv_other_w" style="margin-top:8px;opacity:.55">Describe the other charge (needed only when Other is ticked)<input id="iv_other" class="in" maxlength="40" placeholder="For example, demurrage or documentation" disabled></label>
   <div class="g2" style="margin-top:8px"><label class="f">Freight invoice (PDF only)<input type="file" id="iv_file" class="in" accept=".pdf"></label><label class="f">Quote Approval (PDF, image, or the email as .eml or .msg)<input type="file" id="iv_quote" class="in" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.eml,.msg"></label></div>
   <label class="f" style="margin-top:8px">Also send the acknowledgement to (optional, up to 5 emails, separated by semicolons)<input id="iv_also" class="in" autocomplete="off" placeholder="name@company.com; name2@company.com"></label>
   <p class="hint" id="iv_status">After you submit, the invoice, the HBL or HAWB, the shipment invoice, the packing list, the POD and the Quote Approval are combined into one PDF, kept under 5 MB, and emailed to the Freight Audit Team. You will get an acknowledgement copy by email.</p>
@@ -7348,16 +7414,16 @@ document.addEventListener('click',async e=>{
   const busy=(id,on,txt)=>{const b=document.getElementById(id);if(b){b.disabled=on;if(txt)b.textContent=txt}};
   if(a==='podSave'){if(window._podBusy)return;window._podBusy=1;busy('pod_go',true,'Working…');const f=document.getElementById('pod_files');const r=await podUpload(d.ref,f?[...f.files]:[]);window._podBusy=0;if(!r.ok){const x=document.getElementById('pod_err');if(x)x.innerHTML=`<div class="err" role="alert" style="margin-bottom:10px">${esc(r.msg)}</div>`;busy('pod_go',false,'Upload POD and Close Shipment');return}closeModal();render();toast(r.msg);return}
   if(a==='invSave'){if(window._invBusy)return;window._invBusy=1;busy('iv_go',true,'Working…');const st=document.getElementById('iv_status');if(st)st.textContent='Combining the documents and preparing the email. This can take a few seconds.';const g=id=>(document.getElementById(id)||{value:''}).value;
-    const r=await fiSubmit(d.ref,{no:g('iv_no'),date:g('iv_date'),value:g('iv_val'),types:[...document.querySelectorAll('input[name=iv_t]:checked')].map(x=>x.value),typeText:g('iv_other'),also:g('iv_also')},(document.getElementById('iv_file')||{files:[]}).files[0],(document.getElementById('iv_quote')||{files:[]}).files[0]);window._invBusy=0;
+    const r=await fiSubmit(d.ref,{no:g('iv_no'),date:g('iv_date'),value:g('iv_val'),carrier:g('iv_carrier'),types:[...document.querySelectorAll('input[name=iv_t]:checked')].map(x=>x.value),typeText:g('iv_other'),also:g('iv_also')},(document.getElementById('iv_file')||{files:[]}).files[0],(document.getElementById('iv_quote')||{files:[]}).files[0]);window._invBusy=0;
     if(!r.ok){const x=document.getElementById('inv_err');if(x)x.innerHTML=`<div class="err" role="alert" style="margin-bottom:10px">${esc(r.msg)}</div>`;busy('iv_go',false,'Submit Invoice');if(st)st.textContent='';return}
     closeModal();render();toast(r.msg);return}
 },true);
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act="invPend"]');if(!t)return;e.stopImmediatePropagation();const i=(S.invoices||[]).find(x=>String(x.id)===t.dataset.id);if(!i||!can('auditedit'))return;i.payPending=!i.payPending;audit('Invoice status',i.ref,i.invRef+': '+fiStatus(i));persistSoon();toast(i.invRef+': '+fiStatus(i));render();if(S.ui.rev&&S.ui.rev.ref===i.ref)try{revShow(i.ref,S.ui.rev.tab)}catch(x){}},true);
-document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.ch==='ivType'){const w=document.getElementById('iv_other_w'),o=document.querySelector('input[name=iv_t][value=Other]');if(w)w.hidden=!(o&&o.checked)}});
+document.addEventListener('change',e=>{const t=e.target;});
 /* ----- shipment window: Closed badge, Reopen, invoices list ----- */
 function revFiHTML(sh){
   const L=fiMine(sh.ref).filter(i=>S.role!=='Carrier Partner'||i.source==='carrier');if(!L.length)return '';const fin=can('commercial')||can('invoices');
-  return `<h3 class="sec">Freight invoices <small class="mu">(${L.length})</small></h3><div class="tbw"><table class="tb" data-sort="off"><tr><th>Invoice</th><th>Type</th><th>Date</th><th class="r">Value</th><th>Status</th><th>Email</th></tr>${L.map(i=>`<tr><td>${esc(i.invRef)}</td><td>${esc(i.source==='carrier'?fiTypeTxt(i):(i.type||i.extraType||'-'))}${i.source!=='carrier'&&i.typeText?' ('+esc(i.typeText)+')':''}</td><td>${fmtS(i.date)}</td><td class="r">${usd2(num(i.freight)+(i.source==='carrier'?0:num(i.extra)))}</td><td><span class="pill ${fiStatus(i)==='Paid'?'ok':fiStatus(i)==='Received'?'warn':'info'}">${fiStatus(i)}</span></td><td>${i.sentOn?'Sent '+fmtS(i.sentOn):i.hold?'<span class="late-t">Held: '+esc(i.hold)+'</span>':'-'}${can('auditedit')&&i.source==='carrier'&&i.sentOn&&i.paid!=='Paid'?` <button class="btn sm" data-act="invPend" data-id="${i.id}">${i.payPending?'Undo Pending Payment':'Mark Pending Payment'}</button>`:''}</td></tr>`).join('')}</table></div>${fin?`<p class="mu" style="margin:6px 0 0"><b>Total freight cost: ${usd2(fiTotal(sh.ref))}</b> (all freight invoices for this shipment)</p>`:''}`;
+  return `<h3 class="sec">Freight invoices <small class="mu">(${L.length})</small></h3><div class="tbw"><table class="tb" data-sort="off"><tr><th>Invoice</th><th>Type</th><th>Date</th><th class="r">Value</th><th>Status</th><th>Email</th></tr>${L.map(i=>`<tr><td>${esc(i.invRef)}${i.onBehalf?'<br><small class="mu">by '+esc(userRole(i.by).name||i.by)+' for '+esc(i.carrier)+'</small>':''}</td><td>${esc(i.source==='carrier'?fiTypeTxt(i):(i.type||i.extraType||'-'))}${i.source!=='carrier'&&i.typeText?' ('+esc(i.typeText)+')':''}</td><td>${fmtS(i.date)}</td><td class="r">${usd2(num(i.freight)+(i.source==='carrier'?0:num(i.extra)))}</td><td><span class="pill ${fiStatus(i)==='Paid'?'ok':fiStatus(i)==='Received'?'warn':'info'}">${fiStatus(i)}</span></td><td>${i.sentOn?'Sent '+fmtS(i.sentOn):i.hold?'<span class="late-t">Held: '+esc(i.hold)+'</span>':'-'}${can('auditedit')&&i.source==='carrier'&&i.sentOn&&i.paid!=='Paid'?` <button class="btn sm" data-act="invPend" data-id="${i.id}">${i.payPending?'Undo Pending Payment':'Mark Pending Payment'}</button>`:''}</td></tr>`).join('')}</table></div>${fin?`<p class="mu" style="margin:6px 0 0"><b>Total freight cost: ${usd2(fiTotal(sh.ref))}</b> (all freight invoices for this shipment)</p>`:''}`;
 }
 {const dh=revDocsHTML;revDocsHTML=function(sh){return revFiHTML(sh)+dh(sh)}}
 {const rs=revShow;revShow=function(ref,tab){rs.apply(this,arguments);try{const sh=getShip(ref),hd=document.getElementById('revHdr');if(sh&&hd&&sh.status==='Delivered'){hd.querySelectorAll('.clsb').forEach(x=>x.remove());const cl=isClosed(sh);hd.insertAdjacentHTML('beforeend',`<span class="clsb">${cl?'<span class="pill ok">Closed</span>':'<span class="pill warn">POD needed</span>'}${cl&&can('redirect')?` <button class="btn sm" data-act="podReopen" data-ref="${esc(ref)}">Reopen</button>`:''}${!cl&&(can('redirect'))?` <button class="btn sm" data-act="podOpen" data-ref="${esc(ref)}">Upload POD</button>`:''}</span>`)}}catch(e){}}}
@@ -7651,7 +7717,7 @@ function defsApply(){
       const ref=S._copy;S._copy=null;const sh=getShip(ref);
       if(sh){const l=sh.lines[0],set=(id,v)=>{const x=document.getElementById(id);if(x&&v!=null&&v!==''){x.value=v;x.dispatchEvent(new Event('change',{bubbles:true}))}};
         S.ui.entity=sh.entity;set('f_entity',sh.entity);
-        [['f_shipper','Shipper'],['f_consignee','Consignee'],['f_carrier','Carrier'],['f_mode','Mode'],['f_stype','ShipmentType'],['f_nature','NatureOfGoods'],['f_inco','IncoTerm'],['f_freight','Freight'],['f_move','MovementType'],['f_ocountry','OriginCountry'],['f_oport','OriginPort'],['f_dcountry','DestinationCountry'],['f_dport','DestinationPort'],['f_wh','WarehouseDestination']].forEach(([id,k])=>set(id,l[k]));
+        [['f_shipper','Shipper'],['f_consignee','Consignee'],['f_carrier','Carrier'],['f_mode','Mode'],['f_stype','ShipmentType'],['f_nature','NatureOfGoods'],['f_inco','IncoTerm'],['f_freight','Freight'],['f_move','Service'],['f_dir','MovementType'],['f_ocountry','OriginCountry'],['f_oport','OriginPort'],['f_dcountry','DestinationCountry'],['f_dport','DestinationPort'],['f_wh','WarehouseDestination']].forEach(([id,k])=>set(id,l[k]));
         const b=document.getElementById('refHint');if(b)b.textContent=nextRef(sh.entity);
         toast('Details copied from '+ref+'. Add the dates and item lines.');
       }
@@ -7923,6 +7989,182 @@ document.addEventListener('click',e=>{
     openModal(`<div class="mh"><h2>${esc(m.subject)}</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div><p class="mu">To: ${esc(m.to)}${m.cc?'<br>Cc: '+esc(m.cc):''}<br>${esc(m.type)}</p>${m.attName?`<p><button class="btn sm" data-act="mailAtt" data-id="${m.id}">Download attachment: ${esc(m.attName)}</button></p>`:''}<pre style="white-space:pre-wrap;font:inherit;margin:12px 0 0">${esc(m.body)}</pre>`);
   }
 },true);
+
+/* ========== invoice types configured in Administration ========== */
+const FI_DEFAULT=['Handling','Storage','Duties'];
+function fiCfg(){if(!Array.isArray(S.settings.invTypes))S.settings.invTypes=FI_DEFAULT.map(n=>({name:n,on:true}));return S.settings.invTypes}
+function fiTypes(){const c=Array.isArray(S.settings.invTypes)?S.settings.invTypes:FI_DEFAULT.map(n=>({name:n,on:true}));return [...c.filter(x=>x.on).map(x=>x.name),'Other']}
+const fiTypeUsed=n=>(S.invoices||[]).some(i=>String(i.type||i.extraType||'').split('; ').includes(n));
+const FI_MAXT=11;
+function fiNameCheck(n,self){
+  const v=String(n||'').trim();
+  if(v.length<2||v.length>30)return 'Use 2 to 30 characters for the type name';
+  if(!/^[A-Za-z0-9][A-Za-z0-9 &\/().,\-]*$/.test(v))return 'The type name can use letters, numbers, spaces and & / ( ) . , -';
+  if(v.toLowerCase()==='other')return '"Other" is built in and always last';
+  if(fiCfg().some((x,i)=>i!==self&&x.name.toLowerCase()===v.toLowerCase()))return 'That type already exists';
+  return '';
+}
+function invTypesCard(){
+  const L=fiCfg(),ro=!can('settingsedit')?'disabled':'';
+  return `<div class="card" id="invTypesCard"><h3>Invoice Types</h3><p class="mu" style="margin-bottom:8px">These are the charge types a carrier or logistics user can tick when submitting a freight invoice. Changes show on the form straight away. "Other" is built in, always last, and asks for a description. Up to ${FI_MAXT} types, plus Other.</p>
+  <div class="tbw"><table class="tb" data-sort="off"><tr><th>Type</th><th>Status</th><th>Used on</th><th></th></tr>
+  ${L.map((x,i)=>{const u=(S.invoices||[]).filter(v=>String(v.type||v.extraType||'').split('; ').includes(x.name)).length;return `<tr><td><input class="in" data-ch="itName" data-i="${i}" value="${esc(x.name)}" maxlength="30" ${ro} aria-label="Invoice type name"></td><td>${x.on?'<span class="pill ok">On</span>':'<span class="pill">Off</span>'}</td><td>${u?u+' invoice'+(u===1?'':'s'):'-'}</td><td class="r"><div class="row" style="justify-content:flex-end;gap:6px"><button class="btn sm" data-act="itUp" data-i="${i}" ${ro} ${i?'':'disabled'} aria-label="Move up">&uarr;</button><button class="btn sm" data-act="itDown" data-i="${i}" ${ro} ${i<L.length-1?'':'disabled'} aria-label="Move down">&darr;</button><button class="btn sm" data-act="itToggle" data-i="${i}" ${ro}>${x.on?'Switch off':'Switch on'}</button><button class="btn sm" data-act="itDel" data-i="${i}" ${ro} ${u?'disabled title="Used on invoices. Switch it off instead."':''}>Remove</button></div></td></tr>`}).join('')}
+  <tr><td><b>Other</b></td><td><span class="pill info">Built in</span></td><td>-</td><td></td></tr></table></div>
+  <div class="row" style="margin-top:10px;gap:8px"><input id="it_new" class="in" placeholder="New type, for example Demurrage" maxlength="30" style="max-width:320px" ${ro} aria-label="New invoice type"><button class="btn pri" data-act="itAdd" ${ro||(L.length>=FI_MAXT?'disabled':'')}>Add type</button></div></div>`;
+}
+{const s9=settingsPanel;settingsPanel=function(){const h=s9.apply(this,arguments);return (S.ui.setTab||'master')==='finance'?h+invTypesCard():h}}
+document.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+  if(!['itAdd','itUp','itDown','itToggle','itDel'].includes(a))return;e.stopImmediatePropagation();
+  if(!can('settingsedit')){toast('Your role is not allowed to do this','bad');return}
+  const L=fiCfg(),i=Number(t.dataset.i);
+  if(a==='itAdd'){const el=document.getElementById('it_new'),v=String(el.value||'').trim(),m=fiNameCheck(v,-1);if(L.length>=FI_MAXT){toast('Up to '+FI_MAXT+' types','bad');return}if(m){toast(m,'bad');return}L.push({name:v,on:true});audit('Invoice type added','',v);toast('Added: '+v)}
+  else if(a==='itUp'&&i>0){[L[i-1],L[i]]=[L[i],L[i-1]]}
+  else if(a==='itDown'&&i<L.length-1){[L[i+1],L[i]]=[L[i],L[i+1]]}
+  else if(a==='itToggle'&&L[i]){L[i].on=!L[i].on;audit('Invoice type '+(L[i].on?'switched on':'switched off'),'',L[i].name)}
+  else if(a==='itDel'&&L[i]){if(fiTypeUsed(L[i].name)){toast('That type is used on invoices. Switch it off instead.','bad');return}const n=L[i].name;L.splice(i,1);audit('Invoice type removed','',n);toast('Removed: '+n)}
+  persistSoon();render();
+},true);
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t||!t.dataset||t.dataset.ch!=='itName')return;
+  if(!can('settingsedit')){toast('Your role is not allowed to do this','bad');render();return}
+  const L=fiCfg(),i=Number(t.dataset.i),x=L[i];if(!x)return;const v=String(t.value||'').trim(),m=fiNameCheck(v,i);
+  if(m){toast(m,'bad');render();return}
+  if(v!==x.name){const old=x.name,fix=s=>String(s||'').split('; ').map(p=>p===old?v:p).join('; ');
+    (S.invoices||[]).forEach(inv=>{if(inv.type)inv.type=fix(inv.type);if(inv.extraType)inv.extraType=fix(inv.extraType);if(Array.isArray(inv.types))inv.types=inv.types.map(p=>p===old?v:p)});
+    x.name=v;audit('Invoice type renamed','',old+' to '+v);persistSoon();toast('Renamed')}
+  render();
+});
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t||!t.dataset||t.dataset.ch!=='ivType')return;
+  const o=document.querySelector('input[name=iv_t][value=Other]'),b=document.getElementById('iv_other'),w=document.getElementById('iv_other_w');if(!o||!b)return;
+  b.disabled=!o.checked;if(w)w.style.opacity=o.checked?'':'.55';if(!o.checked)b.value='';else b.focus();
+});
+
+/* ========== logistics users submit invoices for a carrier, and see their own ========== */
+const fiCanBehalf=sh=>S.role!=='Carrier Partner'&&can('auditedit')&&sh&&sh.status==='Delivered'&&isClosed(sh);
+{const rf=revFiHTML;revFiHTML=function(sh){
+  const html=rf.apply(this,arguments);if(!fiCanBehalf(sh))return html;
+  const more=fiOf(sh.ref).some(i=>i.source==='carrier'),btn=`<div class="row" style="margin:8px 0"><button class="btn sm pri" data-act="invOpen" data-ref="${esc(sh.ref)}">${more?'Add Additional Invoice for a Carrier':'Submit Invoice for a Carrier'}</button></div>`;
+  return html?html+btn:`<h3 class="sec">Freight invoices</h3>`+btn;
+}}
+function myInvCard(){
+  const L=(S.invoices||[]).filter(i=>i.source==='carrier'&&i.by===S.email).sort((a,b)=>String(b.submittedOn||'').localeCompare(String(a.submittedOn||''))||b.id-a.id);
+  return `<div class="card" id="myInvoices"><h3>Invoices I Submitted</h3><p class="mu" style="margin-bottom:8px">Invoices you submitted for carriers. Open a closed shipment and choose Submit Invoice for a Carrier to add one.</p>
+  ${L.length?`<div class="tbw"><table class="tb" data-sort="off"><tr><th>Shipment</th><th>Carrier</th><th>Invoice</th><th>Type</th><th class="r">Value</th><th>Submitted</th><th>Status</th></tr>${L.map(i=>`<tr><td>${esc(i.ref)}</td><td>${esc(i.carrier)}</td><td>${esc(i.invRef)}</td><td>${esc(fiTypeTxt(i))}</td><td class="r">${usd2(num(i.freight))}</td><td>${fmtS(i.submittedOn)}</td><td><span class="pill ${fiStatus(i)==='Paid'?'ok':fiStatus(i)==='Received'?'warn':'info'}">${fiStatus(i)}</span></td></tr>`).join('')}</table></div>`:'<p class="mu" style="margin:0">None yet.</p>'}</div>`;
+}
+{const fa=viewFAudit;viewFAudit=function(){const h=fa.apply(this,arguments);return can('auditedit')&&S.role!=='Carrier Partner'?h+myInvCard():h}}
+
+/* ========== Movement Type (Inbound / Outbound / Transfers) ========== */
+function movMigrate(){
+  const seen={};
+  (S.lines||[]).forEach(l=>{
+    if(MOVES.includes(l.MovementType))return;
+    if(['Freight','Courier'].includes(l.MovementType)&&!l.Service)l.Service=l.MovementType;
+    let m=seen[l.ShipmentRef];
+    if(!m){const sample=l.Notes==='Sample history'||/^SHP-|^SMP-/.test(String(l.ShipmentRef))||((S.prevIds||{})[l.ShipmentRef]||[]).some(p=>/^S(HP|MP)-/.test(p))||String(l.PONumber||'').startsWith('SMPPO');
+      const n=Number(String(l.ShipmentRef).split('-').pop())||0;m=sample?['Inbound','Inbound','Outbound','Inbound','Transfers'][n%5]:'Inbound';m={v:m,assumed:!sample};seen[l.ShipmentRef]=m}
+    l.MovementType=m.v;if(m.assumed)l.MovementAssumed=true;
+  });
+}
+{const m0=migrateData;migrateData=function(){m0.apply(this,arguments);try{movMigrate()}catch(e){console.error(e)}}}
+DQ_CHECKS.movement=['Movement type was assumed as Inbound. Please confirm','Low'];DQ_FIELD.movement='MovementType';
+{const d0=dqIssues;dqIssues=function(){
+  const out=d0.apply(this,arguments);
+  try{ships().forEach(s=>{if(s.lines.some(l=>l.MovementAssumed))out.push({check:'movement',label:DQ_CHECKS.movement[0],sev:'Low',ref:s.ref,carrier:s.carrier,detail:'Existing shipment set to '+s.movement+'. Change it in Edit if it is Outbound or Transfers'})})}catch(e){}
+  const so={High:0,Medium:1,Low:2};return out.sort((a,b)=>so[a.sev]-so[b.sev]||a.ref.localeCompare(b.ref));
+}}
+{const e0=shipEditApply;shipEditApply=function(ref,h){
+  const sh=getShip(ref),old=sh&&sh.movement,r=e0.apply(this,arguments);
+  try{if(r&&r.ok&&sh){const nr=r.newRef||ref,s2=getShip(nr);if(s2&&s2.movement!==old){S.lines.forEach(l=>{if(l.ShipmentRef===nr)delete l.MovementAssumed});audit('Movement type changed',nr,old+' to '+s2.movement)}}}catch(e){}
+  return r;
+}}
+{const c0=createShipment;createShipment=function(b){const r=c0.apply(this,arguments);try{if(r&&b&&MOVES.includes(b.direction))audit('Movement type set',r,b.direction)}catch(e){}return r}}
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.id==='f_dir')S.ui.movement=t.value});
+/* chip beside the shipment ID */
+function mvDecorate(){
+  try{
+    const mp=new Map();shipsAll0().forEach(s=>mp.set(s.ref,s.movement));
+    document.querySelectorAll('#view .entb[data-id], #modal .entb[data-id]').forEach(c=>{
+      const m=mp.get(c.dataset.id)||'',nx=c.nextElementSibling;
+      if(nx&&nx.classList.contains('mvb')){if(!m)nx.remove();else if(nx.dataset.m!==m){nx.dataset.m=m;nx.textContent=m;nx.className='mvb '+m}}
+      else if(m){const s=document.createElement('span');s.className='mvb '+m;s.dataset.m=m;s.textContent=m;s.title='Movement type: '+m;c.insertAdjacentElement('afterend',s)}
+    });
+  }catch(e){}
+}
+{const d1=entDecorate;entDecorate=function(){d1.apply(this,arguments);mvDecorate()}}
+/* Movement filter beside the Entity switch */
+function movPlace(){
+  try{document.querySelectorAll('.entsw2').forEach(w=>{
+    if(w.querySelector('.movseg'))return;const cur=S.ui.movF||'All';
+    const s=document.createElement('span');s.className='mu';s.style.marginLeft='12px';s.textContent='Movement';
+    const g=document.createElement('div');g.className='entseg movseg';g.setAttribute('role','group');g.setAttribute('aria-label','Show shipments by movement type');
+    g.innerHTML=['All',...MOVES].map(m=>`<button type="button" data-mov="${m}" class="${cur===m?'on':''}" aria-pressed="${cur===m}">${m}</button>`).join('');
+    w.appendChild(s);w.appendChild(g);
+  })}catch(e){}
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.movseg [data-mov]');if(!b)return;e.stopImmediatePropagation();S.ui.movF=b.dataset.mov;render();toast(b.dataset.mov==='All'?'Showing all movement types':'Showing '+b.dataset.mov+' only')},true);
+{const r5=render;render=function(){const x=r5.apply(this,arguments);movPlace();return x}}
+{let _t5=null;const mo5=new MutationObserver(()=>{clearTimeout(_t5);_t5=setTimeout(movPlace,90)});const n=document.getElementById('view');if(n)mo5.observe(n,{childList:true})}
+/* column in every export */
+{const i0=entInj;entInj=function(cols,rows){
+  const r=i0.apply(this,arguments);try{
+    const c=r[0],rw=r[1];if(!Array.isArray(c)||!Array.isArray(rw)||c.includes('Movement Type'))return r;if(!c.includes('Entity')){const rc0=ENT_REFCOLS.find(x=>c.includes(x));if(rc0&&!rw.length){const i0=c.indexOf(rc0);return [[...c.slice(0,i0+1),'Entity','Movement Type',...c.slice(i0+1)],rw]}return r}
+    const mp=new Map();shipsAll0().forEach(s=>mp.set(s.ref,s.movement));const rc=ENT_REFCOLS.find(x=>c.includes(x));if(!rc)return r;
+    const i=c.indexOf('Entity');return [[...c.slice(0,i+1),'Movement Type',...c.slice(i+1)],rw.map(x=>x&&!Array.isArray(x)?Object.assign({},x,{'Movement Type':mp.get(String(x[rc]).trim())||''}):x)];
+  }catch(e){}return r}}
+/* split on the Control Tower and in Entity Comparison */
+function movStats(){
+  _entSkip++;let all;try{all=ships().filter(s=>!s.cancelled)}finally{_entSkip--}
+  return MOVES.map(m=>{const a=all.filter(s=>s.movement===m),act=a.filter(s=>s.status!=='Delivered');return {m,n:a.length,act:act.length,late:act.filter(s=>isLateNow(s)).length,enp:a.filter(s=>s.entity==='Enphase').length,emd:a.filter(s=>s.entity==='EMD').length}});
+}
+function movDecorateViews(){
+  try{
+    const v=document.getElementById('view');if(!v)return;
+    if(S.view==='dashboard'&&!document.getElementById('movStrip')){
+      const k=v.querySelector('.kpis');if(!k)return;const st=movStats();
+      k.insertAdjacentHTML('afterend',`<div class="card" id="movStrip" style="margin-top:10px"><div class="row" style="gap:22px;flex-wrap:wrap"><b>By movement type</b>${st.map(x=>`<span class="row" style="gap:8px"><span class="mvb ${x.m}" style="margin:0">${x.m}</span><b>${x.act}</b> <span class="mu">active${x.late?', <span class="late-t">'+x.late+' delayed</span>':''}</span></span>`).join('')}</div></div>`);
+    }
+    if(S.view==='entcmp'&&!document.getElementById('movCmp')){
+      const cs=v.querySelectorAll('.card');const last=cs[cs.length-1];if(!last)return;const st=movStats();
+      last.insertAdjacentHTML('afterend',`<div class="card" id="movCmp"><h3>Shipments by Movement Type</h3><div class="tbw"><table class="tb" data-sort="off"><tr><th>Movement type</th><th class="r">All</th><th class="r">Active</th><th class="r">Delayed</th><th class="r">Enphase</th><th class="r">EMD</th></tr>${st.map(x=>`<tr><td><span class="mvb ${x.m}" style="margin:0">${x.m}</span></td><td class="r">${x.n}</td><td class="r">${x.act}</td><td class="r">${x.late?'<b class="late-t">'+x.late+'</b>':0}</td><td class="r">${x.enp}</td><td class="r">${x.emd}</td></tr>`).join('')}</table></div></div>`);
+    }
+  }catch(e){}
+}
+{const r6=render;render=function(){const x=r6.apply(this,arguments);movDecorateViews();return x}}
+HINTS['Movement type']='Inbound: a shipment from a supplier to a warehouse. Outbound: from a warehouse to a customer. Transfers: from warehouse to warehouse or to a supplier.';
+
+/* ========== polish: live mode, filter bar, page order, phone cards, icon ========== */
+ICON.entcmp='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg>';
+ICON.transit=ICON.transit||ICON.carrier;
+function polishLive(){try{document.body.classList.toggle('live',!!SC())}catch(e){}}
+function polishView(){
+  try{
+    polishLive();
+    const v=document.getElementById('view');if(!v)return;
+    if(S.view==='dashboard'&&!document.getElementById('fbMerged')){
+      const cs=[...v.children].filter(x=>x.classList.contains('card'));
+      const a=cs.find(x=>x.classList.contains('perbar')),b=cs[cs.indexOf(a)+1];
+      if(a&&b&&!b.classList.contains('perbar')&&b.querySelector('select')){
+        const w=document.createElement('div');w.id='fbMerged';
+        [...a.children].forEach(c=>w.appendChild(c));[...b.children].forEach(c=>w.appendChild(c));
+        a.appendChild(w);b.remove();
+      }
+    }
+    if(S.view==='track'){const ph=v.querySelector(':scope>.ph'),f=v.firstElementChild;if(ph&&f&&ph!==f&&!ph.dataset.first){ph.dataset.first='1';v.insertBefore(ph,f)}}
+    if(window.matchMedia&&matchMedia('(max-width:620px)').matches){
+      v.querySelectorAll('table.tb').forEach(t=>{
+        if(t.classList.contains('cards')||t.dataset.nocards)return;
+        const hr=[...t.querySelectorAll('tr')].find(r=>r.querySelector('th'));if(!hr)return;
+        const hs=[...hr.children].map(x=>x.textContent.trim());
+        t.querySelectorAll('tr').forEach(r=>{if(r===hr)return;[...r.children].forEach((c,i)=>{if(c.tagName==='TD'&&!c.dataset.label)c.dataset.label=hs[i]||''})});
+        t.classList.add('cards');
+      });
+    }
+  }catch(e){}
+}
+{const r7=render;render=function(){const x=r7.apply(this,arguments);polishView();return x}}
+{let _t7=null;const mo7=new MutationObserver(()=>{clearTimeout(_t7);_t7=setTimeout(polishView,120)});const n=document.getElementById('view');if(n)mo7.observe(n,{childList:true,subtree:true})}
 
 const pickupCol=()=>colx('Pickup vs plan',sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '-';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?'<span class="ok-t">'+(d===0?'On time':(-d)+' day(s) early')+'</span>':'<span class="late-t">'+d+' day(s) late</span>'},sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?(d===0?'On time':(-d)+' early'):d+' late'});
 const pickupDatesCol=()=>colx('Pickup planned / actual',sh=>fmtS(sh.f.PickupPlanned)+' / '+fmtS(sh.f.PickupActual),sh=>(sh.f.PickupPlanned||'')+' / '+(sh.f.PickupActual||''));
