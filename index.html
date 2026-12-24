@@ -657,8 +657,8 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const STAGES=['Booked','Picked up','In transit','Out for delivery','Delivered'];
 const MODES=['Ocean','Ocean+Rail','Ocean+Truck','Air','Courier','Truck'];
-const CTYPES=['20GP','20RF','40GP','40HC','40RF','LCL'];
-const normCtype=v=>{const x=String(v==null?'':v).trim();if(!x)return '';const k=x.toUpperCase().replace(/[\s'"\-_.]/g,'');return ({'20':'20GP','20FT':'20GP','20GP':'20GP','20DC':'20GP','20ST':'20GP','20RF':'20RF','20RE':'20RF','20REEFER':'20RF','40':'40GP','40FT':'40GP','40GP':'40GP','40DC':'40GP','40ST':'40GP','40HC':'40HC','40HQ':'40HC','40RF':'40RF','40RE':'40RF','40RH':'40RF','40HR':'40RF','40REEFER':'40RF','LCL':'LCL'})[k]||x};
+const CTYPES=['20GP','20RF','40GP','40HC','40RF','FCL 20FT','FCL 40FT','LCL'];
+const normCtype=v=>{const x=String(v==null?'':v).trim();if(!x)return '';const k=x.toUpperCase().replace(/[\s'"\-_.]/g,'');return ({'20':'20GP','20FT':'20GP','20GP':'20GP','20DC':'20GP','20ST':'20GP','20RF':'20RF','20RE':'20RF','20REEFER':'20RF','40':'40GP','40FT':'40GP','40GP':'40GP','40DC':'40GP','40ST':'40GP','40HC':'40HC','40HQ':'40HC','40RF':'40RF','40RE':'40RF','40RH':'40RF','40HR':'40RF','40REEFER':'40RF','LCL':'LCL','FCL20FT':'FCL 20FT','FCL20':'FCL 20FT','FCL40FT':'FCL 40FT','FCL40':'FCL 40FT'})[k]||x};
 const isReefer=v=>/RF$/.test(normCtype(v));
 const spOk=v=>{const s=String(v==null?'':v).trim();return s===''||(/^-?\d+(\.\d+)?$/.test(s)&&Number(s)>=-40&&Number(s)<=40)};
 const isOcean=m=>/^(Ocean|Sea)/.test(String(m||''));
@@ -681,7 +681,7 @@ const SEARCH_FIELDS=[['PONumber','PO number'],['InvoiceNumber','Invoice number']
 const MOVES=['Inbound','Outbound','Transfers'];const movNorm=v=>{const s=String(v==null?'':v).trim().toLowerCase();return MOVES.find(m=>m.toLowerCase()===s)||(s==='transfer'?'Transfers':'')};
 const ENTITIES=['Enphase','EMD'],ENT_CODE={Enphase:'ENP',EMD:'EMD'};let _entSkip=0;
 const entNorm=v=>{const s=String(v==null?'':v).trim().toLowerCase();return s==='enphase'||s==='enp'?'Enphase':s==='emd'?'EMD':''};
-const BULK_COLS=['Entity','MovementType','ShipmentGroup','Shipper','Consignee','Carrier','Mode','IncoTerm','Freight','Service','ShipmentType','NatureOfGoods','OriginCountry','OriginPort','DestinationCountry','DestinationPort','WarehouseDestination','PickupPlanned','ETDPlanned','ETA','ESTDelivery','NominatedOn','PickupActual','ETDActual','ETAActual','DeliveredOn','CurrentLocation','MBL_MAWB','HBL_HAWB_Tracking','ContainerType','Containers','ContainerNumber','ReeferSetPoint','Packages','WeightKg','Cbm','PONumber','InvoiceNumber','InvoiceDate','ItemNumber','ItemQty'];
+const BULK_COLS=['Entity','MovementType','ShipmentGroup','Shipper','Consignee','Carrier','Mode','IncoTerm','Freight','Service','ShipmentType','NatureOfGoods','OriginCountry','OriginPort','DestinationCountry','DestinationPort','WarehouseDestination','PickupPlanned','ETDPlanned','ETA','ESTDelivery','NominatedOn','PickupActual','ETDActual','ETAActual','DeliveredOn','CurrentLocation','MBL_MAWB','HBL_HAWB_Tracking','ContainerType','Containers','ContainerNumber','ReeferSetPoint','Packages','Pallets','WeightKg','Cbm','PONumber','InvoiceNumber','InvoiceDate','ItemNumber','ItemQty'];
 const ICON={
  track:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
  request:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg>',
@@ -1600,6 +1600,7 @@ function slotBookPanel(){
   <div class="card"><h3>Delivery details</h3><div class="g4"><label class="f">Vehicle<input id="sl_vehicle" class="in" value="${esc(U.vehicle)}" placeholder="Plate or type"></label><label class="f">Driver<input id="sl_driver" class="in" value="${esc(U.driver)}"></label><label class="f">Driver phone<input id="sl_phone" class="in" value="${esc(U.phone)}"></label><label class="f">Note for the warehouse<input id="sl_note" class="in" value="${esc(U.note)}" placeholder="Optional"></label></div>
    <div class="row sec"><button class="btn pri" data-act="slSubmit" ${U.first?'':'disabled'}>Request this slot</button></div><p class="hint">A request holds the slot until the warehouse team answers. They can approve it, propose another slot, or reject it, and you are emailed.</p></div>`;
 }
+const slRev=()=>{try{return canTab('slotmgmt')}catch(e){return false}};
 function viewSlotReq(){
   const U=S.ui.sl,mine=S.slots.filter(slotVisible),eff=slotEff,waiting=slotBookable().filter(slotSoon);
   const cnt=f=>mine.filter(f).length,tile=(id,l,v,cls,sub)=>`<button class="kpi tile ${cls||''} ${U.f===id&&U.tab==='my'?'sel':''}" data-act="slTile" data-id="${id}" aria-pressed="${U.f===id&&U.tab==='my'}"><small>${l}</small><b>${v}</b>${sub?`<small>${sub}</small>`:''}</button>`;
@@ -1607,10 +1608,10 @@ function viewSlotReq(){
   const rows=mine.filter(F[U.f]||F.All).sort((a,b)=>b.on.localeCompare(a.on)||b.id.localeCompare(a.id));
   const tabs=[['my',S.role==='Carrier Partner'?'My requests':'All requests'],['book','Book a slot'],['wait','Shipments waiting for a slot']];
   return pageHead('Delivery Slot Requests',S.role==='Carrier Partner'?'Book a time slot to deliver your shipments to the warehouse, and follow the answer. The warehouse team approves your request or proposes a new slot.':'Book delivery slots for shipments and follow the warehouse answers. Carriers can book their own shipments directly.')+
-  `<div class="kpis">${tile('Requested','Awaiting approval',cnt(r=>eff(r)==='Requested'),'')}${tile('Approved','Approved',cnt(r=>eff(r)==='Approved'),'ok')}${tile('Reply','Needs your reply',cnt(r=>eff(r)==='Alternative proposed'),cnt(r=>eff(r)==='Alternative proposed')?'late':'','a new slot is proposed')}${tile('Closed','Closed',cnt(F.Closed),'')}<button class="kpi tile acc ${U.tab==='wait'?'sel':''}" data-act="slTile" data-id="Waiting"><small>Shipments with no slot</small><b>${waiting.length}</b><small>due within 14 days</small></button></div>
+  `<div class="kpis" ${slRev()?'hidden':''}>${tile('Requested','Awaiting approval',cnt(r=>eff(r)==='Requested'),'')}${tile('Approved','Approved',cnt(r=>eff(r)==='Approved'),'ok')}${tile('Reply','Needs your reply',cnt(r=>eff(r)==='Alternative proposed'),cnt(r=>eff(r)==='Alternative proposed')?'late':'','a new slot is proposed')}${tile('Closed','Closed',cnt(F.Closed),'')}<button class="kpi tile acc ${U.tab==='wait'?'sel':''}" data-act="slTile" data-id="Waiting"><small>Shipments with no slot</small><b>${waiting.length}</b><small>due within 14 days</small></button></div>
   <div class="tabs">${tabs.map(([k,l])=>`<button class="${U.tab===k?'on':''}" data-act="slTab" data-t="${k}">${l}</button>`).join('')}</div>`+
   (U.tab==='book'?slotBookPanel():U.tab==='wait'?`<div class="card" style="padding:0"><div class="tbw"><table class="tb"><tr><th>HBL</th><th>Container</th><th>Warehouse</th><th>Shipment</th><th>Invoice</th><th>Carrier</th><th>Expected delivery</th><th class="r">Days to go</th><th class="r">Packages</th><th class="r">Weight</th><th>Goods</th><th></th></tr>${slotBookable().filter(slQ).map(s=>`<tr class="${slotSoon(s)?'tr-pend':''}"><td>${esc(slotFirst(shipHbl(s)))}</td><td>${esc(slotFirst(shipCont(s)))}</td><td>${esc(whCodeOf(s))}</td><td><b>${s.ref}</b><br><small class="mu">${esc(s.route)}</small></td><td>${esc(slotFirst(shipInvL(s)))}</td><td>${esc(s.carrier)}</td><td>${s.dueL?esc(dayLab(s.dueL)):'-'}</td><td class="r">${s.dueL?diffDays(s.dueL,S.today):'-'}</td><td class="r">${s.packages||'-'}</td><td class="r">${s.weight?kg(s.weight):'-'}</td><td>${typeBadge(s.stype)}${dgTag(s.nature)}</td><td class="r"><button class="btn sm pri" data-act="slBookFor" data-ref="${s.ref}">Book a slot</button></td></tr>`).join('')||'<tr><td colspan="9" class="empty">Every shipment already has a slot.</td></tr>'}</table></div></div><p class="hint">Shipments due within 14 days are highlighted. Only shipments with a warehouse in the warehouse list can be booked.</p>`:
-   `<div class="chips" style="margin:0 0 10px">${[['All','All'],['Requested','Awaiting approval'],['Approved','Approved'],['Reply','Needs your reply'],['Closed','Closed']].map(([k,l])=>`<button class="chip ${U.f===k?'on':''}" data-act="slTile" data-id="${k}">${l}</button>`).join('')}</div>
+   `<div class="chips" style="margin:0 0 10px" ${slRev()?'':'hidden'}>${[['All','All'],['Requested','Awaiting approval'],['Approved','Approved'],['Reply','Needs your reply'],['Closed','Closed']].map(([k,l])=>`<button class="chip ${U.f===k?'on':''}" data-act="slTile" data-id="${k}">${l}</button>`).join('')}</div>
    <div class="card" style="padding:0"><div class="tbw"><table class="tb"><tr><th>Request</th><th>Shipment</th><th>Warehouse</th><th>Slot (local time)</th><th>Status</th><th>Requested by</th><th>Vehicle and driver</th><th>Latest update</th><th></th></tr>${rows.map(slReqRow).join('')||'<tr><td colspan="9" class="empty">No requests yet. Use Book a slot.</td></tr>'}</table></div></div>`);
 }
 /* ----- delivery management ----- */
@@ -1972,7 +1973,7 @@ const SH_FIELDS=[
  ['DestinationCountry','Destination country','text',1],['DestinationPort','Destination port','text',1],
  ['WarehouseDestination','Warehouse destination','wh',1],
  ['ContainerType','Container type','list',0],['Containers','Containers','int',0],['ContainerNumber','Container number','text',0],['ReeferSetPoint','Reefer set point (°C)','temp',0],
- ['Packages','Packages','num',1,'first'],['WeightKg','Gross weight (kg)','num',1,'first'],['Cbm','CBM','num',0,'first'],
+ ['Packages','Packages','num',1,'first'],['Pallets','Pallets','int',0,'first'],['WeightKg','Gross weight (kg)','num',1,'first'],['Cbm','CBM','num',0,'first'],
  ['MBL_MAWB','MBL or MAWB','text',0],
  ['PickupPlanned','Planned pickup','date',1,'plan'],['ETDPlanned','Planned ETD','date',0,'plan'],['ETA','Planned ETA','date',1,'plan'],['ESTDelivery','Planned delivery','date',0,'plan'],
  ['FreeDays','Free days after arrival','int',0],
@@ -2077,7 +2078,7 @@ function editRender(){
   ${E.errs.length?`<div class="err" role="alert"><b>Please fix ${E.errs.length} thing${E.errs.length>1?'s':''} before saving</b><ul>${E.errs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
   ${grp('Parties and goods',['Entity','MovementType','Shipper','Consignee','Carrier','NatureOfGoods','Freight'])}
   ${grp('Route',['Mode','IncoTerm','OriginCountry','OriginPort','DestinationCountry','DestinationPort','WarehouseDestination'])}
-  ${grp('Cargo',['Packages','WeightKg','Cbm','ContainerType','Containers','ContainerNumber','ReeferSetPoint','MBL_MAWB','FreeDays','Notes'])}
+  ${grp('Cargo',['Packages','Pallets','WeightKg','Cbm','ContainerType','Containers','ContainerNumber','ReeferSetPoint','MBL_MAWB','FreeDays','Notes'])}
   ${grp('Planned dates',['PickupPlanned','ETDPlanned','ETA','ESTDelivery'],'Changing a planned date corrects the original plan that on-time figures are measured against. To move a date because of a delay, record a new estimate in Milestone Management instead.')}
   <label class="f" style="margin-top:8px">Reason for changing planned dates<input id="e_reason" class="in" value="${esc(E.reason)}" placeholder="Required only if a planned date changes"></label>
   <h3 class="sec">Item lines</h3><p class="hint" style="margin:0 0 8px">Set the type on each item line. One shipment can hold several types. A blank PO number is allowed and is flagged for follow-up.</p><div class="tbw"><table class="tb" data-sort="off"><tr><th>#</th><th>Type</th><th>PO number</th><th>Invoice number *</th><th>Invoice date</th><th>Item number *</th><th>Quantity *</th><th>Tracking number (HBL/HAWB)</th><th></th></tr>
@@ -3193,7 +3194,7 @@ function monBarHTML(){
 {const s0=addSampleHistory;addSampleHistory=function(){const r=s0.apply(this,arguments);S.lines.forEach(l=>{if(l.Mode)l.Mode=normMode(l.Mode);if(l.ContainerType)l.ContainerType=normCtype(l.ContainerType)});return r}}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='f_ctype'){const b=document.getElementById('setptBox');if(b){b.style.display=isReefer(e.target.value)?'':'none';if(!isReefer(e.target.value)){const i=document.getElementById('f_setpt');if(i)i.value=''}}}});
 /* ========== demo sign-in (email and password), problem log, report a problem ========== */
-const APP_BUILD='site build 2026-12-24 17:18 UTC';
+const APP_BUILD='site build 2026-12-24 18:21 UTC';
 const ErrLog={key:'ect.errors',max:60,
   add(kind,msg,src){try{const a=JSON.parse(localStorage.getItem(this.key)||'[]');a.push({t:new Date().toISOString(),kind,msg:String(msg==null?'':msg).slice(0,300),src:String(src||'').slice(0,160),view:(typeof S!=='undefined'&&S&&S.view)||'',role:(typeof S!=='undefined'&&S&&S.role)||''});while(a.length>this.max)a.shift();localStorage.setItem(this.key,JSON.stringify(a))}catch(e){}},
   list(){try{return JSON.parse(localStorage.getItem(this.key)||'[]')}catch(e){return []}},
@@ -3723,6 +3724,13 @@ function ktTable(rows,extra,openAct){
   if(!rows.length)return '<div class="empty">No shipments in this tile.</div>';
   return `<div class="tbw"><table class="tb"><tr><th>Shipment</th><th>Mode</th><th>Type</th><th>Carrier</th><th>Due</th><th class="r">Weight</th>${extra.map(c=>`<th${c.r?' class="r"':''}>${esc(c.h)}</th>`).join('')}<th>Status</th>${inv?'<th>Freight invoice</th>':''}</tr>`+rows.map(sh=>`<tr class="click${inv&&isInvPending(sh)?' tr-pend':''}" data-act="${openAct||'open'}" data-ref="${sh.ref}"><td><b>${sh.ref}</b><br><small class="mu">${esc(sh.route)}</small></td><td>${modeBadge(sh.mode)}</td><td>${typeBadge(sh.stype)}${dgTag(sh.nature)}</td><td>${esc(sh.carrier)}</td><td>${dueCell(sh)}</td><td class="r">${sh.weight?kg(sh.weight):'-'}</td>${extra.map(c=>`<td${c.r?' class="r"':''}>${c.f(sh)}</td>`).join('')}<td>${pill(sh)}</td>${inv?`<td>${invPill(sh)}</td>`:''}</tr>`).join('')+'</table></div>';
 }
+function ktTiles(page,defs,selId,act){
+  (S._kt=S._kt||{})[page]=defs;
+  return `<div class="kpis">${defs.map(d=>`<button class="kpi tile ${d.cls||''} ${selId===d.id?'sel':''}" data-act="${act}" data-p="${page}" data-id="${d.id}" aria-pressed="${selId===d.id}"><small>${d.label}</small><b>${d.value}</b>${d.sub?`<small>${esc(d.sub)}</small>`:''}</button>`).join('')}</div>`;
+}
+function ktBar(title,n,page,clearAct){
+  return `<div class="row ktbar" style="justify-content:space-between;margin:-4px 0 10px"><b>${esc(title)} (${n})</b><span class="row"><button class="btn sm" data-act="ktExport" data-p="${page}">Export (CSV)</button><button class="btn sm" data-act="${clearAct}" data-p="${page}" data-id="all">Clear selection</button></span></div>`;
+}
 function kt(page,defs,openAct){
   (S._kt=S._kt||{})[page]=defs;
   const sel=S.ui.kt[page],cur=defs.find(d=>d.id===sel);
@@ -3861,7 +3869,7 @@ function singlePanel(){
    <label class="f">ETA<input type="date" id="f_eta" class="in"></label><label class="f">Estimated delivery (optional)<input type="date" id="f_est" class="in"></label>
    <label class="f">MBL / MAWB<input id="f_mbl" class="in"></label><label class="f">HBL / HAWB / tracking no.<input id="f_hbl" class="in"></label>
    <div id="seaBox" class="g3" style="grid-column:span 2"><label class="f">Container type<select id="f_ctype">${opts(CTYPES,'40GP')}</select></label><label class="f">Containers<input id="f_ccount" class="in" inputmode="numeric"></label><label class="f">Container number(s)<input id="f_cno" class="in"></label><label class="f" id="setptBox" style="display:none">Reefer set point (°C, optional)<input id="f_setpt" class="in" inputmode="decimal" placeholder="For example -18"></label></div>
-   <label class="f">Packages<input id="f_pkgs" class="in" inputmode="numeric"></label><label class="f">Gross weight (kg)<input id="f_wt" class="in" inputmode="decimal"></label><label class="f">Volume (CBM, optional)<input id="f_cbm" class="in" inputmode="decimal"></label></div>
+   <label class="f">Packages<input id="f_pkgs" class="in" inputmode="numeric"></label><label class="f">Pallets (optional)<input id="f_pallets" class="in" inputmode="numeric"></label><label class="f">Gross weight (kg)<input id="f_wt" class="in" inputmode="decimal"></label><label class="f">Volume (CBM, optional)<input id="f_cbm" class="in" inputmode="decimal"></label></div>
    <label class="f" style="margin-top:12px">Notes (optional)<input id="f_notes" class="in"></label>${docsFormHTML()}
    <p class="hint">Packages, weight and CBM are saved on the first item row only, as in your sheet.</p></div>
   <div class="card"><h3>Item lines</h3><div class="itemrow">
@@ -3880,7 +3888,7 @@ function createShipment(b,items){
   const st=b.deliveredOn?'Delivered':b.etaA?'Out for delivery':b.etdA?'In transit':b.pickupA?'Picked up':'Booked';
   const loc=b.loc||(b.deliveredOn?b.wh:b.op);
   items.forEach((it,i)=>{S.lines.push({ShipmentRef:ref,Entity:ENTITIES.includes(b.entity)?b.entity:'Enphase',LineID:ref+'-'+pad(i+1),Shipper:b.shipper,Consignee:b.consignee,InvoiceNumber:it.inv,InvoiceDate:it.date||'',PONumber:it.po,ItemNumber:it.item,ItemQty:it.qty,
-    Packages:i===0?b.packages:'',WeightKg:i===0?b.weight:'',Cbm:i===0?(b.cbm||''):'',Containers:b.containers||'',ContainerType:b.ctype||'',IncoTerm:b.inco,Freight:b.freight,Service:b.move,MovementType:MOVES.includes(b.direction)?b.direction:'Inbound',ShipmentType:it.stype||b.stype||'',NatureOfGoods:b.nature||'',Mode:b.mode,
+    Packages:i===0?b.packages:'',Pallets:i===0?(b.pallets||''):'',WeightKg:i===0?b.weight:'',Cbm:i===0?(b.cbm||''):'',Containers:b.containers||'',ContainerType:b.ctype||'',IncoTerm:b.inco,Freight:b.freight,Service:b.move,MovementType:MOVES.includes(b.direction)?b.direction:'Inbound',ShipmentType:it.stype||b.stype||'',NatureOfGoods:b.nature||'',Mode:b.mode,
     OriginCountry:b.oc,OriginPort:b.op,DestinationPort:b.dp,DestinationCountry:b.dc,WarehouseDestination:b.wh,Carrier:b.carrier,MBL_MAWB:b.mbl,HBL_HAWB_Tracking:b.hbl,ContainerNumber:b.cno,
     NominatedOn:b.nominated||'',PickupPlanned:b.pickup,PickupActual:b.pickupA||'',ETDPlanned:b.etd||'',ETDActual:b.etdA||'',ETA:b.eta,ETAActual:b.etaA||'',ESTDelivery:b.est||'',DeliveredOn:b.deliveredOn||'',CurrentStatus:st,CurrentLocation:loc,Notes:b.notes||''})});
   const early=[b.nominated,b.pickupA,b.pickup,S.today].filter(Boolean).sort()[0];
@@ -3898,6 +3906,7 @@ function saveShip(){
   {const dc=docFormCheck();if(dc)e.push(dc)}
   {const pc=partnerEntryCheck({shipper:val('f_shipper'),consignee:val('f_consignee'),wh:val('f_wh')});if(pc)pc.forEach(x=>{if(!e.includes(x))e.push(x)})}
   {const shp=val('f_shipper'),seen=new Set();S.draft.forEach(d=>{const k=normInvNo(d.inv);if(!k||seen.has(k))return;seen.add(k);const hit=invDupFind(shp,d.inv,null);if(hit){e.push(invDupMsg(hit,d.inv));bad.add('i_inv')}})}
+  {const pl=val('f_pallets');if(pl!==''&&!/^\d+$/.test(pl)){e.push('Pallets must be a whole number');bad.add('f_pallets')}}
   {const sp=val('f_setpt');if(sp!==''){if(!spOk(sp)){e.push('Reefer set point must be a number from -40 to 40');bad.add('f_setpt')}else if(!isReefer(val('f_ctype'))||!isOcean(val('f_mode'))){e.push('A set point can be entered only for a reefer container (20RF or 40RF)');bad.add('f_setpt')}}}
   if(val('f_pickup')&&val('f_eta')&&val('f_eta')<val('f_pickup')){e.push('ETA cannot be before the planned pickup');bad.add('f_eta')}
   if(val('f_etd')&&val('f_pickup')&&val('f_etd')<val('f_pickup')){e.push('ETD cannot be before the planned pickup');bad.add('f_etd')}
@@ -3913,7 +3922,7 @@ function saveShip(){
   const sea=isOcean(val('f_mode'));
   const ref=createShipment({entity:val('f_entity'),direction:val('f_dir'),nature:val('f_nature'),stype:val('f_stype'),shipper:val('f_shipper'),consignee:val('f_consignee'),carrier:val('f_carrier'),mode:val('f_mode'),inco:val('f_inco'),freight:val('f_freight'),move:val('f_move'),
     oc:val('f_ocountry'),op:val('f_oport'),dc:val('f_dcountry'),dp:val('f_dport'),wh:val('f_wh'),pickup:val('f_pickup'),etd:val('f_etd'),eta:val('f_eta'),est:val('f_est'),mbl:val('f_mbl'),hbl:val('f_hbl'),
-    ctype:sea?val('f_ctype'):'',containers:sea&&val('f_ccount')?num(val('f_ccount')):'',cno:val('f_cno'),packages:num(val('f_pkgs')),weight:num(val('f_wt')),cbm:val('f_cbm')?num(val('f_cbm')):'',notes:val('f_notes')},
+    ctype:sea?val('f_ctype'):'',containers:sea&&val('f_ccount')?num(val('f_ccount')):'',cno:val('f_cno'),packages:num(val('f_pkgs')),pallets:val('f_pallets')?num(val('f_pallets')):'',weight:num(val('f_wt')),cbm:val('f_cbm')?num(val('f_cbm')):'',notes:val('f_notes')},
     S.draft.map(d=>({po:d.po,inv:d.inv,date:d.date,item:d.item,qty:num(d.qty),stype:d.stype})));
   S.lastSaved={ref,rows:S.lines.filter(l=>l.ShipmentRef===ref)};
   S.draft=[];toast('Saved '+ref+' with '+S.lastSaved.rows.length+' item row(s)');render();window.scrollTo(0,0);
@@ -3948,10 +3957,11 @@ const BULK_HELP=[
  ['CurrentLocation','No','Last known location of a shipment on its way. Defaults to the loading port, or the warehouse when delivered','Text',''],
  ['MBL_MAWB','No','Master bill of lading or air waybill','Text',''],
  ['HBL_HAWB_Tracking','No','House bill, house air waybill or tracking number','Text','DFS049016499'],
- ['ContainerType','No','Ocean shipments only','20GP, 20RF, 40GP, 40HC, 40RF or LCL',''],
+ ['ContainerType','No','Ocean shipments only','20GP, 20RF, 40GP, 40HC, 40RF, FCL 20FT, FCL 40FT or LCL',''],
  ['Containers','No','Number of containers','Number',''],  ['ReeferSetPoint','No','Reefer set point in °C (optional, 20RF and 40RF only)','-18',''],
  ['ContainerNumber','No','Container number','Text',''],
  ['Packages','No','Taken from the first row of each group','Number','12'],
+ ['Pallets','No','Number of pallets, taken from the first row of each group','Whole number','4'],
  ['WeightKg','No','Taken from the first row of each group','Number','340'],
  ['Cbm','No','Taken from the first row of each group','Number',''],
  ['PONumber','Yes','Purchase order number','Text','ENUSA250001'],
@@ -4027,7 +4037,7 @@ function bulkRowBasic0(r){
   ['Shipper','Consignee','Carrier','OriginCountry','OriginPort','DestinationCountry','DestinationPort','WarehouseDestination','InvoiceNumber','ItemNumber'].forEach(c=>{if(!r[c])e.push(c+' is empty')});
   if(!r.ShipmentType)e.push('ShipmentType is empty');else if(!TYPES.includes(r.ShipmentType))e.push('ShipmentType "'+r.ShipmentType+'" must be Raw Materials, Consumables, Finished Goods, Machineries or Others');
   if(!r.NatureOfGoods)e.push('NatureOfGoods is empty');else if(!NATURES.includes(r.NatureOfGoods))e.push('NatureOfGoods "'+r.NatureOfGoods+'" must be DG or Non-DG');
-  if(r.Mode)r.Mode=normMode(r.Mode);if(r.Mode&&!MODES.includes(r.Mode))e.push('Mode must be one of: '+MODES.join(', '));else if(!r.Mode)e.push('Mode is empty');if(r.ContainerType)r.ContainerType=normCtype(r.ContainerType);if(r.ContainerType&&!CTYPES.includes(r.ContainerType))e.push('ContainerType must be one of: '+CTYPES.join(', '));if(String(r.ReeferSetPoint||'').trim()!==''){if(!spOk(r.ReeferSetPoint))e.push('ReeferSetPoint must be a number from -40 to 40');else if(!isReefer(r.ContainerType))e.push('ReeferSetPoint is for reefer containers (20RF or 40RF) only')};
+  if(r.Mode)r.Mode=normMode(r.Mode);if(r.Mode&&!MODES.includes(r.Mode))e.push('Mode must be one of: '+MODES.join(', '));else if(!r.Mode)e.push('Mode is empty');if(r.ContainerType)r.ContainerType=normCtype(r.ContainerType);if(r.ContainerType&&!CTYPES.includes(r.ContainerType))e.push('ContainerType must be one of: '+CTYPES.join(', '));if(String(r.ReeferSetPoint||'').trim()!==''){if(!spOk(r.ReeferSetPoint))e.push('ReeferSetPoint must be a number from -40 to 40');else if(!isReefer(r.ContainerType))e.push('ReeferSetPoint is for reefer containers (20RF or 40RF) only')};if(String(r.Pallets||'').trim()!==''&&!/^\d+$/.test(String(r.Pallets).trim()))e.push('Pallets must be a whole number, 0 or more');
   if(r.IncoTerm&&!INCOS.includes(r.IncoTerm))e.push('IncoTerm "'+r.IncoTerm+'" is not valid');else if(!r.IncoTerm)e.push('IncoTerm is empty');
   if(r.Freight&&!['Your Company','Shipper'].includes(r.Freight))e.push('Freight must be Your Company or Shipper');
   ['PickupPlanned','ETA','ETDPlanned','ESTDelivery','InvoiceDate'].forEach(c=>{if(r[c]&&!isoOK(r[c]))e.push(c+' must be yyyy-mm-dd')});
@@ -4093,7 +4103,7 @@ function bulkCommit(){
     const f=Object.assign({},rows[0],bulkMerge(rows).m),nt=rows[0]._notes||[];
     const ref=createShipment({entity:entNorm(f.Entity)||'Enphase',nature:f.NatureOfGoods,stype:f.ShipmentType,shipper:f.Shipper,consignee:f.Consignee,carrier:f.Carrier,mode:f.Mode,inco:f.IncoTerm,freight:f.Freight||autoFreight(f.IncoTerm),move:f.Service||'Freight',direction:movNorm(f.MovementType),oc:f.OriginCountry,op:f.OriginPort,dc:f.DestinationCountry,dp:f.DestinationPort,wh:f.WarehouseDestination,
       pickup:f.PickupPlanned||'',etd:f.ETDPlanned,eta:f.ETA||'',est:f.ESTDelivery,nominated:f.NominatedOn,pickupA:f.PickupActual,etdA:f.ETDActual,etaA:f.ETAActual,deliveredOn:f.DeliveredOn,loc:f.CurrentLocation,mbl:f.MBL_MAWB,hbl:f.HBL_HAWB_Tracking,ctype:f.ContainerType,setpt:f.ReeferSetPoint,containers:f.Containers?num(f.Containers):'',cno:f.ContainerNumber,
-      packages:f.Packages?num(f.Packages):'',weight:f.WeightKg?num(f.WeightKg):'',cbm:f.Cbm?num(f.Cbm):'',notes:nt.length?'Bulk upload: '+nt.join('. '):''},rows.map(r=>({po:r.PONumber,inv:r.InvoiceNumber,date:r.InvoiceDate,item:r.ItemNumber,qty:num(r.ItemQty),stype:r.ShipmentType})));
+      packages:f.Packages?num(f.Packages):'',pallets:f.Pallets?num(f.Pallets):'',weight:f.WeightKg?num(f.WeightKg):'',cbm:f.Cbm?num(f.Cbm):'',notes:nt.length?'Bulk upload: '+nt.join('. '):''},rows.map(r=>({po:r.PONumber,inv:r.InvoiceNumber,date:r.InvoiceDate,item:r.ItemNumber,qty:num(r.ItemQty),stype:r.ShipmentType})));
     created.push(ref);lines+=rows.length;
   });
   const rej=P.items.filter(x=>x.errs.length||x.held),rejected=rej.map(x=>({row:x.r._row,errs:x.errs.length?x.errs:[x.held],held:!x.errs.length})),noticeItems=P.items.filter(x=>x.notes&&x.notes.length);
@@ -4165,10 +4175,13 @@ function viewMilestones(){
   const od=overdueRows();
   const notNom=act.filter(s=>s.freight==='Your Company'&&!s.nominated).length;
   const soon=act.filter(s=>s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3).length;
-  const f=S.ui.msFilter;
-  const rows=act.filter(s=>f==='overdue'?isLateNow(s)||od.some(o=>o.sh.ref===s.ref):true).filter(s=>!S.ui.msQ||shipHay(s).includes(String(S.ui.msQ).toLowerCase())).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
+  const f=S.ui.msFilter;if(f==='overdue'){S.ui.kt.ms='overdue';S.ui.msFilter='active'}
+  const MSDEF=(()=>{const odMap=new Map();od.forEach(o=>{if(!odMap.has(o.sh.ref))odMap.set(o.sh.ref,{sh:o.sh,ks:[]});odMap.get(o.sh.ref).ks.push(o.k)});const soonRows=act.filter(s=>s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3);const oc=colx('Overdue milestones',sh=>esc(odMap.get(sh.ref).ks.map(k=>MS[k].label+' ('+diffDays(S.today,msPlanL(sh,k))+'d)').join(', ')),sh=>odMap.get(sh.ref).ks.map(k=>MS[k].label).join(' and '));const ar=act.filter(s=>riskInfo(s)&&!isLateNow(s)),fr=act.filter(s=>['ending','over'].includes((freeInfo(s)||{}).state));return {odMap,soonRows,oc,ar,fr}})();
+  const msSel=S.ui.kt.ms||null,rowsBase=msSel==='overdue'?[...MSDEF.odMap.values()].map(x=>x.sh):msSel==='notnom'?act.filter(s=>s.freight==='Your Company'&&!s.nominated):msSel==='soon'?MSDEF.soonRows:msSel==='atrisk'?MSDEF.ar:msSel==='free'?MSDEF.fr:act;
+  const msExtra=msSel==='overdue'?[MSDEF.oc]:msSel==='atrisk'?[colx('Level',sh=>`<span class="pill ${riskInfo(sh).level==='High'?'late':'warn'}">${riskInfo(sh).level}</span>`,sh=>riskInfo(sh).level),colx('Why',sh=>esc(riskInfo(sh).simple||riskInfo(sh).why||''),sh=>riskInfo(sh).simple||riskInfo(sh).why||'')]:msSel==='free'?[colx('Free time',sh=>freeCell(sh),sh=>freeText(sh))]:[];
+  const rows=rowsBase.filter(s=>!S.ui.msQ||shipHay(s).includes(String(S.ui.msQ).toLowerCase())).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
   return pageHead('Milestone Management','Record forwarder nomination, pickup, ETD, ETA and delivery. Download the overdue list, fill in the dates, and upload it back to update many shipments at once.')+
-  `${kt('ms',(()=>{
+  `${ktTiles('ms',(()=>{
   const odMap=new Map();od.forEach(o=>{if(!odMap.has(o.sh.ref))odMap.set(o.sh.ref,{sh:o.sh,ks:[]});odMap.get(o.sh.ref).ks.push(o.k)});
   const soonRows=act.filter(s=>s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3);
   const oc=colx('Overdue milestones',sh=>esc(odMap.get(sh.ref).ks.map(k=>MS[k].label+' ('+diffDays(S.today,msPlanL(sh,k))+'d)').join(', ')),sh=>odMap.get(sh.ref).ks.map(k=>MS[k].label).join(' and '));
@@ -4178,15 +4191,16 @@ function viewMilestones(){
    {id:'soon',label:'Delivery due in 3 days',value:soon,title:'Delivery due in the next 3 days',rows:soonRows},
    {id:'atrisk',label:'At risk',value:ar.length,cls:'acc',title:'Active shipments at risk of missing their plan',rows:ar,extra:[colx('Level',sh=>`<span class="pill ${riskInfo(sh).level==='High'?'late':'warn'}">${riskInfo(sh).level}</span>`,sh=>riskInfo(sh).level),colx('Why',sh=>esc(riskInfo(sh).simple),sh=>riskInfo(sh).simple)]},
    {id:'free',label:'Free time ending or over',value:fr.length,cls:'late',title:'Arrived shipments whose free time is ending or over',rows:fr,extra:[colx('Free time',sh=>freeCell(sh),sh=>freeText(sh))]},
-   {id:'active',label:'Active shipments',value:act.length,title:'Active shipments',rows:act}]})())}
+   {id:'active',label:'Active shipments',value:act.length,title:'Active shipments',rows:act}]})(),msSel,'msTile')}
+  ${msSel?ktBar(({overdue:'Shipments with an overdue milestone',notnom:'Forwarder not nominated yet',soon:'Delivery due in the next 3 days',atrisk:'Active shipments at risk',free:'Free time ending or over',active:'Active shipments'})[msSel]||'Shipments',rows.length,'ms','msTile'):''}
   <div class="row" style="margin-bottom:12px"><button class="btn pri" data-act="msDownload">Download overdue (CSV)</button><button class="btn" data-act="msBulkOpen">Upload updates</button>
-   <span style="margin-left:auto" class="row"><input id="ms_q" class="in" placeholder="Search HBL, MBL, invoice or container" value="${esc(S.ui.msQ||'')}" style="width:290px" aria-label="Search shipments"><label class="sw"><input type="checkbox" role="switch" data-ch="msRefs" ${showRefs()?'checked':''}><span class="sw-t"></span><span>Show Reference Numbers</span></label><label class="mu sm">Show <select id="msFilter" data-ch="msFilter" class="in" style="width:auto"><option value="active" ${f==='active'?'selected':''}>All active shipments</option><option value="overdue" ${f==='overdue'?'selected':''}>Only overdue</option></select></label></span></div>
+   <span style="margin-left:auto" class="row"><input id="ms_q" class="in" placeholder="Search HBL, MBL, invoice or container" value="${esc(S.ui.msQ||'')}" style="width:290px" aria-label="Search shipments"><label class="sw"><input type="checkbox" role="switch" data-ch="msRefs" ${showRefs()?'checked':''}><span class="sw-t"></span><span>Show Reference Numbers</span></label></span></div>
   ${S.msResult?`<div class="${S.msResult.fail?'note':'okbox'}"><b>${S.msResult.ok} update(s) applied, ${S.msResult.fail} rejected.</b>${S.msResult.msgs.length?`<ul style="margin:6px 0 0 18px">${S.msResult.msgs.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>`:''}
-  <div class="card" style="padding:0"><div class="tbw"><table class="tb"><tr><th>Shipment</th>${showRefs()?'<th>References</th>':''}<th>Delivered To</th><th>Carrier</th><th>Nominated</th><th>Pickup</th><th>ETD</th><th>ETA</th><th>Delivery due</th><th>Status</th><th></th></tr>
+  <div class="card" style="padding:0"><div class="tbw"><table class="tb"><tr><th>Shipment</th>${showRefs()?'<th>References</th>':''}<th>Delivered To</th><th>Carrier</th><th>Nominated</th><th>Pickup</th><th>ETD</th><th>ETA</th><th>Delivery due</th><th>Status</th>${msExtra.map(c=>`<th>${esc(c.h)}</th>`).join('')}<th></th></tr>
   ${rows.length?rows.map(sh=>`<tr><td>${shipIdCell(sh)}</td>${showRefs()?`<td>${refsCell(sh)}</td>`:''}<td>${whCell(sh)}</td><td>${esc(sh.carrier)}</td>
    <td>${sh.nominated?`<span class="ok-t">${fmtS(sh.nominated)} done</span>`:sh.freight==='Shipper'?'<span class="mu">By shipper</span>':'<span class="pill warn">Not nominated</span>'}</td>
-   <td>${msCell(sh,'Pickup')}</td><td>${msCell(sh,'ETD')}</td><td>${msCell(sh,'ETA')}</td><td>${msCell(sh,'Delivery')}</td><td>${pill(sh)}</td>
-   <td class="r"><button class="btn sm" data-act="open" data-ref="${sh.ref}">Update</button></td></tr>`).join(''):'<tr><td colspan="11" class="empty">Nothing to show.</td></tr>'}</table></div></div>`;
+   <td>${msCell(sh,'Pickup')}</td><td>${msCell(sh,'ETD')}</td><td>${msCell(sh,'ETA')}</td><td>${msCell(sh,'Delivery')}</td><td>${pill(sh)}</td>${msExtra.map(c=>`<td>${c.f(sh)}</td>`).join('')}
+   <td class="r"><button class="btn sm" data-act="open" data-ref="${sh.ref}">Update</button></td></tr>`).join(''):'<tr><td colspan="12" class="empty">Nothing to show.</td></tr>'}</table></div></div>`;
 }
 const shipInvNos=sh=>uniq(sh.lines.map(l=>l.InvoiceNumber).filter(Boolean)).join('; ');
 const shipTrackNos=sh=>uniq(sh.lines.map(l=>l.HBL_HAWB_Tracking).filter(Boolean)).join('; ');
@@ -4230,7 +4244,7 @@ function msRun(text,scope){
 /* ----- Carrier Updates ----- */
 function cuData(){
   const me=myCarrier(),all=assignedTo(me),od=overdueRows(me),U=S.ui.cu,q=(U.q||'').toLowerCase();
-  const rows=all.filter(s=>U.filter==='active'?s.status!=='Delivered':U.filter==='overdue'?od.some(o=>o.sh.ref===s.ref):U.filter==='delivered'?s.status==='Delivered':true)
+  const rows=all.filter(s=>U.filter==='active'?s.status!=='Delivered':U.filter==='overdue'?od.some(o=>o.sh.ref===s.ref):U.filter==='delivered'?s.status==='Delivered':U.filter==='soon'?(s.status!=='Delivered'&&s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3):true)
     .filter(sh=>!q||(shipHay(sh)+' '+sh.stype).toLowerCase().includes(q))
     .sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
   return {me,all,od,rows};
@@ -4244,20 +4258,22 @@ function cuTable(rows){
 }
 function viewCarrierUpdates(){
   const isCar=S.role==='Carrier Partner',{me,all,od,rows}=cuData(),U=S.ui.cu;
+  S.ui.kt.cu=['active','overdue','soon','delivered'].includes(U.filter)?U.filter:null;
   const act=all.filter(s=>s.status!=='Delivered'),soon=act.filter(s=>s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3).length;
   const hidden=ships().filter(sh=>sh.carrier===me&&!(sh.nominated||sh.freight==='Shipper')).length;
   return pageHead('Carrier Updates','Shipments nominated to '+(isCar?'your company':me)+'. Record pickup, departure, arrival and delivery as they happen. Updates reach Your Company logistics and everyone following the shipment straight away.')+
   (isCar?`<div class="row" style="margin-bottom:16px"><span class="pill ok">Signed in for ${esc(me)}</span></div>`:
    `<div class="card"><div class="row"><label class="f">Viewing as carrier<select data-ch="cucarrier">${carriersList().map(c=>`<option ${c===me?'selected':''}>${esc(c)}</option>`).join('')}</select></label><span class="hint" style="align-self:flex-end">Internal view. A carrier partner only ever sees its own shipments.</span></div></div>`)+
-  `${kt('cu',(()=>{
+  `${ktTiles('cu',(()=>{
   const odS=uniq(od.map(o=>o.sh.ref));
-  return [{id:'a',label:'Active shipments',value:act.length,cls:'acc',title:'Active shipments',rows:act},
-   {id:'o',label:'Overdue updates',value:od.length,cls:'late',title:'Shipments with an overdue update',rows:all.filter(s=>odS.includes(s.ref))},
-   {id:'s',label:'Delivery due in 3 days',value:soon,title:'Delivery due in the next 3 days',rows:act.filter(s=>s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3)},
-   {id:'d',label:'Delivered',value:all.filter(s=>s.status==='Delivered').length,cls:'ok',title:'Delivered shipments',rows:all.filter(s=>s.status==='Delivered')}]})(),'cuOpen')}
+  return [{id:'active',label:'Active shipments',value:act.length,cls:'acc',title:'Active shipments',rows:act},
+   {id:'overdue',label:'Overdue updates',value:od.length,cls:'late',title:'Shipments with an overdue update',rows:all.filter(s=>odS.includes(s.ref))},
+   {id:'soon',label:'Delivery due in 3 days',value:soon,title:'Delivery due in the next 3 days',rows:act.filter(s=>s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3)},
+   {id:'delivered',label:'Delivered',value:all.filter(s=>s.status==='Delivered').length,cls:'ok',title:'Delivered shipments',rows:all.filter(s=>s.status==='Delivered')}]})(),U.filter,'cuTile')}
   ${S.msResult?`<div class="${S.msResult.fail?'note':'okbox'}"><b>${S.msResult.ok} update(s) applied, ${S.msResult.fail} rejected.</b>${S.msResult.msgs.length?`<ul style="margin:6px 0 0 18px">${S.msResult.msgs.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>`:''}
   <div class="row" style="margin-bottom:12px"><button class="btn pri" data-act="cuDownload">Download overdue (CSV)</button><span class="seg" role="group" aria-label="List view"><button type="button" class="${driverMode()?'':'on'}" data-act="cuView" data-v="table" aria-pressed="${!driverMode()}">Table</button><button type="button" class="${driverMode()?'on':''}" data-act="cuView" data-v="driver" aria-pressed="${driverMode()}">Driver view</button></span><button class="btn" data-act="cuBulkOpen">Upload updates</button>
-   <span class="row" style="margin-left:auto"><input id="cu_q" class="in" placeholder="Search HBL, MBL, invoice or container" value="${esc(U.q||'')}" style="width:270px" aria-label="Search your shipments"><select data-ch="cufilter" class="in" style="width:auto" aria-label="Show">${[['active','Active shipments'],['overdue','Overdue updates'],['delivered','Delivered'],['all','All']].map(([v,l])=>`<option value="${v}" ${v===U.filter?'selected':''}>${l}</option>`).join('')}</select></span></div>
+   <span class="row" style="margin-left:auto"><input id="cu_q" class="in" placeholder="Search HBL, MBL, invoice or container" value="${esc(U.q||'')}" style="width:270px" aria-label="Search your shipments"></span></div>
+  ${U.filter&&U.filter!=='all'?ktBar({active:'Active shipments',overdue:'Shipments with an overdue update',soon:'Delivery due in the next 3 days',delivered:'Delivered shipments'}[U.filter]||'Shipments',rows.length,'cu','cuTile'):(`<p class="hint" style="margin:-6px 0 10px">Showing all ${rows.length} shipments. Click a tile to filter.</p>`)}
   <div id="cuTable" ${driverMode()?'':'class="card" style="padding:0"'}>${cuBody(rows)}</div>
   <p class="hint">${hidden&&!isCar?hidden+' shipment(s) list '+esc(me)+' as the carrier but are not nominated yet, so they stay hidden. ':''}Shipments appear here once Your Company nominates your company. Dates cannot be in the future, and a recorded date can only be corrected by Your Company logistics.</p>`;
 }
@@ -7783,6 +7799,7 @@ function viewEntCmp(){
   const rows=[
     ['Shipments',x=>x.n,x=>String(x.n),'up',false],['Open now',x=>x.open,x=>String(x.open),null,false],['Delayed now',x=>x.late,x=>String(x.late),'down',false],
     ['On-time delivery',x=>x.ontime,x=>x.ontime==null?'-':x.ontime+'%','up',false],['Average transit, days',x=>x.transit,x=>x.transit==null?'-':String(x.transit),'down',false],['Weight, tonnes',x=>x.wt,x=>String(x.wt),null,false],
+    ['TEU handled',x=>handled(x.list||[]).teu,x=>String(handled(x.list||[]).teu),'up',false],['LCL shipments handled',x=>handled(x.list||[]).lcl,x=>String(handled(x.list||[]).lcl),'up',false],['Pallets handled',x=>handled(x.list||[]).pal,x=>String(handled(x.list||[]).pal),'up',false],
     ['Quoted freight',x=>x.q,x=>money(x.q),null,true],['Invoiced freight',x=>x.iv,x=>money(x.iv),null,true],['Freight cost per kg',x=>x.perKg,x=>kg(x.perKg),'down',true],['Freight cost per shipment',x=>x.perShip,x=>money(x.perShip),'down',true]
   ].filter(r=>!r[4]||cost);
   const cell=(e,r)=>{const x=D[e];return `<td class="r"><b>${esc(r[2](x.cur))}</b> ${trend(r[1](x.cur),x.prev&&x.prev.n>0?r[1](x.prev):null,r[3])}</td>`};
@@ -8166,6 +8183,38 @@ function polishView(){
 {const r7=render;render=function(){const x=r7.apply(this,arguments);polishView();return x}}
 {let _t7=null;const mo7=new MutationObserver(()=>{clearTimeout(_t7);_t7=setTimeout(polishView,120)});const n=document.getElementById('view');if(n)mo7.observe(n,{childList:true,subtree:true})}
 
+
+/* ---- tiles-only filters (25 Dec 2026) ---- */
+document.addEventListener('click',e=>{
+  const b=e.target&&e.target.closest&&e.target.closest('[data-act=cuTile],[data-act=msTile]');if(!b)return;
+  const a=b.dataset.act,id=b.dataset.id;
+  if(a==='cuTile'){const U=S.ui.cu;U.filter=(id==='all'||U.filter===id)?'all':id;render();return}
+  if(a==='msTile'){S.ui.kt.ms=(id==='all'||S.ui.kt.ms===id)?null:id;render()}
+},true);
+
+/* ---- TEU, LCL and pallets (25 Dec 2026) ---- */
+const TEU_PER={'20GP':1,'20RF':1,'FCL 20FT':1,'40GP':2,'40HC':2,'40RF':2,'FCL 40FT':2,'LCL':0};
+function teuOf(sh){const t=normCtype(sh.f.ContainerType),per=TEU_PER[t]||0;if(!per)return 0;const n=num(sh.f.Containers)||(sh.containers||[]).filter(Boolean).length||1;return per*n}
+const isLclShip=sh=>normCtype(sh.f.ContainerType)==='LCL';
+const palletsOf=sh=>sh.lines.reduce((a,l)=>a+(num(l.Pallets)||0),0);
+function handled(list){const d=list.filter(s=>s&&s.status==='Delivered'&&!s.cancelled);return {n:d.length,teu:d.reduce((a,s)=>a+teuOf(s),0),lcl:d.filter(isLclShip).length,pal:d.reduce((a,s)=>a+palletsOf(s),0)}}
+{const v0=volClass;volClass=function(sh){const c=normCtype(sh.f&&sh.f.ContainerType);if(c==='FCL 20FT'&&!['Air','Courier','Truck'].includes(sh.mode))return '20GP';if(c==='FCL 40FT'&&!['Air','Courier','Truck'].includes(sh.mode))return '40GP';return v0.apply(this,arguments)}}
+{const i0=entInj;entInj=function(cols,rows){
+  const r=i0.apply(this,arguments);try{
+    const c=r[0],rw=r[1];if(!Array.isArray(c)||!Array.isArray(rw)||!c.includes('Movement Type')||c.includes('TEU'))return r;
+    const i=c.indexOf('Movement Type'),nc=[...c.slice(0,i+1),'Container Type','TEU','Pallets',...c.slice(i+1)];
+    const rc=ENT_REFCOLS.find(x=>c.includes(x));if(!rc||!rw.length)return [nc,rw];
+    const mp=new Map();shipsAll0().forEach(s=>mp.set(s.ref,s));
+    return [nc,rw.map(x=>{if(!x||Array.isArray(x))return x;const s=mp.get(String(x[rc]).trim());return Object.assign({},x,{'Container Type':s?normCtype(s.f.ContainerType):'',TEU:s?(teuOf(s)||''):'',Pallets:s?(palletsOf(s)||''):''})})];
+  }catch(e){}return r}}
+function volTilesDecorate(){
+  try{const v=document.getElementById('view');if(!v||S.view!=='dashboard'||document.getElementById('volTiles'))return;
+    const a=document.getElementById('movStrip')||v.querySelector('.kpis');if(!a)return;
+    const h=handled(dashList());
+    a.insertAdjacentHTML('afterend',`<div class="kpis" id="volTiles" style="margin-top:10px"><div class="kpi ok"><small>TEU Handled</small><b>${h.teu}</b><small>20ft = 1 TEU, 40ft = 2 TEU</small></div><div class="kpi"><small>LCL Handled</small><b>${h.lcl}</b><small>LCL shipments delivered</small></div><div class="kpi acc"><small>Pallets Handled</small><b>${h.pal}</b><small>FCL and LCL, delivered</small></div></div>`);
+  }catch(e){}
+}
+{const r0=render;render=function(){const r=r0.apply(this,arguments);volTilesDecorate();return r}}
 const pickupCol=()=>colx('Pickup vs plan',sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '-';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?'<span class="ok-t">'+(d===0?'On time':(-d)+' day(s) early')+'</span>':'<span class="late-t">'+d+' day(s) late</span>'},sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?(d===0?'On time':(-d)+' early'):d+' late'});
 const pickupDatesCol=()=>colx('Pickup planned / actual',sh=>fmtS(sh.f.PickupPlanned)+' / '+fmtS(sh.f.PickupActual),sh=>(sh.f.PickupPlanned||'')+' / '+(sh.f.PickupActual||''));
 document.addEventListener('click',e=>{

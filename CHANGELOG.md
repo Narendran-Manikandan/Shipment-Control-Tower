@@ -1,5 +1,15 @@
 # Change log
 
+## 25 Dec 2026
+
+- **Container types FCL 20FT and FCL 40FT** added (optional). Existing types are kept.
+- **Pallets** field (optional, one number per shipment) on the request form, bulk upload (new `Pallets` column), edit window and Update Existing.
+- **Control Tower:** new tiles **TEU Handled** (20ft types and FCL 20FT = 1 TEU, 40ft types and FCL 40FT = 2 TEU, times the number of containers; LCL = 0), **LCL Handled** (LCL shipments) and **Pallets Handled**. They count delivered shipments and follow the period, Entity and Movement filters. Shipments without a container type or pallet count add nothing.
+- **Entity Comparison** has TEU, LCL and Pallets handled rows. Shipment exports and emailed reports have Container Type, TEU and Pallets columns after Movement Type.
+- **Carrier Updates:** the tiles now filter the one main table. The Active-shipments dropdown and the separate list card were removed. "Clear selection" shows all.
+- **Milestone Management:** the same tiles-only layout. The References column stays, and the Overdue, At risk and Free time tiles add their detail column to the table. The Show dropdown was removed.
+- **Delivery Slot Requests:** carriers see status tiles; logistics and warehouse users see the status chips (they review in Delivery Management). The two are no longer shown together.
+
 ## 24 Dec 2026 (late)
 
 - **Movement Type (Inbound / Outbound / Transfers)** is a required field on every shipment: request form, bulk upload (column `MovementType`), edit window, Update Existing, Data Quality, audit log, Control Tower strip, Entity Comparison table, a coloured chip beside the Entity chip, and a Movement column after Entity in every shipment export and emailed report. A Movement switch beside the Entity switch filters every page.
