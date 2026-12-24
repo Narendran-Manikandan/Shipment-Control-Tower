@@ -1832,7 +1832,7 @@ function usersPanel(){
   return `<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0">Users and roles</h3><span class="row"><button class="btn sm" data-act="usersTemplateX">Download Template</button><button class="btn sm" data-act="usersTemplateCsv">Template (CSV)</button><button class="btn sm" data-act="usersExportX">Export (Excel)</button><button class="btn sm" data-act="usersExportCsv">Export (CSV)</button><label class="btn sm pri" style="cursor:pointer">Upload New Users<input type="file" id="impUsers" accept=".xlsx,.xls,.csv" hidden></label></span></div>
   <div class="row" style="margin-bottom:10px"><input id="us_q" class="in grow" placeholder="Search by name, email, role, carrier or warehouse" value="${esc(S.ui.usq||'')}" aria-label="Search users"></div>
   <div id="usersTbl">${usersTableHTML()}</div>
-  <div class="row sec uform"><input id="u_email" class="in grow" placeholder="email@${esc(S.settings.domain)}"><input id="u_name" class="in grow" placeholder="Name">${userTypeFields()}<select id="u_role" class="in" style="width:auto" aria-label="Role (internal users)">${INTERNAL_ROLES().map(r=>`<option>${esc(r)}</option>`).join('')}<option value="__new__">Create a new role…</option></select><input id="u_carrier" class="in" list="dl_car_users" placeholder="Carrier (type a new name to add one)" style="width:290px" autocomplete="off"><datalist id="dl_car_users">${carriersList().map(c=>`<option value="${esc(c)}">`).join('')}</datalist><div class="whdd" id="u_whdd"><button type="button" class="in whdd-b" data-act="whddToggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Warehouses (Warehouse Team only)">Warehouses</button><div class="whdd-p" hidden>${codes.map(c=>`<label><input type="checkbox" data-ch="whddPick" value="${esc(c)}"> ${esc(c)}</label>`).join('')}</div><select id="u_wh" multiple hidden aria-hidden="true">${codes.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div><select id="u_workby" class="in" style="width:auto" aria-label="A partner works by"><option>Shipper</option><option>Receiver</option></select>${mpd('shippers','<input type="hidden" id="u_shippers">','','Shippers (External Logistics Partner)')}<datalist id="dl_shp_users">${uniq(S.lines.map(l=>l.Shipper)).sort().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>${typeof acctFormHTML==='function'?acctFormHTML():''}<button class="btn pri" data-act="userAdd">Add user</button></div>
+  <div class="row sec uform"><input id="u_email" class="in grow" placeholder="email@${esc(S.settings.domain)}"><input id="u_name" class="in grow" placeholder="Name">${userTypeFields()}<select id="u_role" class="in" style="width:auto" aria-label="Role (internal users)">${INTERNAL_ROLES().map(r=>`<option>${esc(r)}</option>`).join('')}<option value="__new__">Create a new role…</option></select><select id="u_carrier" class="in" style="width:auto;min-width:200px" aria-label="Carrier"><option value="">Select a carrier</option>${[...carriersList()].sort((a,b)=>String(a).localeCompare(String(b))).map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}<option value="__new__">+ Add a new carrier…</option></select><input id="u_carrier_new" class="in" placeholder="New carrier name" maxlength="40" style="width:200px" hidden autocomplete="off" aria-label="New carrier name"><div class="whdd" id="u_whdd"><button type="button" class="in whdd-b" data-act="whddToggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Warehouses (Warehouse Team only)">Warehouses</button><div class="whdd-p" hidden>${codes.map(c=>`<label><input type="checkbox" data-ch="whddPick" value="${esc(c)}"> ${esc(c)}</label>`).join('')}</div><select id="u_wh" multiple hidden aria-hidden="true">${codes.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div><select id="u_workby" class="in" style="width:auto" aria-label="A partner works by"><option>Shipper</option><option>Receiver</option></select>${mpd('shippers','<input type="hidden" id="u_shippers">','','Shippers (External Logistics Partner)')}<datalist id="dl_shp_users">${uniq(S.lines.map(l=>l.Shipper)).sort().map(x=>`<option value="${esc(x)}">`).join('')}</datalist>${typeof acctFormHTML==='function'?acctFormHTML():''}<button class="btn pri" data-act="userAdd">Add user</button></div>
   <p class="hint">Export the list, add, change or delete rows (Action = Delete) in Excel, and import it back to make many changes at once. Anyone with a company email who is not listed gets the In Organization role, which opens Track &amp; Trace only. A Carrier Partner opens Carrier Updates and Delivery Slot Requests, and sees only the shipments nominated to their carrier. A Warehouse Team user opens Delivery Management for the warehouses assigned to them (hold Ctrl or Cmd to pick several). A External Logistics Partner works like a Logistics Executive, but only for the shippers registered under them: separate several shipper names with a semicolon. Roles you create under Role Access (for example Finance or SCM) can be assigned here too.</p></div>`;
 }
 /* ----- Administration: warehouses ----- */
@@ -2397,7 +2397,7 @@ function reportSend(id){
   audit('Report sent',r.id,r.name+' to '+r.recipients.length+' recipient(s), '+m.count+' item(s)');
   return {ok:true,msg:r.name+' sent to '+r.recipients.length+' recipient(s) ('+m.count+' item'+(m.count===1?'':'s')+')',count:m.count};
 }
-const reportsDue=()=>(S.reports||[]).filter(r=>r.active&&isoDow(utcDateOf())===r.day&&S.utcTime>=r.time&&r.lastSent!==utcDateOf());
+const reportsDue=()=>(S.reports||[]).filter(r=>r.active&&r.lastSent!==utcDateOf()&&S.utcTime>=r.time&&((r.freq||'Weekly')==='Daily'||(r.freq==='Weekdays'&&isoDow(utcDateOf())<=4)||((r.freq||'Weekly')==='Weekly'&&isoDow(utcDateOf())===r.day)));
 function seedReports(){
   S.views=[];S.reports=[
    {id:'RP-001',name:'Weekly overdue milestones',report:'overdue',day:0,time:'07:00',recipients:['logistics.exec@yourcompany.com','logistics.assoc@yourcompany.com'],active:true,lastSent:'',owner:'demo.user@yourcompany.com'},
@@ -2811,7 +2811,7 @@ function userAddFromForm(){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return {msg:'Enter a valid email address'};
   if(S.users.some(u=>u.UserEmail.toLowerCase()===em))return {msg:'That user already exists'};
   if(!role)return {msg:'Choose a role for this user'};
-  const carrier=type==='Carrier'?canonCarrier(val('u_carrier')):'',whSel=[...(document.getElementById('u_wh')||{selectedOptions:[]}).selectedOptions].map(o=>o.value),sh=normShippers(val('u_shippers')),rc=normShippers(val('u_receivers')),partner=val('u_partner');
+  const carrier=type==='Carrier'?canonCarrier(val('u_carrier')==='__new__'?val('u_carrier_new').trim():val('u_carrier')):'',whSel=[...(document.getElementById('u_wh')||{selectedOptions:[]}).selectedOptions].map(o=>o.value),sh=normShippers(val('u_shippers')),rc=normShippers(val('u_receivers')),partner=val('u_partner');
   if(type==='Carrier'&&!carrier)return {msg:'Enter the carrier this user belongs to'};
   if(type==='Warehouse'&&!whSel.length)return {msg:'Choose at least one warehouse for this Warehouse user'};
   if(type==='External Logistics Partner'&&!sh&&!rc)return {msg:'Enter at least one shipper or receiver for this logistics partner'};
@@ -2894,7 +2894,7 @@ function permUi(){
   const v=document.getElementById('view');if(!v)return;
   v.querySelectorAll('input[data-part="1"]').forEach(e=>{e.indeterminate=true});
   const dis=(sel,id)=>{if(can(id))return;v.querySelectorAll(sel).forEach(e=>{e.disabled=true;e.title='Your role is not allowed to do this';e.style.opacity='.5'})};
-  dis('[data-act=userAdd],#u_email,#u_name,#u_type,#u_role,#u_carrier,#u_wh,#u_phone,#u_loc,#u_shippers,#u_receivers,#u_partner,#u_pw','usersadd');
+  dis('[data-act=userAdd],#u_email,#u_name,#u_type,#u_role,#u_carrier,#u_carrier_new,#u_wh,#u_phone,#u_loc,#u_shippers,#u_receivers,#u_partner,#u_pw','usersadd');
   dis('[data-ch=userRole],[data-ch=userCarrier],[data-ch=userWh],[data-ch=userShippers],[data-ch=userField],[data-ch=userPartner]','usersedit');
   if(S.view!=='team')dis('[data-act=acctReset],[data-act=acctLink]','usersedit');
   dis('[data-act=userDel]','usersdel');
@@ -3130,7 +3130,7 @@ function monBarHTML(){
 {const s0=addSampleHistory;addSampleHistory=function(){const r=s0.apply(this,arguments);S.lines.forEach(l=>{if(l.Mode)l.Mode=normMode(l.Mode);if(l.ContainerType)l.ContainerType=normCtype(l.ContainerType)});return r}}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='f_ctype'){const b=document.getElementById('setptBox');if(b){b.style.display=isReefer(e.target.value)?'':'none';if(!isReefer(e.target.value)){const i=document.getElementById('f_setpt');if(i)i.value=''}}}});
 /* ========== demo sign-in (email and password), problem log, report a problem ========== */
-const APP_BUILD='site build 2026-12-24 15:48 UTC';
+const APP_BUILD='site build 2026-12-24 16:17 UTC';
 const ErrLog={key:'ect.errors',max:60,
   add(kind,msg,src){try{const a=JSON.parse(localStorage.getItem(this.key)||'[]');a.push({t:new Date().toISOString(),kind,msg:String(msg==null?'':msg).slice(0,300),src:String(src||'').slice(0,160),view:(typeof S!=='undefined'&&S&&S.view)||'',role:(typeof S!=='undefined'&&S&&S.role)||''});while(a.length>this.max)a.shift();localStorage.setItem(this.key,JSON.stringify(a))}catch(e){}},
   list(){try{return JSON.parse(localStorage.getItem(this.key)||'[]')}catch(e){return []}},
@@ -6329,7 +6329,7 @@ function usersTemplateSheets(){
 function userFormSync(){
   const t=(document.getElementById('u_type')||{}).value;if(!t)return;
   const need={u_role:['Internal'],u_carrier:['Carrier'],u_partner:['Partner Executive']};
-  Object.entries(need).forEach(([id,ts])=>{const on=ts.includes(t),e=document.getElementById(id);if(!e)return;e.disabled=!on;e.title=on?'':'Not needed for this user type';if(!on&&e.tagName==='INPUT')e.value=''});
+  Object.entries(need).forEach(([id,ts])=>{const on=ts.includes(t),e=document.getElementById(id);if(!e)return;e.disabled=!on;e.title=on?'':'Not needed for this user type';if(!on&&(e.tagName==='INPUT'||e.tagName==='SELECT'))e.value=''});{const s=document.getElementById('u_carrier'),n=document.getElementById('u_carrier_new');if(n){const show=!!s&&!s.disabled&&s.value==='__new__';n.hidden=!show;if(!show)n.value=''}}
   const b=document.querySelector('#u_whdd .whdd-b'),on=t==='Warehouse',sel=document.getElementById('u_wh');
   if(b){b.disabled=!on;b.title=on?'':'Not needed for this user type';if(!on){document.querySelectorAll('#u_whdd input[type=checkbox]').forEach(c=>{c.checked=false});if(sel)[...sel.options].forEach(o=>{o.selected=false});b.textContent='Warehouses';document.querySelector('#u_whdd .whdd-p').hidden=true;b.setAttribute('aria-expanded','false')}}
 }
@@ -6337,7 +6337,7 @@ function whddLabel(){const c=[...document.querySelectorAll('#u_whdd input[type=c
 {const r0=render;render=function(){r0.apply(this,arguments);try{userFormSync()}catch(e){}}}
 document.addEventListener('change',e=>{
   const t=e.target;if(!t)return;
-  if(t.id==='u_type')userFormSync();
+  if(t.id==='u_type'||t.id==='u_carrier')userFormSync();
   if(t.dataset&&t.dataset.ch==='whddPick'){const sel=document.getElementById('u_wh');if(sel){const o=[...sel.options].find(x=>x.value===t.value);if(o)o.selected=t.checked}whddLabel()}
 });
 document.addEventListener('click',e=>{
@@ -7272,6 +7272,7 @@ async function podReopen(ref,reason){
 const fiOf=ref=>(S.invoices||[]).filter(i=>i.ref===ref);
 const fiMine=ref=>fiOf(ref).filter(i=>i.source!=='carrier'||canonCarrier(i.carrier)===canonCarrier(S.carrier)||S.role!=='Carrier Partner');
 const fiStatus=i=>i.paid==='Paid'?'Paid':i.payPending?'Pending Payment':i.sentOn?'Sent to Audit':'Received';
+const fiTypeTxt=i=>String(i.type||i.extraType||'-').split('; ').map(x=>x==='Other'&&i.typeText?'Other ('+i.typeText+')':x).join('; ');
 const fiNoOK=s=>/^[A-Za-z0-9][A-Za-z0-9 ._\/-]{0,39}$/.test(s);
 const fiSubject=i=>{const c=carrierRec(i.carrier)||{};return [(S.settings.client||{}).code,c.code,c.number].join('_')+'_Freight Invoice_'+i.invRef};
 function fiAck(i,sent){
@@ -7286,7 +7287,7 @@ function fiTrySend(i){
   if(!cl)miss.push('the client code');if(!c.code)miss.push('the carrier code for '+i.carrier);if(!c.number)miss.push('the carrier number for '+i.carrier);if(!to.length)miss.push('the Freight Audit Team email');
   if(miss.length){i.hold='Waiting for '+miss.join(', ');if(!i.heldLogged){i.heldLogged=1;audit('Freight invoice email held',i.ref,i.invRef+': '+i.hold)}return false}
   const cc=uniq([i.by,...emailList(c.cc),...emailList(f.cc)].filter(Boolean)),d=(S.docs||[]).find(x=>x.id===i.mergedDoc),sh=getShip(i.ref);
-  const body='Shipment Number: '+i.ref+'\nCarrier Name: '+i.carrier+'\nInvoice Number: '+i.invRef+'\nInvoice Date: '+fmt(i.date)+'\nInvoice Value: '+usd2(num(i.freight))+'\nInvoice Type: '+(i.type==='Other'&&i.typeText?'Other ('+i.typeText+')':i.type)+'\nClient Code: '+cl+'\nCarrier Code: '+c.code+(sh?'\nRoute: '+sh.route:'')+'\n\nThe combined invoice documents are attached'+(d?' ('+d.name+', '+kbTxt(d.size)+')':'')+'.';
+  const body='Shipment Number: '+i.ref+'\nCarrier Name: '+i.carrier+'\nInvoice Number: '+i.invRef+'\nInvoice Date: '+fmt(i.date)+'\nInvoice Value: '+usd2(num(i.freight))+'\nInvoice Type: '+fiTypeTxt(i)+'\nClient Code: '+cl+'\nCarrier Code: '+c.code+(sh?'\nRoute: '+sh.route:'')+'\n\nThe combined invoice documents are attached'+(d?' ('+d.name+', '+kbTxt(d.size)+')':'')+'.';
   S.outbox.unshift({id:S.outbox.length+1,time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),to:to.join('; '),cc:cc.join('; '),subject:fiSubject(i),body:'To: '+to.join('; ')+'\nCc: '+cc.join('; ')+'\n'+(d?'Attachment: '+d.name+' ('+kbTxt(d.size)+')\n':'')+'\n'+body,type:'Freight invoice',att:i.mergedDoc||''});
   i.sentOn=S.today;i.status='Sent';i.hold='';audit('Freight invoice email sent',i.ref,i.invRef+' to '+to.join('; '));return true;
 }
@@ -7296,12 +7297,12 @@ async function fiSubmit(ref,f,invFile,quoteFile){
   const sh=getShip(ref);if(!sh)return {ok:false,msg:'Shipment not found'};
   if(!myOwn(sh))return {ok:false,msg:'Only the carrier of this shipment can submit its invoices'};
   if(!isClosed(sh))return {ok:false,msg:'Invoices can be submitted once the shipment is closed (delivered, with the POD uploaded)'};
-  const no=String(f.no||'').trim(),val=Number(String(f.value||'').replace(/,/g,'')),type=f.type,tt=String(f.typeText||'').trim();
+  const no=String(f.no||'').trim(),val=Number(String(f.value||'').replace(/,/g,'')),types=uniq((Array.isArray(f.types)?f.types:[f.type]).filter(x=>FI_TYPES.includes(x))),type=types.join('; '),tt=String(f.typeText||'').trim(),hasOther=types.includes('Other');
   if(!no)return {ok:false,msg:'Enter the invoice number'};if(!fiNoOK(no))return {ok:false,msg:'The invoice number can use letters, numbers, spaces and . / - _, up to 40 characters'};
   if(fiOf(ref).some(i=>i.source==='carrier'&&canonCarrier(i.carrier)===canonCarrier(sh.carrier)&&carrKey(i.invRef)===carrKey(no)))return {ok:false,msg:'Invoice '+no+' was already submitted for this shipment'};
   if(!isoOK(f.date))return {ok:false,msg:'Enter the invoice date'};if(f.date>S.today)return {ok:false,msg:'The invoice date cannot be in the future'};
   if(!(val>0)||val>1e9)return {ok:false,msg:'Enter the invoice value as a number above zero'};
-  if(!FI_TYPES.includes(type))return {ok:false,msg:'Choose the invoice type'};if(type==='Other'&&(tt.length<2||tt.length>40))return {ok:false,msg:'Describe the invoice type (2 to 40 characters)'};
+  if(!types.length)return {ok:false,msg:'Tick at least one invoice type'};if(hasOther&&(tt.length<2||tt.length>40))return {ok:false,msg:'Describe the other charge (2 to 40 characters)'};
   const also=uniq(emailList(f.also));{const b=emailsBad(also);if(b.length)return {ok:false,msg:'Check this address in the acknowledgement copy: '+b[0]};if(also.length>5)return {ok:false,msg:'Add up to 5 addresses for the acknowledgement copy'}}
   if(!invFile)return {ok:false,msg:'Upload the freight invoice PDF'};if(fileKind(invFile.name,invFile.type)!=='pdf'||!(await pdfSig(invFile)))return {ok:false,msg:'The freight invoice must be a PDF file'};if(invFile.size>DOC_5MB)return {ok:false,msg:'The freight invoice is larger than 5 MB'};
   if(!quoteFile)return {ok:false,msg:'Upload the Quote Approval (PDF, image, or the email as .eml or .msg)'};const qk=fileKind(quoteFile.name,quoteFile.type);if(!qk)return {ok:false,msg:'The Quote Approval can be a PDF, an image, or an email (.eml or .msg)'};if(quoteFile.size>(qk==='mail'?10:5)*1024*1024)return {ok:false,msg:'The Quote Approval is too large'};
@@ -7312,10 +7313,10 @@ async function fiSubmit(ref,f,invFile,quoteFile){
   const parts=[{kind:'pdf',blob:invFile},...bl.out,...si.out,...pl.out,...pod.out,qPart];
   let m;try{m=await mergePdfParts(parts,DOC_5MB)}catch(e){return {ok:false,msg:'The documents could not be combined: '+(e.message||'a file is unreadable')}}
   if(!m.fits)return {ok:false,msg:'The combined PDF is '+kbTxt(m.size)+', which is over the 5 MB limit even after compressing. Upload smaller files and submit again.',size:m.size};
-  const slug=type.replace(/[^A-Za-z0-9]+/g,'-'),label=no+' '+(type==='Other'?'Other: '+tt:type);
+  const slug=type.replace(/[^A-Za-z0-9]+/g,'-'),tlab=types.map(x=>x==='Other'?'Other: '+tt:x).join('; '),label=no+' '+tlab;
   const dI=await docAdd(ref,invFile,'Carrier freight invoice',label),dQ=await docAdd(ref,new File([qPart.blob],'Quote-approval-'+no.replace(/[^A-Za-z0-9._-]+/g,'-')+(qk==='mail'?'.pdf':'.'+docExt(quoteFile.name)),{type:qk==='mail'?'application/pdf':quoteFile.type}),'Quote approval',label);
   const dM=await docAdd(ref,new File([m.bytes],no.replace(/[^A-Za-z0-9._-]+/g,'-')+'_'+slug+'_merged.pdf',{type:'application/pdf'}),'Freight payment (merged)',label);
-  const rec={id:nextInvId(),ref,invRef:no,freight:Math.round(val*100)/100,extra:0,extraType:type==='Other'?tt:type,date:f.date,paid:'Unpaid',source:'carrier',type,typeText:type==='Other'?tt:'',status:'Submitted',by:S.email,carrier:sh.carrier,submittedOn:S.today,mergedDoc:dM.id,invDoc:dI.id,quoteDoc:dQ.id,missing,hold:'',sentOn:'',also,ackOn:''};
+  const rec={id:nextInvId(),ref,invRef:no,freight:Math.round(val*100)/100,extra:0,extraType:types.map(x=>x==='Other'?tt:x).join('; '),date:f.date,paid:'Unpaid',source:'carrier',type,types,typeText:hasOther?tt:'',status:'Submitted',by:S.email,carrier:sh.carrier,submittedOn:S.today,mergedDoc:dM.id,invDoc:dI.id,quoteDoc:dQ.id,missing,hold:'',sentOn:'',also,ackOn:''};
   S.invoices.push(rec);audit('Freight invoice submitted',ref,no+', '+label.replace(no+' ','')+', '+usd2(rec.freight));
   if(missing.length||skipped.length)audit('Freight invoice merge',ref,no+': left out '+[...missing.map(x=>x+' (not on file)'),...skipped].join(', '));
   const sent=fiTrySend(rec);try{fiAck(rec,sent)}catch(e){}
@@ -7326,13 +7327,14 @@ const fiTotal=ref=>fiOf(ref).reduce((a,i)=>a+num(i.freight)+num(i.extra),0);
 function cuClosingCard(){
   const me=myCarrier();if(!me)return '';const list=assignedTo(me).filter(s=>s.status==='Delivered').sort((a,b)=>(b.f.DeliveredOn||'').localeCompare(a.f.DeliveredOn||'')).slice(0,60);if(!list.length)return '';
   const can_=S.role==='Carrier Partner'||can('redirect');
-  return `<div class="card" id="cuClose"><h3>Closing and Invoices</h3><p class="mu" style="margin-bottom:8px">After a delivery is recorded, upload the POD to close the shipment. Once it is closed you can submit your freight invoices, as many as you need (handling, storage, duties and others).</p><div class="tbw"><table class="tb" data-sort="off"><tr><th>Shipment</th><th>References</th><th>Delivered</th><th>POD</th><th>Your invoices</th><th></th></tr>${list.map(sh=>{const cl=isClosed(sh),inv=fiOf(sh.ref).filter(i=>i.source==='carrier'&&canonCarrier(i.carrier)===canonCarrier(me));return `<tr><td>${shipIdCell(sh)}</td><td>${refsCell(sh)}</td><td>${fmtS(sh.f.DeliveredOn)}</td><td>${cl?`<span class="pill ok">Closed</span>${closedOn(sh)==='legacy'?'<br><small class="mu">Before POD upload began</small>':'<br><small class="mu">'+fmtS(closedOn(sh))+'</small>'}`:`<span class="pill warn">POD needed</span>`}</td><td>${inv.map(i=>`<div>${esc(i.invRef)} <small class="mu">${esc(i.type)}, ${usd2(num(i.freight))}</small> <span class="pill ${fiStatus(i)==='Paid'?'ok':fiStatus(i)==='Received'?'warn':'info'}">${fiStatus(i)}</span></div>`).join('')||'<span class="mu">None</span>'}</td><td class="r">${can_&&!cl?`<button class="btn sm pri" data-act="podOpen" data-ref="${esc(sh.ref)}">Upload POD</button>`:''}${S.role==='Carrier Partner'&&cl?`<button class="btn sm pri" data-act="invOpen" data-ref="${esc(sh.ref)}">Submit Invoice</button>`:''}</td></tr>`}).join('')}</table></div></div>`;
+  return `<div class="card" id="cuClose"><h3>Closing and Invoices</h3><p class="mu" style="margin-bottom:8px">After a delivery is recorded, upload the POD to close the shipment. Once it is closed you can submit your freight invoices, as many as you need (handling, storage, duties and others).</p><div class="tbw"><table class="tb" data-sort="off"><tr><th>Shipment</th><th>References</th><th>Delivered</th><th>POD</th><th>Your invoices</th><th></th></tr>${list.map(sh=>{const cl=isClosed(sh),inv=fiOf(sh.ref).filter(i=>i.source==='carrier'&&canonCarrier(i.carrier)===canonCarrier(me));return `<tr><td>${shipIdCell(sh)}</td><td>${refsCell(sh)}</td><td>${fmtS(sh.f.DeliveredOn)}</td><td>${cl?`<span class="pill ok">Closed</span>${closedOn(sh)==='legacy'?'<br><small class="mu">Before POD upload began</small>':'<br><small class="mu">'+fmtS(closedOn(sh))+'</small>'}`:`<span class="pill warn">POD needed</span>`}</td><td>${inv.map(i=>`<div>${esc(i.invRef)} <small class="mu">${esc(fiTypeTxt(i))}, ${usd2(num(i.freight))}</small> <span class="pill ${fiStatus(i)==='Paid'?'ok':fiStatus(i)==='Received'?'warn':'info'}">${fiStatus(i)}</span></div>`).join('')||'<span class="mu">None</span>'}</td><td class="r">${can_&&!cl?`<button class="btn sm pri" data-act="podOpen" data-ref="${esc(sh.ref)}">Upload POD</button>`:''}${S.role==='Carrier Partner'&&cl?`<button class="btn sm pri" data-act="invOpen" data-ref="${esc(sh.ref)}">${inv.length?'Add Additional Invoice':'Submit Invoice'}</button>`:''}</td></tr>`}).join('')}</table></div></div>`;
 }
 {const v0=viewCarrierUpdates;viewCarrierUpdates=function(){return v0.apply(this,arguments)+cuClosingCard()}}
 function podModal(ref){openModal(`<div class="mh"><h2>Upload POD: ${esc(ref)}</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div><p class="mu">Choose the signed proof of delivery. You can pick several pages or photos, and they are combined into one PDF. Uploading it closes the shipment.</p><div id="pod_err"></div><label class="f">POD file or files (PDF or photos, up to 10)<input type="file" id="pod_files" class="in" multiple accept=".pdf,.png,.jpg,.jpeg,.gif,.webp"></label><div class="row sec"><button class="btn pri" id="pod_go" data-act="podSave" data-ref="${esc(ref)}">Upload POD and Close Shipment</button><button class="btn" data-act="close">Cancel</button></div>`)}
-function fiModal(ref){const sh=getShip(ref);openModal(`<div class="mh"><h2>Submit Freight Invoice: ${esc(ref)}</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div><p class="mu" style="margin-bottom:8px">One form for each invoice. Submit a separate one for handling, storage, duties or other charges. The shipment documents are added for you.</p><div id="inv_err"></div>
-  <div class="g2"><label class="f">Invoice number<input id="iv_no" class="in" maxlength="40" autocomplete="off"></label><label class="f">Invoice date<input type="date" id="iv_date" class="in" max="${S.today}" value="${S.today}"></label><label class="f">Invoice value (USD)<input id="iv_val" class="in" inputmode="decimal"></label><label class="f">Invoice type<select id="iv_type" class="in" data-ch="ivType">${FI_TYPES.map(t=>`<option>${t}</option>`).join('')}</select></label></div>
-  <label class="f" id="iv_other_w" style="margin-top:8px" hidden>Describe the type<input id="iv_other" class="in" maxlength="40"></label>
+function fiModal(ref){const sh=getShip(ref),more=fiOf(ref).some(i=>i.source==='carrier'&&canonCarrier(i.carrier)===canonCarrier(sh.carrier));openModal(`<div class="mh"><h2>${more?'Additional Freight Invoice':'Submit Freight Invoice'}: ${esc(ref)}</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div><p class="mu" style="margin-bottom:8px">One form for each invoice. Tick every charge type that this invoice covers. Use a separate Additional Invoice if you have another invoice for this shipment. The shipment documents are added for you.</p><div id="inv_err"></div>
+  <div class="g2"><label class="f">Invoice number<input id="iv_no" class="in" maxlength="40" autocomplete="off"></label><label class="f">Invoice date<input type="date" id="iv_date" class="in" max="${S.today}" value="${S.today}"></label><label class="f">Invoice value (USD)<input id="iv_val" class="in" inputmode="decimal"></label></div>
+  <fieldset class="f" style="border:0;padding:0;margin:8px 0 0"><legend class="mu" style="padding:0">Invoice type (tick all that apply to this invoice)</legend><div class="row" id="iv_types" style="gap:18px;flex-wrap:wrap;margin-top:4px">${FI_TYPES.map(t=>`<label class="row" style="gap:6px;cursor:pointer"><input type="checkbox" name="iv_t" value="${t}" data-ch="ivType"> ${t}</label>`).join('')}</div></fieldset>
+  <label class="f" id="iv_other_w" style="margin-top:8px" hidden>Describe the other charge<input id="iv_other" class="in" maxlength="40" placeholder="For example, demurrage or documentation"></label>
   <div class="g2" style="margin-top:8px"><label class="f">Freight invoice (PDF only)<input type="file" id="iv_file" class="in" accept=".pdf"></label><label class="f">Quote Approval (PDF, image, or the email as .eml or .msg)<input type="file" id="iv_quote" class="in" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.eml,.msg"></label></div>
   <label class="f" style="margin-top:8px">Also send the acknowledgement to (optional, up to 5 emails, separated by semicolons)<input id="iv_also" class="in" autocomplete="off" placeholder="name@company.com; name2@company.com"></label>
   <p class="hint" id="iv_status">After you submit, the invoice, the HBL or HAWB, the shipment invoice, the packing list, the POD and the Quote Approval are combined into one PDF, kept under 5 MB, and emailed to the Freight Audit Team. You will get an acknowledgement copy by email.</p>
@@ -7346,16 +7348,16 @@ document.addEventListener('click',async e=>{
   const busy=(id,on,txt)=>{const b=document.getElementById(id);if(b){b.disabled=on;if(txt)b.textContent=txt}};
   if(a==='podSave'){if(window._podBusy)return;window._podBusy=1;busy('pod_go',true,'Working…');const f=document.getElementById('pod_files');const r=await podUpload(d.ref,f?[...f.files]:[]);window._podBusy=0;if(!r.ok){const x=document.getElementById('pod_err');if(x)x.innerHTML=`<div class="err" role="alert" style="margin-bottom:10px">${esc(r.msg)}</div>`;busy('pod_go',false,'Upload POD and Close Shipment');return}closeModal();render();toast(r.msg);return}
   if(a==='invSave'){if(window._invBusy)return;window._invBusy=1;busy('iv_go',true,'Working…');const st=document.getElementById('iv_status');if(st)st.textContent='Combining the documents and preparing the email. This can take a few seconds.';const g=id=>(document.getElementById(id)||{value:''}).value;
-    const r=await fiSubmit(d.ref,{no:g('iv_no'),date:g('iv_date'),value:g('iv_val'),type:g('iv_type'),typeText:g('iv_other'),also:g('iv_also')},(document.getElementById('iv_file')||{files:[]}).files[0],(document.getElementById('iv_quote')||{files:[]}).files[0]);window._invBusy=0;
+    const r=await fiSubmit(d.ref,{no:g('iv_no'),date:g('iv_date'),value:g('iv_val'),types:[...document.querySelectorAll('input[name=iv_t]:checked')].map(x=>x.value),typeText:g('iv_other'),also:g('iv_also')},(document.getElementById('iv_file')||{files:[]}).files[0],(document.getElementById('iv_quote')||{files:[]}).files[0]);window._invBusy=0;
     if(!r.ok){const x=document.getElementById('inv_err');if(x)x.innerHTML=`<div class="err" role="alert" style="margin-bottom:10px">${esc(r.msg)}</div>`;busy('iv_go',false,'Submit Invoice');if(st)st.textContent='';return}
     closeModal();render();toast(r.msg);return}
 },true);
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act="invPend"]');if(!t)return;e.stopImmediatePropagation();const i=(S.invoices||[]).find(x=>String(x.id)===t.dataset.id);if(!i||!can('auditedit'))return;i.payPending=!i.payPending;audit('Invoice status',i.ref,i.invRef+': '+fiStatus(i));persistSoon();toast(i.invRef+': '+fiStatus(i));render();if(S.ui.rev&&S.ui.rev.ref===i.ref)try{revShow(i.ref,S.ui.rev.tab)}catch(x){}},true);
-document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.ch==='ivType'){const w=document.getElementById('iv_other_w');if(w)w.hidden=t.value!=='Other'}});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.ch==='ivType'){const w=document.getElementById('iv_other_w'),o=document.querySelector('input[name=iv_t][value=Other]');if(w)w.hidden=!(o&&o.checked)}});
 /* ----- shipment window: Closed badge, Reopen, invoices list ----- */
 function revFiHTML(sh){
   const L=fiMine(sh.ref).filter(i=>S.role!=='Carrier Partner'||i.source==='carrier');if(!L.length)return '';const fin=can('commercial')||can('invoices');
-  return `<h3 class="sec">Freight invoices <small class="mu">(${L.length})</small></h3><div class="tbw"><table class="tb" data-sort="off"><tr><th>Invoice</th><th>Type</th><th>Date</th><th class="r">Value</th><th>Status</th><th>Email</th></tr>${L.map(i=>`<tr><td>${esc(i.invRef)}</td><td>${esc(i.type||i.extraType||'-')}${i.typeText?' ('+esc(i.typeText)+')':''}</td><td>${fmtS(i.date)}</td><td class="r">${usd2(num(i.freight)+(i.source==='carrier'?0:num(i.extra)))}</td><td><span class="pill ${fiStatus(i)==='Paid'?'ok':fiStatus(i)==='Received'?'warn':'info'}">${fiStatus(i)}</span></td><td>${i.sentOn?'Sent '+fmtS(i.sentOn):i.hold?'<span class="late-t">Held: '+esc(i.hold)+'</span>':'-'}${can('auditedit')&&i.source==='carrier'&&i.sentOn&&i.paid!=='Paid'?` <button class="btn sm" data-act="invPend" data-id="${i.id}">${i.payPending?'Undo Pending Payment':'Mark Pending Payment'}</button>`:''}</td></tr>`).join('')}</table></div>${fin?`<p class="mu" style="margin:6px 0 0"><b>Total freight cost: ${usd2(fiTotal(sh.ref))}</b> (all freight invoices for this shipment)</p>`:''}`;
+  return `<h3 class="sec">Freight invoices <small class="mu">(${L.length})</small></h3><div class="tbw"><table class="tb" data-sort="off"><tr><th>Invoice</th><th>Type</th><th>Date</th><th class="r">Value</th><th>Status</th><th>Email</th></tr>${L.map(i=>`<tr><td>${esc(i.invRef)}</td><td>${esc(i.source==='carrier'?fiTypeTxt(i):(i.type||i.extraType||'-'))}${i.source!=='carrier'&&i.typeText?' ('+esc(i.typeText)+')':''}</td><td>${fmtS(i.date)}</td><td class="r">${usd2(num(i.freight)+(i.source==='carrier'?0:num(i.extra)))}</td><td><span class="pill ${fiStatus(i)==='Paid'?'ok':fiStatus(i)==='Received'?'warn':'info'}">${fiStatus(i)}</span></td><td>${i.sentOn?'Sent '+fmtS(i.sentOn):i.hold?'<span class="late-t">Held: '+esc(i.hold)+'</span>':'-'}${can('auditedit')&&i.source==='carrier'&&i.sentOn&&i.paid!=='Paid'?` <button class="btn sm" data-act="invPend" data-id="${i.id}">${i.payPending?'Undo Pending Payment':'Mark Pending Payment'}</button>`:''}</td></tr>`).join('')}</table></div>${fin?`<p class="mu" style="margin:6px 0 0"><b>Total freight cost: ${usd2(fiTotal(sh.ref))}</b> (all freight invoices for this shipment)</p>`:''}`;
 }
 {const dh=revDocsHTML;revDocsHTML=function(sh){return revFiHTML(sh)+dh(sh)}}
 {const rs=revShow;revShow=function(ref,tab){rs.apply(this,arguments);try{const sh=getShip(ref),hd=document.getElementById('revHdr');if(sh&&hd&&sh.status==='Delivered'){hd.querySelectorAll('.clsb').forEach(x=>x.remove());const cl=isClosed(sh);hd.insertAdjacentHTML('beforeend',`<span class="clsb">${cl?'<span class="pill ok">Closed</span>':'<span class="pill warn">POD needed</span>'}${cl&&can('redirect')?` <button class="btn sm" data-act="podReopen" data-ref="${esc(ref)}">Reopen</button>`:''}${!cl&&(can('redirect'))?` <button class="btn sm" data-act="podOpen" data-ref="${esc(ref)}">Upload POD</button>`:''}</span>`)}}catch(e){}}}
@@ -7773,6 +7775,154 @@ function prevIdRender(){
   }catch(e){}
 }
 {let _t4=null;const mo4=new MutationObserver(()=>{clearTimeout(_t4);_t4=setTimeout(prevIdRender,80)});const n=document.getElementById('modal');if(n)mo4.observe(n,{childList:true,subtree:true})}
+
+/* ========== email schedules for all reports (Excel attachment, scoped by recipient) ========== */
+const SCH_TYPES=[['Internal','Internal team'],['Carrier','Carrier'],['DC','DC (warehouse)'],['Partner','Logistics partner']];
+const SCH_FREQ=['Weekly','Weekdays','Daily'];
+const SCH_COST=['invpend','paypend','spend','rgaccrual','rgpending','faregister'];
+const schTypeLab=t=>(SCH_TYPES.find(x=>x[0]===t)||[0,t])[1];
+function schAllowed(type,id){if(type==='Internal')return true;if(SCH_COST.includes(id))return false;if(id==='scorecard')return type==='Carrier';return true}
+function schScopes(type){
+  if(type==='Carrier')return [...carriersList()].sort((a,b)=>String(a).localeCompare(String(b))).map(c=>[c,c]);
+  if(type==='DC')return whSorted().map(w=>[w.code,w.code+(w.name?' - '+w.name:'')]);
+  if(type==='Partner')return S.users.filter(u=>u.Role===PARTNER).map(u=>[u.UserEmail,(u.DisplayName||u.UserEmail)]).sort((a,b)=>a[1].localeCompare(b[1]));
+  return [];
+}
+function schRefs(type,name){
+  const all=shipsAll0();
+  if(type==='Carrier')return new Set(all.filter(s=>canonCarrier(s.carrier)===canonCarrier(name)).map(s=>s.ref));
+  if(type==='DC')return new Set(all.filter(s=>whCodeOf(s)===name).map(s=>s.ref));
+  if(type==='Partner'){
+    const u=S.users.find(x=>x.Role===PARTNER&&String(x.UserEmail).toLowerCase()===String(name).toLowerCase());if(!u)return new Set();
+    const kind=partnerKindOf(u),sh=new Set(listOf(u.Shippers).map(shipperKey)),rc=new Set(listOf(u.Receivers).map(shipperKey));
+    const has=(a,b)=>kind==='shipper'?sh.has(shipperKey(a)):kind==='receiver'?rc.has(shipperKey(b)):(sh.has(shipperKey(a))||rc.has(shipperKey(b)));
+    return new Set(all.filter(s=>s.lines.some(l=>has(l.Shipper,l.Consignee))).map(s=>s.ref));
+  }
+  return null;
+}
+function schBuild(r){
+  const R=RPT.find(x=>x.id===r.report);if(!R)return {ok:false,msg:'The report is no longer available'};
+  const type=r.recType||'Internal';
+  if(!schAllowed(type,r.report))return {ok:false,msg:R.label+' cannot be sent to a '+schTypeLab(type).toLowerCase()};
+  const a0=S.access[S.role],e0=S.ui.entF;let d;
+  try{S.access[S.role]=[...(a0||[]),'commercial','invoices','faudit'];S.ui.entF='All';const R0=rdState();d=R.build(R.opts==='dsr'?R0.dsr:R.opts==='month'?{month:R0.month}:undefined)}
+  catch(e){return {ok:false,msg:'The report could not be built: '+(e.message||e)}}
+  finally{S.access[S.role]=a0;S.ui.entF=e0}
+  const headers=d.headers.slice();let rows=d.rows.map(x=>Array.isArray(x)?Object.fromEntries(headers.map((h,i)=>[h,x[i]])):x);
+  if(type!=='Internal'){
+    const refs=schRefs(type,r.scope),rc=ENT_REFCOLS.find(c=>headers.includes(c));
+    if(rc)rows=rows.filter(x=>refs.has(String(x[rc]).trim()));
+    else if(type==='Carrier'&&headers.includes('Carrier'))rows=rows.filter(x=>canonCarrier(x.Carrier)===canonCarrier(r.scope));
+    else return {ok:false,msg:R.label+' cannot be limited to one '+schTypeLab(type).toLowerCase()};
+  }
+  const scopeTxt=type==='Internal'?'':'_'+String(r.scope||'').replace(/[^A-Za-z0-9]+/g,'-');
+  return {ok:true,headers,rows,sheet:(R.label||'Report').slice(0,30),name:R.label.replace(/[^A-Za-z0-9]+/g,'_')+scopeTxt+'_'+S.today,label:R.label};
+}
+const schAtt=a=>xlsxSave(a.name+'.xlsx',[{name:a.sheet,headers:a.headers,rows:a.rows}]);
+const schIST=t=>{const m=String(t||'').match(/^(\d{1,2}):(\d{2})$/);if(!m)return '';let x=(Number(m[1])*60+Number(m[2])+330)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+const schWhen=r=>(r.freq==='Daily'?'Every day':r.freq==='Weekdays'?'Monday to Friday':'Every '+repDays[r.day||0])+' '+r.time+' UTC ('+schIST(r.time)+' IST)';
+function schMigrate(){(S.reports||[]).forEach(r=>{if(r.recType)return;r.recType='Internal';r.scope='';r.cc=r.cc||[];r.freq=r.freq||'Weekly';if(r.report==='slots_pending')r.report='slotspend'})}
+{const m0=migrateData;migrateData=function(){m0.apply(this,arguments);try{schMigrate()}catch(e){}}}
+function reportCheck(f){
+  const e=[],type=f.recType||'Internal',R=RPT.find(x=>x.id===f.report);
+  if(!canTab('reports'))e.push('Only Admin and users with Reports access can schedule reports');
+  if(!String(f.name||'').trim())e.push('Give the schedule a name');
+  if(!R)e.push('Choose a report');else if(!schAllowed(type,f.report))e.push(R.label+' cannot be sent to a '+schTypeLab(type).toLowerCase());
+  if(!SCH_TYPES.some(x=>x[0]===type))e.push('Choose who receives it');
+  if(type!=='Internal'&&!schScopes(type).some(x=>x[0]===f.scope))e.push('Choose the '+schTypeLab(type).toLowerCase()+' whose shipments this report covers');
+  if(!SCH_FREQ.includes(f.freq||'Weekly'))e.push('Choose how often');
+  if((f.freq||'Weekly')==='Weekly'&&!(Number.isInteger(f.day)&&f.day>=0&&f.day<=6))e.push('Choose the day');
+  if(!validTime(f.time))e.push('Enter the time as hh:mm');
+  const sp=x=>uniq(String(Array.isArray(x)?x.join(','):x||'').split(/[\s,;]+/).map(y=>y.trim().toLowerCase()).filter(Boolean));
+  const rc=sp(f.recipients),cc=sp(f.cc).filter(x=>!rc.includes(x));
+  if(!rc.length)e.push('Add at least one email address in To');
+  const bad=[...rc,...cc].filter(x=>!mailOk(x));if(bad.length)e.push('Not a valid email address: '+bad.join(', '));
+  if(type==='Internal'){const dom=rc.filter(x=>mailOk(x)&&!x.endsWith('@'+S.settings.domain));if(dom.length)e.push('Internal reports can only go to @'+S.settings.domain+' addresses in To: '+dom.join(', '))}
+  if(rc.length>20)e.push('At most 20 addresses in To');if(cc.length>20)e.push('At most 20 addresses in CC');
+  if(R&&R.money&&type==='Internal'){const nr=rc.filter(x=>mailOk(x)&&!hasInvAccess(x));if(nr.length)e.push('This report contains costs. These addresses are not users with invoice access: '+nr.join(', '))}
+  return {errs:e,rc,cc};
+}
+function reportSave(f,id){
+  const ck=reportCheck(f);if(ck.errs.length)return {ok:false,msg:ck.errs[0],errs:ck.errs};
+  S.reports=S.reports||[];let r=id?S.reports.find(x=>x.id===id):null;
+  if(!r){r={id:'RP-'+pad(Math.max(0,...S.reports.map(x=>Number(x.id.slice(3))||0))+1,3),active:true,lastSent:'',owner:S.email};S.reports.push(r)}
+  const type=f.recType||'Internal';
+  Object.assign(r,{name:String(f.name).trim(),report:f.report,recType:type,scope:type==='Internal'?'':f.scope,freq:f.freq||'Weekly',day:Number.isInteger(f.day)?f.day:0,time:f.time,recipients:ck.rc,cc:ck.cc});
+  audit(id?'Report schedule changed':'Report scheduled',r.id,r.name+', '+schWhen(r)+', to '+ck.rc.length+(ck.cc.length?' and cc '+ck.cc.length:''));
+  return {ok:true,msg:'Schedule saved: '+r.name,r};
+}
+function reportEmail(r){
+  const b=schBuild(r);if(!b.ok)return {ok:false,msg:b.msg,count:0};
+  const type=r.recType||'Internal',n=b.rows.length,top=b.rows.slice(0,10).map(x=>b.headers.slice(0,6).map(h=>x[h]).join(' | '));
+  const body=r.name+'\n'+n+' item(s) as of '+fmt(S.today)+(type==='Internal'?'.':' for '+schTypeLab(type)+' '+((schScopes(type).find(x=>x[0]===r.scope)||[0,r.scope])[1])+'.')+'\n\nThe full report is attached as an Excel file ('+b.name+'.xlsx). It includes Enphase and EMD shipments, with an Entity column.\n\n'+(n?b.headers.slice(0,6).join(' | ')+'\n'+top.join('\n')+(n>10?'\n... and '+(n-10)+' more in the attachment.':''):'Nothing to report.')+'\n\nThis is an automatic message.';
+  return {ok:true,subject:r.name+': '+n+' item'+(n===1?'':'s')+', '+fmt(S.today),count:n,body,att:{name:b.name,sheet:b.sheet,headers:b.headers,rows:b.rows}};
+}
+function reportSend(id){
+  const r=(S.reports||[]).find(x=>x.id===id);if(!r)return {ok:false,msg:'Schedule not found'};
+  const ck=reportCheck(r);if(ck.errs.length)return {ok:false,msg:ck.errs[0]};
+  const m=reportEmail(r);if(!m.ok)return {ok:false,msg:m.msg};
+  const t=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  r.lastSent=utcDateOf();
+  if(!m.count){S.outbox.unshift({id:S.outbox.length+1,time:t,to:'(not sent)',subject:'Skipped: '+r.name+' (nothing to report)',body:'No rows for '+r.name+' on '+fmt(S.today)+'. No email was sent to '+r.recipients.join('; ')+'.',type:'Scheduled report skipped'});audit('Report skipped',r.id,r.name+': no rows');return {ok:true,msg:r.name+': nothing to report, so no email was sent',count:0}}
+  const cells=m.att.rows.length*m.att.headers.length;
+  S.outbox.unshift({id:S.outbox.length+1,time:t,to:r.recipients.join('; '),cc:(r.cc||[]).join('; '),subject:m.subject,body:'To: '+r.recipients.join('; ')+'\nCc: '+(r.cc||[]).join('; ')+'\nAttachment: '+m.att.name+'.xlsx\n\n'+m.body,type:'Scheduled report',attName:m.att.name+'.xlsx',attMeta:{report:r.report,recType:r.recType,scope:r.scope},attData:cells<=15000?m.att:null});
+  audit('Report sent',r.id,r.name+' to '+r.recipients.length+(r.cc&&r.cc.length?' (cc '+r.cc.length+')':'')+', '+m.count+' item(s)');
+  return {ok:true,msg:r.name+' sent to '+r.recipients.length+' address'+(r.recipients.length===1?'':'es')+' ('+m.count+' item'+(m.count===1?'':'s')+', Excel attached)',count:m.count};
+}
+function reportModal(id){
+  const r=id?(S.reports||[]).find(x=>x.id===id):null,v=r||{name:'',report:'overdue',recType:'Internal',scope:'',freq:'Weekly',day:0,time:'07:00',recipients:[],cc:[]};
+  openModal(`<div class="mh"><h2>${r?'Edit email schedule':'New email schedule'}</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div>
+  <div id="rp_err"></div>
+  <div class="g2"><label class="f">Name<input id="rp_name" class="in" value="${esc(v.name)}" placeholder="For example, Weekly overdue milestones, DHL"></label>
+   <label class="f">Send to<select id="rp_type" class="in" data-ch="rpType">${SCH_TYPES.map(([k,l])=>`<option value="${k}" ${k===v.recType?'selected':''}>${l}</option>`).join('')}</select></label>
+   <label class="f" id="rp_scope_w">Scope<select id="rp_scope" class="in"></select></label>
+   <label class="f">Report<select id="rp_report" class="in"></select></label>
+   <label class="f">How often<select id="rp_freq" class="in" data-ch="rpFreq">${SCH_FREQ.map(x=>`<option ${x===v.freq?'selected':''}>${x}</option>`).join('')}</select></label>
+   <label class="f" id="rp_day_w">Day<select id="rp_day" class="in">${repDays.map((d,i)=>`<option value="${i}" ${i===v.day?'selected':''}>${d}</option>`).join('')}</select></label>
+   <label class="f">Time (UTC)<input type="time" id="rp_time" class="in" value="${esc(v.time)}" data-ch="rpTime"><small class="mu" id="rp_ist">${esc(schIST(v.time))} IST</small></label></div>
+  <label class="f" style="margin-top:10px">To (separate with commas or semicolons)<input id="rp_rec" class="in" value="${esc(v.recipients.join(', '))}" placeholder="name@company.com"></label>
+  <label class="f" style="margin-top:10px">CC (optional)<input id="rp_cc" class="in" value="${esc((v.cc||[]).join(', '))}" placeholder="Add anyone who should be copied"></label>
+  <p class="hint" id="rp_hint"></p>
+  <div class="row sec"><button class="btn pri" data-act="reportSave" data-id="${esc(id||'')}">Save schedule</button><button class="btn" data-act="reportPreview">Preview</button><button class="btn" data-act="close">Cancel</button></div><div id="rp_prev"></div>`);
+  schFill(v);
+}
+function schFill(v){
+  const g=id=>document.getElementById(id);if(!g('rp_type'))return;const type=g('rp_type').value,cur=(v&&v.report)||g('rp_report').value,sc=(v&&v.scope)||g('rp_scope').value;
+  g('rp_report').innerHTML=rptList().filter(x=>schAllowed(type,x.id)).map(x=>`<option value="${x.id}" ${x.id===cur?'selected':''}>${esc(x.label)}${x.money?' (contains costs)':''}</option>`).join('');
+  const L=schScopes(type);g('rp_scope_w').hidden=type==='Internal';
+  g('rp_scope_w').firstChild.textContent=type==='Carrier'?'Carrier':type==='DC'?'DC (warehouse)':'Logistics partner';
+  g('rp_scope').innerHTML=`<option value="">Select…</option>`+L.map(([k,l])=>`<option value="${esc(k)}" ${k===sc?'selected':''}>${esc(l)}</option>`).join('');
+  g('rp_day_w').hidden=g('rp_freq').value!=='Weekly';
+  g('rp_hint').textContent=type==='Internal'?'Internal schedules contain every shipment, both Enphase and EMD. The Excel file is attached to the email. Addresses must be @'+S.settings.domain+'.':'The Excel file contains only the shipments of the selected '+schTypeLab(type).toLowerCase()+'. Cost reports can be sent to internal teams only. Any email address can be entered in To and CC.';
+}
+document.addEventListener('change',e=>{const t=e.target,c=t&&t.dataset&&t.dataset.ch;if(c==='rpType'){const g=document.getElementById('rp_scope');if(g)g.value='';schFill({report:'',scope:''})}if(c==='rpFreq')schFill();if(c==='rpTime'){const x=document.getElementById('rp_ist');if(x)x.textContent=schIST(t.value)+' IST'}});
+function reportForm(){const g=id=>document.getElementById(id).value;return {name:g('rp_name'),report:g('rp_report'),recType:g('rp_type'),scope:g('rp_scope'),freq:g('rp_freq'),day:Number(g('rp_day')),time:g('rp_time'),recipients:g('rp_rec'),cc:g('rp_cc')}}
+function viewReports(){
+  schMigrate();const L=S.reports||[],due=reportsDue();
+  return pageHead('Scheduled reports','Email any report as an Excel file. Carrier, DC and logistics partner schedules contain only their own shipments. Only Admin and users with Reports access can set these up. In this demo a report is sent when you choose Send reports due now or Send now; emails are recorded in the Email Outbox.')+
+  `<div class="card"><div class="row" style="justify-content:space-between"><span class="mu">${CLOCK.mode==='real'?'Clock':'Demo clock'}: ${esc(dayLab(S.today))} ${esc(S.utcTime)} UTC. ${due.length?`<b>${due.length} report${due.length>1?'s':''} due now.</b>`:'No report is due now.'}</span><span class="row"><button class="btn" data-act="reportRunDue" ${due.length?'':'disabled'}>Send reports due now</button><button class="btn pri" data-act="reportNew">New schedule</button></span></div></div>
+  <div class="card" style="padding:0"><div class="tbw"><table class="tb"><tr><th>Name</th><th>Report</th><th>Sends to</th><th>To and CC</th><th>When</th><th>Last sent</th><th>Status</th><th></th></tr>
+  ${L.length?L.map(r=>{const R=RPT.find(x=>x.id===r.report)||{label:r.report},sc=(schScopes(r.recType).find(x=>x[0]===r.scope)||[0,r.scope])[1];return `<tr><td><b>${esc(r.name)}</b></td><td>${esc(R.label)}${R.money?' <span class="pill warn">costs</span>':''}</td><td>${esc(schTypeLab(r.recType||'Internal'))}${sc?'<br><small class="mu">'+esc(sc)+'</small>':''}</td><td>${esc(r.recipients.join(', '))}${(r.cc||[]).length?'<br><small class="mu">CC: '+esc(r.cc.join(', '))+'</small>':''}</td><td class="nw">${esc(schWhen(r))}</td><td>${r.lastSent?fmtS(r.lastSent):'-'}</td><td>${r.active?'<span class="pill ok">Active</span>':'<span class="pill">Paused</span>'}</td>
+   <td class="r" style="min-width:230px"><div class="row" style="justify-content:flex-end;gap:6px"><button class="btn sm" data-act="reportSendNow" data-id="${r.id}">Send now</button><button class="btn sm" data-act="reportEdit" data-id="${r.id}">Edit</button><button class="btn sm" data-act="reportToggle" data-id="${r.id}">${r.active?'Pause':'Resume'}</button><button class="btn sm" data-act="reportDel" data-id="${r.id}">Delete</button></div></td></tr>`}).join(''):'<tr><td colspan="8" class="mu" style="text-align:center;padding:22px">No schedules yet. Choose New schedule.</td></tr>'}
+  </table></div></div>
+  <p class="hint">${RPT.length} reports can be scheduled. Cost reports (${RPT.filter(x=>x.money||SCH_COST.includes(x.id)).map(x=>x.label).join(', ')}) go to internal teams only.</p>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
+  if(['reportNew','reportEdit','reportSave','reportPreview','reportSendNow','reportRunDue','reportToggle','reportDel'].includes(a)&&!canTab('reports')){e.stopImmediatePropagation();toast('Only Admin and users with Reports access can manage schedules','bad');return}
+  if(a==='reportPreview'){
+    e.stopImmediatePropagation();const f=reportForm(),R=RPT.find(x=>x.id===f.report),box=document.getElementById('rp_prev');if(!R||!box)return;
+    const m=reportEmail(Object.assign({},f,{name:f.name||R.label}));
+    if(!m.ok){box.innerHTML=`<div class="err" role="alert" style="margin-top:10px">${esc(m.msg)}</div>`;return}
+    window._schPrev=m.att;const hd=m.att.headers.slice(0,8);
+    box.innerHTML=`<h3 class="sec">Preview: ${esc(m.subject)}</h3><p class="mu">${m.count} row(s) in the Excel file <b>${esc(m.att.name)}.xlsx</b>.${m.count?'':' Nothing to report now, so no email would be sent.'}</p>${m.count?`<div class="tbw" style="max-height:220px;overflow:auto"><table class="tb" data-sort="off"><tr>${hd.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${m.att.rows.slice(0,8).map(x=>`<tr>${hd.map(h=>`<td>${esc(x[h]==null?'':x[h])}</td>`).join('')}</tr>`).join('')}</table></div><div class="row" style="margin-top:8px"><button class="btn sm" data-act="schPrevXlsx">Download this preview as Excel</button></div>`:''}`;return}
+  if(a==='schPrevXlsx'){e.stopImmediatePropagation();if(window._schPrev)schAtt(window._schPrev);return}
+  if(a==='mailAtt'){e.stopImmediatePropagation();const m=S.outbox.find(x=>x.id===Number(t.dataset.id));if(!m)return;let at=m.attData;if(!at&&m.attMeta){const b=schBuild({report:m.attMeta.report,recType:m.attMeta.recType,scope:m.attMeta.scope});if(b.ok)at=b}if(at)schAtt(at);else toast('The attachment is not available','bad');return}
+  if(a==='mailOpen'){
+    e.stopImmediatePropagation();const m=S.outbox.find(x=>x.id===Number(t.dataset.id));if(!m)return;
+    openModal(`<div class="mh"><h2>${esc(m.subject)}</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div><p class="mu">To: ${esc(m.to)}${m.cc?'<br>Cc: '+esc(m.cc):''}<br>${esc(m.type)}</p>${m.attName?`<p><button class="btn sm" data-act="mailAtt" data-id="${m.id}">Download attachment: ${esc(m.attName)}</button></p>`:''}<pre style="white-space:pre-wrap;font:inherit;margin:12px 0 0">${esc(m.body)}</pre>`);
+  }
+},true);
 
 const pickupCol=()=>colx('Pickup vs plan',sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '-';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?'<span class="ok-t">'+(d===0?'On time':(-d)+' day(s) early')+'</span>':'<span class="late-t">'+d+' day(s) late</span>'},sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?(d===0?'On time':(-d)+' early'):d+' late'});
 const pickupDatesCol=()=>colx('Pickup planned / actual',sh=>fmtS(sh.f.PickupPlanned)+' / '+fmtS(sh.f.PickupActual),sh=>(sh.f.PickupPlanned||'')+' / '+(sh.f.PickupActual||''));

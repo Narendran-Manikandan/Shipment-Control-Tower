@@ -1,0 +1,43 @@
+# IT handover note
+
+**Application:** Global Shipment Control Tower (Enphase and EMD)
+**Build:** 2026-12-21 11:22 UTC
+**Status:** working demo with sample data, not yet a production system.
+
+## 1. How it is built
+- One static file, `index.html` (plain HTML, CSS and JavaScript, no server code). Hosted on GitHub Pages.
+- Data lives in the browser (`localStorage`, documents in IndexedDB) or, if switched on, in one shared JSON document in Supabase (about 4 MB limit) with documents in Supabase Storage. The SQL for both is in the repository.
+- Sign-in uses `users.js`, a public file with salted password hashes. Time zone follows the browser. The app can run on a demo date for training.
+
+## 2. What the demo does not do (decisions for IT)
+| Topic | Today | Needed for live |
+|---|---|---|
+| **Sign-in** | Gate only. `users.js` is public. | Company single sign-on (for example Microsoft Entra ID) or Supabase Auth. |
+| **Access control** | Roles are enforced in the page. Anyone with the Supabase key can read or change the data. | Row-level security in the database, one policy per role, Entity, shipper, consignee, warehouse and carrier. |
+| **Email** | Emails are recorded on the Email Outbox screen, not sent. | Connect the company mail service (for example Power Automate or SMTP) and sign off the templates. |
+| **Data size** | One JSON document, about 4 MB. | A real database with one table per record type. The data is already grouped into named sets (shipments, milestones, delivery slots and so on), which eases that move. |
+| **Documents** | Stored per browser, or in a Supabase bucket. | Company document store with virus scanning and retention. |
+| **Audit log** | Kept in the same data, editable by an admin. | Append-only audit table. |
+| **Browsers tested** | Chromium. Safari, Firefox and phones are not tested. | Full browser and device test. |
+
+## 3. Entities (Enphase and EMD)
+- Every shipment line carries `Entity`. IDs are `<ENP|EMD>-<yymm>-<number>`. The number is one running count per Entity for the calendar year (restarts at 1 each January), demo shipments are not counted, and a number is never reused.
+- Changing an Entity changes the ID (next number of the new Entity, current year and month). The old ID is kept in `prevIds` and stays searchable. Stored document files keep their original storage path, so links do not break.
+- The first time this build opens existing data, old IDs (`YC-...`) are converted to `ENP-...` with Entity = Enphase. This is a one-time, in-place change. **Export a backup first** (Administration, Settings, Data and demo, Data backup).
+- Access is not limited by Entity. It follows shipper, consignee, warehouse and carrier, as agreed.
+
+## 3a. Guidance and personal settings
+- Tips, field hints, remembered carrier/warehouse/shipper and spacing choice are stored in each user's own browser (`localStorage`). They are not shared between devices and hold no shipment data.
+
+## 4. Go-live checklist
+1. Take a backup of the current data.
+2. Replace `index.html` and `README.md`, keep `users.js`.
+3. Hard-refresh every browser once.
+4. Confirm shipments show ENP or EMD IDs and that old IDs still search.
+5. Remove the sample history (Administration, Settings, Data and demo).
+6. Replace the demo sign-in and the Supabase key (see section 2).
+7. Run the Administration, Go live checklist, which lists what is still open.
+
+## 5. Support
+- Report a problem: the link under the user's name in the left menu records the page, role and browser.
+- Version: shown at the bottom of the left menu.
