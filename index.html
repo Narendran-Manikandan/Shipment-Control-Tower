@@ -550,6 +550,7 @@ body.live .demobar,body.live .mfdock{display:none!important}
  table.tb.cards td:empty,table.tb.cards td[data-label=""]:empty{display:none}
  .tbw{overflow:visible}
 }
+.pvb{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#fff4d6;color:#8a5a00;border:1px solid #f0d58a;vertical-align:middle;white-space:nowrap}body.dark .pvb{background:#3a2e10;color:#f3c969;border-color:#6b5420}
 </style>
 </head>
 <body>
@@ -1079,7 +1080,7 @@ function invState(sh){
 }
 const INV_LAB={Recorded:'Invoiced',Missing:'Invoice pending',Incomplete:'Invoice incomplete','Not due':'Not due yet','Not applicable':'Not applicable'};
 const invLabel=s=>INV_LAB[s]||s;
-const isInvPending=sh=>sh.status==='Delivered'&&['Missing','Incomplete'].includes(invState(sh));
+const isInvPending=sh=>sh.status==='Delivered'&&!sh.pending&&['Missing','Incomplete'].includes(invState(sh));
 function invPill(sh){
   const s=invState(sh),c={Recorded:'ok',Missing:'late',Incomplete:'warn','Not due':'chip','Not applicable':'chip'}[s];
   const d=isInvPending(sh)&&sh.f.DeliveredOn?' '+diffDays(S.today,sh.f.DeliveredOn)+' days':'';
@@ -2067,7 +2068,7 @@ function editRender(){
   const E=S.edit,sh=getShip(E.ref),locked=sh.status==='Delivered'?['Mode','Carrier','WarehouseDestination','PickupPlanned','ETDPlanned','ETA','ESTDelivery']:[];
   const fld=([k,l,t,req])=>{const v=E.h[k],dis=locked.includes(k)?' disabled':'',id='e_'+k;
     let c;
-    if(SH_LISTS[k])c=`<select id="${id}" class="in"${dis}>${(k==='ContainerType'?['',...SH_LISTS[k]()]:SH_LISTS[k]()).map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+    if(SH_LISTS[k])c=`<select id="${id}" class="in"${dis}>${((k==='ContainerType'||((k==='Entity'||k==='MovementType'||k==='ShipmentType')&&!v))?['',...SH_LISTS[k]()]:SH_LISTS[k]()).map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
     else if(k==='WarehouseDestination')c=`<select id="${id}" class="in"${dis}>${!whFind(v)&&v?`<option selected>${esc(v)}</option>`:''}${whSorted().map(w=>`<option ${whKey(w.code)===whKey(v)?'selected':''}>${esc(w.code)}</option>`).join('')}</select>`;
     else if(t==='date')c=`<input type="date" id="${id}" class="in" value="${esc(v)}"${dis}>`;
     else if(k==='Carrier')c=`<input id="${id}" class="in" list="e_carriers" value="${esc(v)}"${dis}><datalist id="e_carriers">${carriersList().map(x=>`<option>${esc(x)}</option>`).join('')}</datalist>`;
@@ -3194,7 +3195,7 @@ function monBarHTML(){
 {const s0=addSampleHistory;addSampleHistory=function(){const r=s0.apply(this,arguments);S.lines.forEach(l=>{if(l.Mode)l.Mode=normMode(l.Mode);if(l.ContainerType)l.ContainerType=normCtype(l.ContainerType)});return r}}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='f_ctype'){const b=document.getElementById('setptBox');if(b){b.style.display=isReefer(e.target.value)?'':'none';if(!isReefer(e.target.value)){const i=document.getElementById('f_setpt');if(i)i.value=''}}}});
 /* ========== demo sign-in (email and password), problem log, report a problem ========== */
-const APP_BUILD='site build 2026-12-24 18:21 UTC';
+const APP_BUILD='site build 2026-12-24 18:31 UTC';
 const ErrLog={key:'ect.errors',max:60,
   add(kind,msg,src){try{const a=JSON.parse(localStorage.getItem(this.key)||'[]');a.push({t:new Date().toISOString(),kind,msg:String(msg==null?'':msg).slice(0,300),src:String(src||'').slice(0,160),view:(typeof S!=='undefined'&&S&&S.view)||'',role:(typeof S!=='undefined'&&S&&S.role)||''});while(a.length>this.max)a.shift();localStorage.setItem(this.key,JSON.stringify(a))}catch(e){}},
   list(){try{return JSON.parse(localStorage.getItem(this.key)||'[]')}catch(e){return []}},
@@ -4177,7 +4178,7 @@ function viewMilestones(){
   const soon=act.filter(s=>s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3).length;
   const f=S.ui.msFilter;if(f==='overdue'){S.ui.kt.ms='overdue';S.ui.msFilter='active'}
   const MSDEF=(()=>{const odMap=new Map();od.forEach(o=>{if(!odMap.has(o.sh.ref))odMap.set(o.sh.ref,{sh:o.sh,ks:[]});odMap.get(o.sh.ref).ks.push(o.k)});const soonRows=act.filter(s=>s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3);const oc=colx('Overdue milestones',sh=>esc(odMap.get(sh.ref).ks.map(k=>MS[k].label+' ('+diffDays(S.today,msPlanL(sh,k))+'d)').join(', ')),sh=>odMap.get(sh.ref).ks.map(k=>MS[k].label).join(' and '));const ar=act.filter(s=>riskInfo(s)&&!isLateNow(s)),fr=act.filter(s=>['ending','over'].includes((freeInfo(s)||{}).state));return {odMap,soonRows,oc,ar,fr}})();
-  const msSel=S.ui.kt.ms||null,rowsBase=msSel==='overdue'?[...MSDEF.odMap.values()].map(x=>x.sh):msSel==='notnom'?act.filter(s=>s.freight==='Your Company'&&!s.nominated):msSel==='soon'?MSDEF.soonRows:msSel==='atrisk'?MSDEF.ar:msSel==='free'?MSDEF.fr:act;
+  const msSel=S.ui.kt.ms||null,rowsBase=msSel==='verify'?act.filter(s=>s.pending):msSel==='overdue'?[...MSDEF.odMap.values()].map(x=>x.sh):msSel==='notnom'?act.filter(s=>s.freight==='Your Company'&&!s.nominated):msSel==='soon'?MSDEF.soonRows:msSel==='atrisk'?MSDEF.ar:msSel==='free'?MSDEF.fr:act;
   const msExtra=msSel==='overdue'?[MSDEF.oc]:msSel==='atrisk'?[colx('Level',sh=>`<span class="pill ${riskInfo(sh).level==='High'?'late':'warn'}">${riskInfo(sh).level}</span>`,sh=>riskInfo(sh).level),colx('Why',sh=>esc(riskInfo(sh).simple||riskInfo(sh).why||''),sh=>riskInfo(sh).simple||riskInfo(sh).why||'')]:msSel==='free'?[colx('Free time',sh=>freeCell(sh),sh=>freeText(sh))]:[];
   const rows=rowsBase.filter(s=>!S.ui.msQ||shipHay(s).includes(String(S.ui.msQ).toLowerCase())).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
   return pageHead('Milestone Management','Record forwarder nomination, pickup, ETD, ETA and delivery. Download the overdue list, fill in the dates, and upload it back to update many shipments at once.')+
@@ -4191,8 +4192,9 @@ function viewMilestones(){
    {id:'soon',label:'Delivery due in 3 days',value:soon,title:'Delivery due in the next 3 days',rows:soonRows},
    {id:'atrisk',label:'At risk',value:ar.length,cls:'acc',title:'Active shipments at risk of missing their plan',rows:ar,extra:[colx('Level',sh=>`<span class="pill ${riskInfo(sh).level==='High'?'late':'warn'}">${riskInfo(sh).level}</span>`,sh=>riskInfo(sh).level),colx('Why',sh=>esc(riskInfo(sh).simple),sh=>riskInfo(sh).simple)]},
    {id:'free',label:'Free time ending or over',value:fr.length,cls:'late',title:'Arrived shipments whose free time is ending or over',rows:fr,extra:[colx('Free time',sh=>freeCell(sh),sh=>freeText(sh))]},
+   ...(()=>{const pv=act.filter(s=>s.pending);return pv.length||msSel==='verify'?[{id:'verify',label:'Carrier-added to verify',value:pv.length,cls:'late',title:'Carrier-added shipments waiting for verification',rows:pv}]:[]})(),
    {id:'active',label:'Active shipments',value:act.length,title:'Active shipments',rows:act}]})(),msSel,'msTile')}
-  ${msSel?ktBar(({overdue:'Shipments with an overdue milestone',notnom:'Forwarder not nominated yet',soon:'Delivery due in the next 3 days',atrisk:'Active shipments at risk',free:'Free time ending or over',active:'Active shipments'})[msSel]||'Shipments',rows.length,'ms','msTile'):''}
+  ${msSel?ktBar(({verify:'Carrier-added shipments waiting for verification',overdue:'Shipments with an overdue milestone',notnom:'Forwarder not nominated yet',soon:'Delivery due in the next 3 days',atrisk:'Active shipments at risk',free:'Free time ending or over',active:'Active shipments'})[msSel]||'Shipments',rows.length,'ms','msTile'):''}
   <div class="row" style="margin-bottom:12px"><button class="btn pri" data-act="msDownload">Download overdue (CSV)</button><button class="btn" data-act="msBulkOpen">Upload updates</button>
    <span style="margin-left:auto" class="row"><input id="ms_q" class="in" placeholder="Search HBL, MBL, invoice or container" value="${esc(S.ui.msQ||'')}" style="width:290px" aria-label="Search shipments"><label class="sw"><input type="checkbox" role="switch" data-ch="msRefs" ${showRefs()?'checked':''}><span class="sw-t"></span><span>Show Reference Numbers</span></label></span></div>
   ${S.msResult?`<div class="${S.msResult.fail?'note':'okbox'}"><b>${S.msResult.ok} update(s) applied, ${S.msResult.fail} rejected.</b>${S.msResult.msgs.length?`<ul style="margin:6px 0 0 18px">${S.msResult.msgs.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>`:''}
@@ -7407,7 +7409,7 @@ async function fiSubmit(ref,f,invFile,quoteFile){
 /* ----- carrier screen ----- */
 const fiTotal=ref=>fiOf(ref).reduce((a,i)=>a+num(i.freight)+num(i.extra),0);
 function cuClosingCard(){
-  const me=myCarrier();if(!me)return '';const list=assignedTo(me).filter(s=>s.status==='Delivered').sort((a,b)=>(b.f.DeliveredOn||'').localeCompare(a.f.DeliveredOn||'')).slice(0,60);if(!list.length)return '';
+  const me=myCarrier();if(!me)return '';const list=assignedTo(me).filter(s=>s.status==='Delivered'&&!s.pending).sort((a,b)=>(b.f.DeliveredOn||'').localeCompare(a.f.DeliveredOn||'')).slice(0,60);if(!list.length)return '';
   const can_=S.role==='Carrier Partner'||can('redirect');
   return `<div class="card" id="cuClose"><h3>Closing and Invoices</h3><p class="mu" style="margin-bottom:8px">After a delivery is recorded, upload the POD to close the shipment. Once it is closed you can submit your freight invoices, as many as you need (handling, storage, duties and others).</p><div class="tbw"><table class="tb" data-sort="off"><tr><th>Shipment</th><th>References</th><th>Delivered</th><th>POD</th><th>Your invoices</th><th></th></tr>${list.map(sh=>{const cl=isClosed(sh),inv=fiOf(sh.ref).filter(i=>i.source==='carrier'&&canonCarrier(i.carrier)===canonCarrier(me));return `<tr><td>${shipIdCell(sh)}</td><td>${refsCell(sh)}</td><td>${fmtS(sh.f.DeliveredOn)}</td><td>${cl?`<span class="pill ok">Closed</span>${closedOn(sh)==='legacy'?'<br><small class="mu">Before POD upload began</small>':'<br><small class="mu">'+fmtS(closedOn(sh))+'</small>'}`:`<span class="pill warn">POD needed</span>`}</td><td>${inv.map(i=>`<div>${esc(i.invRef)} <small class="mu">${esc(fiTypeTxt(i))}, ${usd2(num(i.freight))}</small> <span class="pill ${fiStatus(i)==='Paid'?'ok':fiStatus(i)==='Received'?'warn':'info'}">${fiStatus(i)}</span></div>`).join('')||'<span class="mu">None</span>'}</td><td class="r">${can_&&!cl?`<button class="btn sm pri" data-act="podOpen" data-ref="${esc(sh.ref)}">Upload POD</button>`:''}${S.role==='Carrier Partner'&&cl?`<button class="btn sm pri" data-act="invOpen" data-ref="${esc(sh.ref)}">${inv.length?'Add Additional Invoice':'Submit Invoice'}</button>`:''}</td></tr>`}).join('')}</table></div></div>`;
 }
@@ -7493,7 +7495,7 @@ function entMigrate(){
     map[ref]=nr;made.add(nr);
     lines.forEach(l=>{if(l.ShipmentRef===ref&&!ENTITIES.includes(l.Entity))l.Entity=ent});
   });
-  lines.forEach(l=>{if(!ENTITIES.includes(l.Entity)){l.Entity='Enphase';changed=true}});
+  lines.forEach(l=>{if(!ENTITIES.includes(l.Entity)&&!l.PendingVerify){l.Entity='Enphase';changed=true}});
   if(Object.keys(map).length){
     refRewrite(map);S.prevIds=S.prevIds||{};
     Object.entries(map).forEach(([o,n])=>{S.prevIds[n]=[...(S.prevIds[o]||[]),o]});
@@ -7512,7 +7514,7 @@ function entRename(ref,ent){
   const sh=getShip(ref),old=sh?sh.entity:'Enphase',r=x0.apply(this,arguments);
   if(r&&r.ok&&sh){const s2=getShip(ref),ne=s2&&s2.f.Entity;
     if(ne&&ENTITIES.includes(ne)&&ne!==old&&s2.ref.slice(0,3)!==ENT_CODE[ne]){
-      const nr=entRename(ref,ne);r.newRef=nr;r.msg=nr+': Entity changed from '+old+' to '+ne+'. New ID '+nr+' (previous ID '+ref+' stays searchable)';
+      const nr=entRename(ref,ne);r.newRef=nr;r.msg=nr+': Entity changed from '+(old||'not set')+' to '+ne+'. New ID '+nr+' (previous ID '+ref+' stays searchable)';
       audit('Entity changed',nr,old+' to '+ne+', ID was '+ref);
     }}
   return r}}
@@ -7892,6 +7894,7 @@ function schBuild(r){
   catch(e){return {ok:false,msg:'The report could not be built: '+(e.message||e)}}
   finally{S.access[S.role]=a0;S.ui.entF=e0}
   const headers=d.headers.slice();let rows=d.rows.map(x=>Array.isArray(x)?Object.fromEntries(headers.map((h,i)=>[h,x[i]])):x);
+  {const pr=new Set(shipsAll0().filter(s=>s.pending).map(s=>s.ref)),rc0=ENT_REFCOLS.find(c=>headers.includes(c));if(pr.size&&rc0)rows=rows.filter(x=>!pr.has(String(x[rc0]).trim()))}
   if(type!=='Internal'){
     const refs=schRefs(type,r.scope),rc=ENT_REFCOLS.find(c=>headers.includes(c));
     if(rc)rows=rows.filter(x=>refs.has(String(x[rc]).trim()));
@@ -8076,7 +8079,7 @@ function myInvCard(){
 function movMigrate(){
   const seen={};
   (S.lines||[]).forEach(l=>{
-    if(MOVES.includes(l.MovementType))return;
+    if(MOVES.includes(l.MovementType)||l.PendingVerify)return;
     if(['Freight','Courier'].includes(l.MovementType)&&!l.Service)l.Service=l.MovementType;
     let m=seen[l.ShipmentRef];
     if(!m){const sample=l.Notes==='Sample history'||/^SHP-|^SMP-/.test(String(l.ShipmentRef))||((S.prevIds||{})[l.ShipmentRef]||[]).some(p=>/^S(HP|MP)-/.test(p))||String(l.PONumber||'').startsWith('SMPPO');
@@ -8215,6 +8218,169 @@ function volTilesDecorate(){
   }catch(e){}
 }
 {const r0=render;render=function(){const r=r0.apply(this,arguments);volTilesDecorate();return r}}
+
+/* ---- carrier-added shipments (25 Dec 2026) ---- */
+const CA_RX=/^NEW-\d{4}-\d+$/;
+const caCfg=()=>Object.assign({on:true,to:'',cc:''},(S.settings&&S.settings.carrierAdd)||{});
+ACCESS_ITEMS.push({id:'carrieradd',label:'Carriers: add shipments that are not on the site yet'});
+{const m=migrateData;migrateData=function(){m.apply(this,arguments);try{S.settings=S.settings||{};if(!S.settings.caInit){S.settings.caInit=1;const a=S.access&&S.access['Carrier Partner'];if(a&&!a.includes('carrieradd'))a.push('carrieradd')}}catch(e){}}}
+{const s0=shipsAll0;shipsAll0=function(){const a=s0.apply(this,arguments);a.forEach(s=>{if(s.f&&s.f.PendingVerify){s.pending=true;s.entity='';s.movement=''}});return a}}
+function caMissing(sh){
+  const m=[],f=sh.f;
+  if(!ENTITIES.includes(f.Entity))m.push('Entity');
+  if(!MOVES.includes(f.MovementType))m.push('Movement Type');
+  if(!sh.lines.some(l=>l.ShipmentType))m.push('Shipment Type');
+  if(!sh.lines.some(l=>l.ItemNumber&&l.PONumber))m.push('item details (PO and item number)');
+  return m;
+}
+const caCarrierMails=sh=>uniq([sh.f.AddedBy,...S.users.filter(u=>u.Role==='Carrier Partner'&&u.Carrier===sh.carrier).map(u=>u.UserEmail)].filter(Boolean));
+function caLogisticsMails(){
+  const c=caCfg(),to=emailList(c.to);if(to.length)return {to,cc:emailList(c.cc)};
+  const roles=ROLES.filter(r=>![PARTNER,PEXEC].includes(r)&&(S.access[r]||[]).includes('request'));
+  return {to:uniq(S.users.filter(u=>roles.includes(u.Role)&&u.UserEmail).map(u=>u.UserEmail)),cc:emailList(c.cc)};
+}
+function caFormHTML(sh){
+  const f=sh?sh.f:{},v=k=>esc(f[k]||'');
+  return `<div class="mh"><h2>${sh?'Edit shipment details':'Add a Shipment Not Listed'}</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div>
+  <p class="mu">${sh?'You can change these details until Your Company logistics verifies the shipment.':'Use this when you cannot find your shipment. Fill in what you know. Logistics will check it and add the rest. You can start tracking updates straight away.'}</p>
+  <div class="g2"><label class="f">Shipper name *<input id="ca_shipper" class="in" maxlength="120" value="${v('Shipper')}"></label><label class="f">Consignee name *<input id="ca_consignee" class="in" maxlength="120" value="${v('Consignee')}"></label></div>
+  <div class="g2" style="margin-top:8px"><label class="f">Invoice number *<input id="ca_inv" class="in" maxlength="40" value="${v('InvoiceNumber')}"></label><label class="f">Mode *<select id="ca_mode" class="in"><option value="">Choose a mode</option>${MODES.map(m=>`<option ${f.Mode===m?'selected':''}>${esc(m)}</option>`).join('')}</select></label></div>
+  <div class="g3" style="margin-top:8px"><label class="f">MBL / MAWB<input id="ca_mbl" class="in" maxlength="60" value="${v('MBL_MAWB')}"></label><label class="f">HBL / HAWB<input id="ca_hbl" class="in" maxlength="60" value="${v('HBL_HAWB_Tracking')}"></label><label class="f">Container number<input id="ca_cno" class="in" maxlength="60" value="${v('ContainerNumber')}"></label></div>
+  <p class="hint">Fill in at least one of MBL / MAWB, HBL / HAWB or container number.</p>
+  ${sh?'':`<div class="f" style="margin-top:8px"><span>Documents</span><small class="hint">The Shipment Invoice is required. Add the others now or later.</small>${docFieldsHTML('cn')}</div>`}
+  <div id="ca_note"></div>
+  <div class="row sec"><button class="btn pri" data-act="caSave" data-ref="${sh?esc(sh.ref):''}">${sh?'Save changes':'Submit shipment'}</button><button class="btn" data-act="close">Cancel</button></div>`;
+}
+function caVals(){const g=id=>String((document.getElementById(id)||{}).value||'').replace(/[\u0000-\u001f]/g,' ').trim();return {shipper:g('ca_shipper'),consignee:g('ca_consignee'),inv:g('ca_inv'),mode:g('ca_mode'),mbl:g('ca_mbl'),hbl:g('ca_hbl'),cno:g('ca_cno')}}
+function caCheck(v,groups,editing){
+  const e=[];
+  if(!v.shipper)e.push('Enter the shipper name');if(!v.consignee)e.push('Enter the consignee name');if(!v.inv)e.push('Enter the invoice number');
+  if(!MODES.includes(v.mode))e.push('Choose a mode');
+  if(!v.mbl&&!v.hbl&&!v.cno)e.push('Enter at least one of MBL / MAWB, HBL / HAWB or container number');
+  if(!editing){if(!groups.some(g=>g.type==='Shipment invoice'))e.push('Upload the Shipment Invoice');else e.push(...docGroupsCheck(groups,'__new__').filter(x=>x!=='Choose a file to upload'))}
+  return e;
+}
+function caDupes(v,self){
+  const me=S.role==='Carrier Partner'?S.carrier:myCarrier(),lc=s=>String(s||'').trim().toLowerCase(),out=new Set();
+  shipsAll0().filter(s=>s.carrier===me&&s.ref!==self).forEach(s=>{
+    const refs=[...s.lines.map(l=>lc(l.InvoiceNumber)),...s.lines.map(l=>lc(l.MBL_MAWB)),...s.lines.map(l=>lc(l.HBL_HAWB_Tracking)),...s.lines.flatMap(l=>String(l.ContainerNumber||'').split(/[;,]\s*/).map(lc))];
+    [v.inv,v.mbl,v.hbl,...String(v.cno||'').split(/[;,]\s*/)].map(lc).filter(Boolean).forEach(x=>{if(refs.includes(x))out.add(s.ref)});
+  });
+  return [...out];
+}
+async function caCreate(v,groups){
+  const d=S.today,me=S.carrier,ref=nextRefFor('NEW',d.slice(2,4)+d.slice(5,7));
+  S.lines.push({ShipmentRef:ref,Entity:'',LineID:ref+'-01',Shipper:v.shipper,Consignee:v.consignee,InvoiceNumber:v.inv,InvoiceDate:'',PONumber:'',ItemNumber:'',ItemQty:'',Packages:'',Pallets:'',WeightKg:'',Cbm:'',Containers:'',ContainerType:'',IncoTerm:'',Freight:'Your Company',Service:'',MovementType:'',ShipmentType:'',NatureOfGoods:'',Mode:v.mode,OriginCountry:'',OriginPort:'',DestinationPort:'',DestinationCountry:'',WarehouseDestination:'',Carrier:me,MBL_MAWB:v.mbl,HBL_HAWB_Tracking:v.hbl,ContainerNumber:v.cno,NominatedOn:d,PickupPlanned:'',PickupActual:'',ETDPlanned:'',ETDActual:'',ETA:'',ETAActual:'',ESTDelivery:'',DeliveredOn:'',CurrentStatus:'Booked',CurrentLocation:'',Notes:'Added by carrier',PendingVerify:'1',CarrierAdded:'1',AddedBy:S.email,AddedOn:d});
+  addEvent(ref,'Booked','',d,'Added by the carrier, waiting for verification');
+  audit('Carrier added shipment',ref,me+': '+v.shipper+' to '+v.consignee+', invoice '+v.inv);
+  const up=groups.length?await docsUploadGroups(ref,groups):{ok:0,bad:[]};
+  caNotify(ref);
+  return {ref,up};
+}
+function caNotify(ref){
+  const sh=getShip(ref);if(!sh)return;const L=caLogisticsMails(),nm=userRole(sh.f.AddedBy).name;
+  const body='A carrier added a shipment that was not on the site. Please verify it and add the missing details (Entity, Movement Type, Shipment Type and item details).\n\nTemporary ID: '+ref+'\nCarrier: '+sh.carrier+'\nAdded by: '+nm+' ('+sh.f.AddedBy+')\nShipper: '+sh.shipper+'\nConsignee: '+sh.consignee+'\nMode: '+sh.mode+'\nInvoice number: '+sh.f.InvoiceNumber+'\nMBL / MAWB: '+(sh.f.MBL_MAWB||'-')+'\nHBL / HAWB: '+(sh.f.HBL_HAWB_Tracking||'-')+'\nContainer: '+(sh.f.ContainerNumber||'-')+'\nDocuments: '+docsOf(ref).length+'\n\nOpen Milestone Management and choose the "Carrier-added to verify" tile.';
+  slotMail([...L.to,...L.cc],'Carrier-added shipment to verify: '+ref+' ('+sh.carrier+')',body,'Carrier-added shipment');
+  slotMail(sh.f.AddedBy,'We received your shipment '+ref,'Thank you. Your shipment '+ref+' was added. Your Company logistics will check it and complete the remaining details. You can already record tracking updates.\n\nInvoice number: '+sh.f.InvoiceNumber,'Carrier-added shipment');
+}
+function caInjectBanner(ref,fromCarrier){
+  const sh=getShip(ref),box=document.querySelector('#modal .mbox'),mh=box&&box.querySelector('.mh');
+  if(!sh||!sh.pending||!mh||box.querySelector('.cabanner'))return;
+  const miss=caMissing(sh),by=userRole(sh.f.AddedBy).name;
+  let h;
+  if(fromCarrier){
+    const L=docsOf(ref);
+    h=`<div class="note cabanner"><b>Pending verification.</b> Logistics will complete the remaining details (Entity, movement type, items). You can record tracking updates now. Closing with the POD and invoices open after verification.<div class="row" style="margin-top:8px"><button class="btn sm" data-act="caEdit" data-ref="${esc(ref)}">Edit my details</button></div></div>
+    <h3 class="sec">Documents ${L.length?`<span class="pill chip">${L.length}</span>`:''}</h3>${L.length?`<div class="tbw"><table class="tb" data-sort="off"><tr><th>Type</th><th>File</th><th class="r">Size</th><th>Added</th></tr>${L.map(d=>`<tr><td>${esc(d.type)}</td><td>${esc(d.name)}</td><td class="r">${kbTxt(d.size)}</td><td>${fmtS(d.on)}</td></tr>`).join('')}</table></div>`:''}
+    <div style="margin-top:8px">${docFieldsHTML('doc')}<div class="row sec"><button class="btn pri" data-act="docUpload" data-ref="${esc(ref)}">Upload documents</button></div></div>`;
+  }else{
+    h=`<div class="note cabanner"><b>Added by the carrier, pending verification.</b> ${esc(by)} (${esc(sh.carrier)}) added this on ${fmt(sh.f.AddedOn)}. Still needed: ${miss.map(esc).join(', ')||'nothing, save to confirm'}.<div class="row" style="margin-top:8px">${can('editship')?`<button class="btn pri sm" data-act="editOpen" data-ref="${esc(ref)}">Verify and complete</button>`:''}<button class="btn sm danger" data-act="caInvalid" data-ref="${esc(ref)}">Not valid or duplicate</button></div></div>`;
+  }
+  mh.insertAdjacentHTML('afterend',h);
+}
+{const d0=detailModal;detailModal=function(ref){const sh=getShip(ref);if(S.role==='Carrier Partner'&&sh&&sh.pending)return cuModal(ref);const r=d0.apply(this,arguments);try{caInjectBanner(ref,false)}catch(e){}return r}}
+{const c0=cuModal;cuModal=function(ref){const r=c0.apply(this,arguments);try{caInjectBanner(ref,true)}catch(e){}return r}}
+function caInvalidModal(ref){
+  openModal(`<div class="mh"><h2>Not valid or duplicate: ${esc(ref)}</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div><p class="mu">The shipment stays on record as cancelled. The carrier is told why.</p><label class="f">Reason *<input id="ca_why" class="in" maxlength="150" placeholder="For example: duplicate of ENP-2612-0042"></label><div class="row sec"><button class="btn danger" data-act="caInvalidDo" data-ref="${esc(ref)}">Mark not valid</button><button class="btn" data-act="close">Keep it</button></div>`);
+}
+function caInvalidDo(ref){
+  const why=String((document.getElementById('ca_why')||{}).value||'').trim(),sh=getShip(ref);
+  if(!sh||!sh.pending)return {ok:false,msg:'This shipment is not waiting for verification'};
+  if(why.length<3)return {ok:false,msg:'Enter the reason'};
+  const a0=S.access[S.role];let r;try{S.access[S.role]=[...(a0||[]),'cancelship'];r=shipCancel(ref,'Other','Not valid or duplicate: '+why)}finally{S.access[S.role]=a0}
+  if(!r.ok)return r;
+  sh.lines.forEach(l=>{l.PendingVerify=''});
+  audit('Carrier-added shipment rejected',ref,why);
+  slotMail(caCarrierMails(sh),'Shipment '+ref+' was not accepted','Your Company logistics marked shipment '+ref+' (invoice '+sh.f.InvoiceNumber+') as not valid or a duplicate.\n\nReason: '+why+'\n\nIf this is a mistake, please contact the logistics team.','Carrier-added shipment');
+  return {ok:true,msg:ref+' marked not valid'};
+}
+{const x0=shipEditApply;shipEditApply=function(ref,h,ops,reason){
+  const sh=getShip(ref),pend=!!(sh&&sh.pending),r=x0.apply(this,arguments);
+  if(pend&&r&&r.ok){
+    const nref=r.newRef||ref,s2=getShip(nref);
+    if(s2){const miss=caMissing(s2);
+      if(!miss.length){
+        s2.lines.forEach(l=>{l.PendingVerify='';l.VerifiedBy=S.email;l.VerifiedOn=S.today});
+        audit('Carrier-added shipment verified',nref,'Temporary ID '+ref+(nref!==ref?', new ID '+nref:''));
+        slotMail(caCarrierMails(s2),'Shipment verified: '+nref,'Your Company logistics verified the shipment you added ('+ref+(nref!==ref?'. The new ID is '+nref:'')+'). You can continue tracking updates. Closing with the POD and invoices are now open.','Carrier-added shipment');
+        r.msg=(r.msg||'Saved')+'. Verified and the carrier was notified.';
+      }else r.msg=(r.msg||'Saved')+'. Still waiting for verification, missing: '+miss.join(', ');
+    }}
+  return r}}
+{const t0=taskList;taskList=function(){
+  const out=t0.apply(this,arguments);
+  try{if(S.role!=='Carrier Partner'&&can('editship')&&canTab('milestones')){
+    const p=shipsAll0().filter(s=>s.pending&&!s.cancelled),old=p.filter(s=>diffDays(S.today,s.f.AddedOn||S.today)>=2);
+    if(p.length)out.unshift({grp:'Shipments',sev:old.length?'High':'Medium',title:old.length?'Carrier-added shipments waiting over 2 days for verification':'Carrier-added shipments to verify',count:p.length,detail:p.slice(0,4).map(s=>s.ref).join(', ')+(p.length>4?' and '+(p.length-4)+' more':''),go:()=>{S.view='milestones';S.ui.kt={ms:'verify'};render()}});
+  }}catch(e){}
+  return out}}
+{const e0=entDecorate;entDecorate=function(){e0.apply(this,arguments);try{
+  document.querySelectorAll('#view td, #view b, #view a, #modal h2, #modal b').forEach(el=>{
+    if(el.children.length||el.dataset.pvb)return;const t=el.textContent.trim();if(!CA_RX.test(t))return;
+    el.dataset.pvb='1';const nx=el.nextElementSibling;if(nx&&nx.classList.contains('pvb'))return;
+    const s=document.createElement('span');s.className='pvb';s.textContent='Pending verification';s.title='Added by the carrier. Logistics has not verified it yet.';el.insertAdjacentElement('afterend',s)});
+}catch(e){}}}
+function caDecorateViews(){
+  try{const v=document.getElementById('view');if(!v)return;
+    if(S.view==='carrierupdates'&&S.role==='Carrier Partner'&&can('carrieradd')&&caCfg().on&&!document.getElementById('caBtn')){
+      const b=v.querySelector('[data-act=cuDownload]');if(b)b.insertAdjacentHTML('afterend','<button class="btn" id="caBtn" data-act="caOpen">Add a Shipment Not Listed</button>');
+    }
+    if(S.view==='admin'&&S.ui.admin==='settings'&&S.ui.setTab==='finance'&&!document.getElementById('caCard')){
+      const c=caCfg(),can_=can('settingsedit');
+      v.insertAdjacentHTML('beforeend',`<div class="card" id="caCard"><h3>Carrier-added Shipments</h3><p class="mu" style="margin-bottom:8px">Carriers can add a shipment that is not on the site. Logistics is emailed to verify it. Leave the To list empty to email every logistics user who has the request form. Use semicolons between addresses.</p>
+      <label class="sw"><input type="checkbox" role="switch" id="ca_on" ${c.on?'checked':''} ${can_?'':'disabled'}><span class="sw-t"></span><span>Carriers can add shipments</span></label>
+      <div class="g2" style="margin-top:8px"><label class="f">To (optional)<input id="ca_to" class="in" value="${esc(c.to)}" ${can_?'':'disabled'}></label><label class="f">CC (optional)<input id="ca_cc" class="in" value="${esc(c.cc)}" ${can_?'':'disabled'}></label></div><p class="hint">Carriers also need the access item "Carriers: add shipments that are not on the site yet" for their role (on by default).</p></div>`);
+    }
+  }catch(e){}
+}
+{const r0=render;render=function(){const r=r0.apply(this,arguments);caDecorateViews();return r}}
+document.addEventListener('change',e=>{
+  const t=e.target;if(!t||!/^ca_(on|to|cc)$/.test(t.id||''))return;if(!can('settingsedit'))return;
+  const c=Object.assign({},caCfg());
+  if(t.id==='ca_on')c.on=t.checked;else{const b=emailsBad(emailList(t.value));if(b.length){toast('Check this address: '+b[0],'bad');return}c[t.id==='ca_to'?'to':'cc']=emailList(t.value).join('; ')}
+  S.settings.carrierAdd=c;audit('Carrier-added shipment setting changed','',t.id+': '+(t.type==='checkbox'?t.checked:t.value));toast('Saved');render();
+});
+document.addEventListener('click',e=>{
+  const b=e.target&&e.target.closest&&e.target.closest('[data-act^=ca]');if(!b)return;const a=b.dataset.act;
+  if(!['caOpen','caEdit','caSave','caInvalid','caInvalidDo'].includes(a))return;
+  e.stopImmediatePropagation();const ref=b.dataset.ref||'';
+  if(a==='caOpen'){if(!(can('carrieradd')&&caCfg().on)){toast('Adding shipments is not switched on for you','bad');return}openModal(caFormHTML(null));return}
+  if(a==='caEdit'){const sh=getShip(ref);if(!sh||!sh.pending)return;openModal(caFormHTML(sh));return}
+  if(a==='caInvalid'){caInvalidModal(ref);return}
+  if(a==='caInvalidDo'){const r=caInvalidDo(ref);toast(r.msg,r.ok?'':'bad');if(r.ok){closeModal();render()}return}
+  if(a==='caSave'){
+    const v=caVals(),sh=ref?getShip(ref):null,editing=!!sh,groups=editing?[]:docGroups('cn'),er=caCheck(v,groups,editing);
+    if(editing&&!sh.pending){toast('This shipment was already verified','bad');return}
+    if(er.length){toast(er[0],'bad');return}
+    const dup=caDupes(v,ref),n=document.getElementById('ca_note');
+    if(dup.length&&!b.dataset.ok){if(n)n.innerHTML='<div class="note">This looks like a shipment you already have: <b>'+dup.slice(0,3).map(esc).join(', ')+'</b>. Check before you add it again. Press the button again to continue anyway.</div>';b.dataset.ok='1';return}
+    if(window._caBusy)return;window._caBusy=1;
+    if(editing){
+      const old=sh.f,ch=[];[['shipper','Shipper'],['consignee','Consignee'],['inv','InvoiceNumber'],['mode','Mode'],['mbl','MBL_MAWB'],['hbl','HBL_HAWB_Tracking'],['cno','ContainerNumber']].forEach(([k,f])=>{if(String(old[f]||'')!==v[k]){ch.push(f+': '+(old[f]||'-')+' to '+(v[k]||'-'));sh.lines.forEach(l=>{l[f]=v[k]})}});
+      if(ch.length)audit('Carrier edited submission',ref,ch.join('; '));window._caBusy=0;closeModal();render();toast(ch.length?'Details saved':'No changes');return}
+    caCreate(v,groups).then(r=>{closeModal();render();toast(r.ref+' added. Logistics was notified.'+(r.up.bad.length?' '+r.up.bad[0]:''));cuModal(r.ref)}).finally(()=>{window._caBusy=0});
+  }
+},true);
 const pickupCol=()=>colx('Pickup vs plan',sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '-';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?'<span class="ok-t">'+(d===0?'On time':(-d)+' day(s) early')+'</span>':'<span class="late-t">'+d+' day(s) late</span>'},sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?(d===0?'On time':(-d)+' early'):d+' late'});
 const pickupDatesCol=()=>colx('Pickup planned / actual',sh=>fmtS(sh.f.PickupPlanned)+' / '+fmtS(sh.f.PickupActual),sh=>(sh.f.PickupPlanned||'')+' / '+(sh.f.PickupActual||''));
 document.addEventListener('click',e=>{

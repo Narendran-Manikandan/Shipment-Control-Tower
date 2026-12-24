@@ -1,5 +1,14 @@
 # Change log
 
+## 25 Dec 2026 (carrier-added shipments)
+
+- **Carriers can add a shipment that is not on the site** (Carrier Updates, "Add a Shipment Not Listed"). Required: shipper and consignee names (free text), invoice number, mode, at least one of MBL/MAWB, HBL/HAWB or container number, and the Shipment Invoice file. Other documents can be added now or later. The carrier can edit its details until logistics verifies the shipment.
+- The shipment gets a temporary ID `NEW-YYMM-nnnn` and the tag **Pending verification**. The carrier can record tracking updates straight away. Closing with the POD and carrier invoices open after verification.
+- **Logistics is emailed** (every logistics user with the request form, or the To/CC list in Administration, Finance and payment, Carrier-added Shipments). The carrier gets an acknowledgement. Logistics sees a "Carrier-added to verify" tile on Milestone Management and a line in My tasks (High after 2 days).
+- **Verification:** open the shipment, choose "Verify and complete" and fill in Entity, Movement Type, Shipment Type and item details (PO and item number). When all are filled in, the shipment gets its real ENP or EMD ID (the temporary ID stays as Previous ID), is no longer pending and the carrier is emailed. "Not valid or duplicate" cancels it with a reason and tells the carrier.
+- Pending shipments have no Entity or Movement Type guessed. They are left out of invoice-pending figures and scheduled reports until verified.
+- Access item "Carriers: add shipments that are not on the site yet" (on for Carrier Partner by default) and an on/off switch in Administration.
+
 ## 25 Dec 2026
 
 - **Container types FCL 20FT and FCL 40FT** added (optional). Existing types are kept.
