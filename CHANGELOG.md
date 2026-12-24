@@ -1,8 +1,14 @@
 # Change log
 
+## 25 Dec 2026 (slots and overdue tiles)
+
+- **Four new tiles** on Carrier Updates and Milestone Management: Overdue Pickup, Overdue Departure, Overdue Arrival and Overdue Delivery. Each filters the main table. A shipment overdue on two milestones counts in both. The existing tile is now "Overdue Updates (all)".
+- **Delivery Slot Requests:** the Book a Slot tab is gone. "Book a slot" on a shipment in Shipments Waiting for a Slot opens a pop-up with the shipment details, the slot picker (or the day box for warehouses that do not use time slots), delivery details and the Request button. The pop-up closes after the request is sent.
+- **Waiting list redesign:** four columns (Shipment, References, Delivery to, Goods) plus the Book button, most overdue first, a red mark and "Overdue by N days" for shipments past their expected date, a count line, and cards on phones.
+
 ## 25 Dec 2026 (carrier-added shipments)
 
-- **Carriers can add a shipment that is not on the site** (Carrier Updates, "Add a Shipment Not Listed"). Required: shipper and consignee names (free text), invoice number, mode, at least one of MBL/MAWB, HBL/HAWB or container number, and the Shipment Invoice file. Other documents can be added now or later. The carrier can edit its details until logistics verifies the shipment.
+- **Carriers can add a shipment that is not on the site** (Carrier Updates, a "Cannot find your shipment?" box at the top of the page with the "Add a Shipment Not Listed" button). Required: shipper and consignee names (free text), invoice number, mode, at least one of MBL/MAWB, HBL/HAWB or container number, and the Shipment Invoice file. Other documents can be added now or later. The carrier can edit its details until logistics verifies the shipment.
 - The shipment gets a temporary ID `NEW-YYMM-nnnn` and the tag **Pending verification**. The carrier can record tracking updates straight away. Closing with the POD and carrier invoices open after verification.
 - **Logistics is emailed** (every logistics user with the request form, or the To/CC list in Administration, Finance and payment, Carrier-added Shipments). The carrier gets an acknowledgement. Logistics sees a "Carrier-added to verify" tile on Milestone Management and a line in My tasks (High after 2 days).
 - **Verification:** open the shipment, choose "Verify and complete" and fill in Entity, Movement Type, Shipment Type and item details (PO and item number). When all are filled in, the shipment gets its real ENP or EMD ID (the temporary ID stays as Previous ID), is no longer pending and the carrier is emailed. "Not valid or duplicate" cancels it with a reason and tells the carrier.

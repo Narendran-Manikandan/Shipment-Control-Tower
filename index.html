@@ -551,6 +551,8 @@ body.live .demobar,body.live .mfdock{display:none!important}
  .tbw{overflow:visible}
 }
 .pvb{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#fff4d6;color:#8a5a00;border:1px solid #f0d58a;vertical-align:middle;white-space:nowrap}body.dark .pvb{background:#3a2e10;color:#f3c969;border-color:#6b5420}
+.rowlate td:first-child{box-shadow:inset 4px 0 0 #c62828}
+.warn-t{color:#8a5a00;font-weight:600}
 </style>
 </head>
 <body>
@@ -1607,7 +1609,7 @@ function viewSlotReq(){
   const cnt=f=>mine.filter(f).length,tile=(id,l,v,cls,sub)=>`<button class="kpi tile ${cls||''} ${U.f===id&&U.tab==='my'?'sel':''}" data-act="slTile" data-id="${id}" aria-pressed="${U.f===id&&U.tab==='my'}"><small>${l}</small><b>${v}</b>${sub?`<small>${sub}</small>`:''}</button>`;
   const F={All:()=>true,Requested:r=>eff(r)==='Requested',Approved:r=>eff(r)==='Approved',Reply:r=>eff(r)==='Alternative proposed',Closed:r=>['Rejected','Cancelled','Completed'].includes(eff(r))};
   const rows=mine.filter(F[U.f]||F.All).sort((a,b)=>b.on.localeCompare(a.on)||b.id.localeCompare(a.id));
-  const tabs=[['my',S.role==='Carrier Partner'?'My requests':'All requests'],['book','Book a slot'],['wait','Shipments waiting for a slot']];
+  const tabs=[['my',S.role==='Carrier Partner'?'My requests':'All requests'],['wait','Shipments waiting for a slot']];
   return pageHead('Delivery Slot Requests',S.role==='Carrier Partner'?'Book a time slot to deliver your shipments to the warehouse, and follow the answer. The warehouse team approves your request or proposes a new slot.':'Book delivery slots for shipments and follow the warehouse answers. Carriers can book their own shipments directly.')+
   `<div class="kpis" ${slRev()?'hidden':''}>${tile('Requested','Awaiting approval',cnt(r=>eff(r)==='Requested'),'')}${tile('Approved','Approved',cnt(r=>eff(r)==='Approved'),'ok')}${tile('Reply','Needs your reply',cnt(r=>eff(r)==='Alternative proposed'),cnt(r=>eff(r)==='Alternative proposed')?'late':'','a new slot is proposed')}${tile('Closed','Closed',cnt(F.Closed),'')}<button class="kpi tile acc ${U.tab==='wait'?'sel':''}" data-act="slTile" data-id="Waiting"><small>Shipments with no slot</small><b>${waiting.length}</b><small>due within 14 days</small></button></div>
   <div class="tabs">${tabs.map(([k,l])=>`<button class="${U.tab===k?'on':''}" data-act="slTab" data-t="${k}">${l}</button>`).join('')}</div>`+
@@ -3195,7 +3197,7 @@ function monBarHTML(){
 {const s0=addSampleHistory;addSampleHistory=function(){const r=s0.apply(this,arguments);S.lines.forEach(l=>{if(l.Mode)l.Mode=normMode(l.Mode);if(l.ContainerType)l.ContainerType=normCtype(l.ContainerType)});return r}}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='f_ctype'){const b=document.getElementById('setptBox');if(b){b.style.display=isReefer(e.target.value)?'':'none';if(!isReefer(e.target.value)){const i=document.getElementById('f_setpt');if(i)i.value=''}}}});
 /* ========== demo sign-in (email and password), problem log, report a problem ========== */
-const APP_BUILD='site build 2026-12-24 18:31 UTC';
+const APP_BUILD='site build 2026-12-24 18:48 UTC';
 const ErrLog={key:'ect.errors',max:60,
   add(kind,msg,src){try{const a=JSON.parse(localStorage.getItem(this.key)||'[]');a.push({t:new Date().toISOString(),kind,msg:String(msg==null?'':msg).slice(0,300),src:String(src||'').slice(0,160),view:(typeof S!=='undefined'&&S&&S.view)||'',role:(typeof S!=='undefined'&&S&&S.role)||''});while(a.length>this.max)a.shift();localStorage.setItem(this.key,JSON.stringify(a))}catch(e){}},
   list(){try{return JSON.parse(localStorage.getItem(this.key)||'[]')}catch(e){return []}},
@@ -4178,8 +4180,8 @@ function viewMilestones(){
   const soon=act.filter(s=>s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3).length;
   const f=S.ui.msFilter;if(f==='overdue'){S.ui.kt.ms='overdue';S.ui.msFilter='active'}
   const MSDEF=(()=>{const odMap=new Map();od.forEach(o=>{if(!odMap.has(o.sh.ref))odMap.set(o.sh.ref,{sh:o.sh,ks:[]});odMap.get(o.sh.ref).ks.push(o.k)});const soonRows=act.filter(s=>s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3);const oc=colx('Overdue milestones',sh=>esc(odMap.get(sh.ref).ks.map(k=>MS[k].label+' ('+diffDays(S.today,msPlanL(sh,k))+'d)').join(', ')),sh=>odMap.get(sh.ref).ks.map(k=>MS[k].label).join(' and '));const ar=act.filter(s=>riskInfo(s)&&!isLateNow(s)),fr=act.filter(s=>['ending','over'].includes((freeInfo(s)||{}).state));return {odMap,soonRows,oc,ar,fr}})();
-  const msSel=S.ui.kt.ms||null,rowsBase=msSel==='verify'?act.filter(s=>s.pending):msSel==='overdue'?[...MSDEF.odMap.values()].map(x=>x.sh):msSel==='notnom'?act.filter(s=>s.freight==='Your Company'&&!s.nominated):msSel==='soon'?MSDEF.soonRows:msSel==='atrisk'?MSDEF.ar:msSel==='free'?MSDEF.fr:act;
-  const msExtra=msSel==='overdue'?[MSDEF.oc]:msSel==='atrisk'?[colx('Level',sh=>`<span class="pill ${riskInfo(sh).level==='High'?'late':'warn'}">${riskInfo(sh).level}</span>`,sh=>riskInfo(sh).level),colx('Why',sh=>esc(riskInfo(sh).simple||riskInfo(sh).why||''),sh=>riskInfo(sh).simple||riskInfo(sh).why||'')]:msSel==='free'?[colx('Free time',sh=>freeCell(sh),sh=>freeText(sh))]:[];
+  const msSel=S.ui.kt.ms||null,rowsBase=msSel==='verify'?act.filter(s=>s.pending):/^od[A-Z]/.test(msSel||'')?[...MSDEF.odMap.values()].filter(x=>x.ks.includes(msSel.slice(2))).map(x=>x.sh):msSel==='overdue'?[...MSDEF.odMap.values()].map(x=>x.sh):msSel==='notnom'?act.filter(s=>s.freight==='Your Company'&&!s.nominated):msSel==='soon'?MSDEF.soonRows:msSel==='atrisk'?MSDEF.ar:msSel==='free'?MSDEF.fr:act;
+  const msExtra=(msSel==='overdue'||/^od[A-Z]/.test(msSel||''))?[MSDEF.oc]:msSel==='atrisk'?[colx('Level',sh=>`<span class="pill ${riskInfo(sh).level==='High'?'late':'warn'}">${riskInfo(sh).level}</span>`,sh=>riskInfo(sh).level),colx('Why',sh=>esc(riskInfo(sh).simple||riskInfo(sh).why||''),sh=>riskInfo(sh).simple||riskInfo(sh).why||'')]:msSel==='free'?[colx('Free time',sh=>freeCell(sh),sh=>freeText(sh))]:[];
   const rows=rowsBase.filter(s=>!S.ui.msQ||shipHay(s).includes(String(S.ui.msQ).toLowerCase())).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
   return pageHead('Milestone Management','Record forwarder nomination, pickup, ETD, ETA and delivery. Download the overdue list, fill in the dates, and upload it back to update many shipments at once.')+
   `${ktTiles('ms',(()=>{
@@ -4188,13 +4190,14 @@ function viewMilestones(){
   const oc=colx('Overdue milestones',sh=>esc(odMap.get(sh.ref).ks.map(k=>MS[k].label+' ('+diffDays(S.today,msPlanL(sh,k))+'d)').join(', ')),sh=>odMap.get(sh.ref).ks.map(k=>MS[k].label).join(' and '));
   const ar=act.filter(s=>riskInfo(s)&&!isLateNow(s)),fr=act.filter(s=>['ending','over'].includes((freeInfo(s)||{}).state));
   return [{id:'overdue',label:'Overdue milestones',value:od.length,cls:'late',title:'Shipments with an overdue milestone',rows:[...odMap.values()].map(x=>x.sh),extra:[oc]},
+   ...[['Pickup','Overdue pickup'],['ETD','Overdue departure'],['ETA','Overdue arrival'],['Delivery','Overdue delivery']].map(([k,l])=>({id:'od'+k,label:l,value:[...odMap.values()].filter(x=>x.ks.includes(k)).length,cls:'late',title:'Shipments with an '+l.toLowerCase(),rows:[...odMap.values()].filter(x=>x.ks.includes(k)).map(x=>x.sh),extra:[oc]})),
    {id:'notnom',label:'Forwarder not nominated',value:notNom,cls:'acc',title:'Forwarder not nominated yet',rows:act.filter(s=>s.freight==='Your Company'&&!s.nominated)},
    {id:'soon',label:'Delivery due in 3 days',value:soon,title:'Delivery due in the next 3 days',rows:soonRows},
    {id:'atrisk',label:'At risk',value:ar.length,cls:'acc',title:'Active shipments at risk of missing their plan',rows:ar,extra:[colx('Level',sh=>`<span class="pill ${riskInfo(sh).level==='High'?'late':'warn'}">${riskInfo(sh).level}</span>`,sh=>riskInfo(sh).level),colx('Why',sh=>esc(riskInfo(sh).simple),sh=>riskInfo(sh).simple)]},
    {id:'free',label:'Free time ending or over',value:fr.length,cls:'late',title:'Arrived shipments whose free time is ending or over',rows:fr,extra:[colx('Free time',sh=>freeCell(sh),sh=>freeText(sh))]},
    ...(()=>{const pv=act.filter(s=>s.pending);return pv.length||msSel==='verify'?[{id:'verify',label:'Carrier-added to verify',value:pv.length,cls:'late',title:'Carrier-added shipments waiting for verification',rows:pv}]:[]})(),
    {id:'active',label:'Active shipments',value:act.length,title:'Active shipments',rows:act}]})(),msSel,'msTile')}
-  ${msSel?ktBar(({verify:'Carrier-added shipments waiting for verification',overdue:'Shipments with an overdue milestone',notnom:'Forwarder not nominated yet',soon:'Delivery due in the next 3 days',atrisk:'Active shipments at risk',free:'Free time ending or over',active:'Active shipments'})[msSel]||'Shipments',rows.length,'ms','msTile'):''}
+  ${msSel?ktBar(({verify:'Carrier-added shipments waiting for verification',odPickup:'Overdue pickup',odETD:'Overdue departure',odETA:'Overdue arrival',odDelivery:'Overdue delivery',overdue:'Shipments with an overdue milestone',notnom:'Forwarder not nominated yet',soon:'Delivery due in the next 3 days',atrisk:'Active shipments at risk',free:'Free time ending or over',active:'Active shipments'})[msSel]||'Shipments',rows.length,'ms','msTile'):''}
   <div class="row" style="margin-bottom:12px"><button class="btn pri" data-act="msDownload">Download overdue (CSV)</button><button class="btn" data-act="msBulkOpen">Upload updates</button>
    <span style="margin-left:auto" class="row"><input id="ms_q" class="in" placeholder="Search HBL, MBL, invoice or container" value="${esc(S.ui.msQ||'')}" style="width:290px" aria-label="Search shipments"><label class="sw"><input type="checkbox" role="switch" data-ch="msRefs" ${showRefs()?'checked':''}><span class="sw-t"></span><span>Show Reference Numbers</span></label></span></div>
   ${S.msResult?`<div class="${S.msResult.fail?'note':'okbox'}"><b>${S.msResult.ok} update(s) applied, ${S.msResult.fail} rejected.</b>${S.msResult.msgs.length?`<ul style="margin:6px 0 0 18px">${S.msResult.msgs.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>`:''}
@@ -4246,7 +4249,7 @@ function msRun(text,scope){
 /* ----- Carrier Updates ----- */
 function cuData(){
   const me=myCarrier(),all=assignedTo(me),od=overdueRows(me),U=S.ui.cu,q=(U.q||'').toLowerCase();
-  const rows=all.filter(s=>U.filter==='active'?s.status!=='Delivered':U.filter==='overdue'?od.some(o=>o.sh.ref===s.ref):U.filter==='delivered'?s.status==='Delivered':U.filter==='soon'?(s.status!=='Delivered'&&s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3):true)
+  const rows=all.filter(s=>U.filter==='active'?s.status!=='Delivered':U.filter==='overdue'?od.some(o=>o.sh.ref===s.ref):U.filter==='delivered'?s.status==='Delivered':U.filter==='soon'?(s.status!=='Delivered'&&s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3):/^od[A-Z]/.test(U.filter||'')?od.some(o=>o.sh.ref===s.ref&&o.k===U.filter.slice(2)):true)
     .filter(sh=>!q||(shipHay(sh)+' '+sh.stype).toLowerCase().includes(q))
     .sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
   return {me,all,od,rows};
@@ -4260,7 +4263,7 @@ function cuTable(rows){
 }
 function viewCarrierUpdates(){
   const isCar=S.role==='Carrier Partner',{me,all,od,rows}=cuData(),U=S.ui.cu;
-  S.ui.kt.cu=['active','overdue','soon','delivered'].includes(U.filter)?U.filter:null;
+  S.ui.kt.cu=/^(active|overdue|soon|delivered|od[A-Z]\w*)$/.test(U.filter||'')?U.filter:null;
   const act=all.filter(s=>s.status!=='Delivered'),soon=act.filter(s=>s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3).length;
   const hidden=ships().filter(sh=>sh.carrier===me&&!(sh.nominated||sh.freight==='Shipper')).length;
   return pageHead('Carrier Updates','Shipments nominated to '+(isCar?'your company':me)+'. Record pickup, departure, arrival and delivery as they happen. Updates reach Your Company logistics and everyone following the shipment straight away.')+
@@ -4269,13 +4272,14 @@ function viewCarrierUpdates(){
   `${ktTiles('cu',(()=>{
   const odS=uniq(od.map(o=>o.sh.ref));
   return [{id:'active',label:'Active shipments',value:act.length,cls:'acc',title:'Active shipments',rows:act},
-   {id:'overdue',label:'Overdue updates',value:od.length,cls:'late',title:'Shipments with an overdue update',rows:all.filter(s=>odS.includes(s.ref))},
+   {id:'overdue',label:'Overdue updates (all)',value:od.length,cls:'late',title:'Shipments with an overdue update',rows:all.filter(s=>odS.includes(s.ref))},
+   ...[['Pickup','Overdue pickup'],['ETD','Overdue departure'],['ETA','Overdue arrival'],['Delivery','Overdue delivery']].map(([k,l])=>{const rr=all.filter(s=>od.some(o=>o.sh.ref===s.ref&&o.k===k));return {id:'od'+k,label:l,value:rr.length,cls:'late',title:'Shipments with an '+l.toLowerCase().replace('overdue ','overdue ')+' update',rows:rr}}),
    {id:'soon',label:'Delivery due in 3 days',value:soon,title:'Delivery due in the next 3 days',rows:act.filter(s=>s.dueL&&diffDays(s.dueL,S.today)>=0&&diffDays(s.dueL,S.today)<=3)},
    {id:'delivered',label:'Delivered',value:all.filter(s=>s.status==='Delivered').length,cls:'ok',title:'Delivered shipments',rows:all.filter(s=>s.status==='Delivered')}]})(),U.filter,'cuTile')}
   ${S.msResult?`<div class="${S.msResult.fail?'note':'okbox'}"><b>${S.msResult.ok} update(s) applied, ${S.msResult.fail} rejected.</b>${S.msResult.msgs.length?`<ul style="margin:6px 0 0 18px">${S.msResult.msgs.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>`:''}
   <div class="row" style="margin-bottom:12px"><button class="btn pri" data-act="cuDownload">Download overdue (CSV)</button><span class="seg" role="group" aria-label="List view"><button type="button" class="${driverMode()?'':'on'}" data-act="cuView" data-v="table" aria-pressed="${!driverMode()}">Table</button><button type="button" class="${driverMode()?'on':''}" data-act="cuView" data-v="driver" aria-pressed="${driverMode()}">Driver view</button></span><button class="btn" data-act="cuBulkOpen">Upload updates</button>
    <span class="row" style="margin-left:auto"><input id="cu_q" class="in" placeholder="Search HBL, MBL, invoice or container" value="${esc(U.q||'')}" style="width:270px" aria-label="Search your shipments"></span></div>
-  ${U.filter&&U.filter!=='all'?ktBar({active:'Active shipments',overdue:'Shipments with an overdue update',soon:'Delivery due in the next 3 days',delivered:'Delivered shipments'}[U.filter]||'Shipments',rows.length,'cu','cuTile'):(`<p class="hint" style="margin:-6px 0 10px">Showing all ${rows.length} shipments. Click a tile to filter.</p>`)}
+  ${U.filter&&U.filter!=='all'?ktBar({active:'Active shipments',overdue:'Shipments with an overdue update',odPickup:'Overdue pickup',odETD:'Overdue departure',odETA:'Overdue arrival',odDelivery:'Overdue delivery',soon:'Delivery due in the next 3 days',delivered:'Delivered shipments'}[U.filter]||'Shipments',rows.length,'cu','cuTile'):(`<p class="hint" style="margin:-6px 0 10px">Showing all ${rows.length} shipments. Click a tile to filter.</p>`)}
   <div id="cuTable" ${driverMode()?'':'class="card" style="padding:0"'}>${cuBody(rows)}</div>
   <p class="hint">${hidden&&!isCar?hidden+' shipment(s) list '+esc(me)+' as the carrier but are not nominated yet, so they stay hidden. ':''}Shipments appear here once Your Company nominates your company. Dates cannot be in the future, and a recorded date can only be corrected by Your Company logistics.</p>`;
 }
@@ -8343,7 +8347,7 @@ function caInvalidDo(ref){
 function caDecorateViews(){
   try{const v=document.getElementById('view');if(!v)return;
     if(S.view==='carrierupdates'&&S.role==='Carrier Partner'&&can('carrieradd')&&caCfg().on&&!document.getElementById('caBtn')){
-      const b=v.querySelector('[data-act=cuDownload]');if(b)b.insertAdjacentHTML('afterend','<button class="btn" id="caBtn" data-act="caOpen">Add a Shipment Not Listed</button>');
+      const k=v.querySelector('.kpis');if(k)k.insertAdjacentHTML('beforebegin','<div class="card cacall" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px"><div><b>Cannot find your shipment?</b><div class="mu sm">Add it yourself with a few details and the shipment invoice. Logistics will check it and you can start tracking updates straight away.</div></div><button class="btn pri" id="caBtn" data-act="caOpen">Add a Shipment Not Listed</button></div>');
     }
     if(S.view==='admin'&&S.ui.admin==='settings'&&S.ui.setTab==='finance'&&!document.getElementById('caCard')){
       const c=caCfg(),can_=can('settingsedit');
@@ -8381,6 +8385,49 @@ document.addEventListener('click',e=>{
     caCreate(v,groups).then(r=>{closeModal();render();toast(r.ref+' added. Logistics was notified.'+(r.up.bad.length?' '+r.up.bad[0]:''));cuModal(r.ref)}).finally(()=>{window._caBusy=0});
   }
 },true);
+
+/* ---- slot booking pop-up and waiting list (25 Dec 2026) ---- */
+function slBookBody(){
+  let b=slotBookPanel();const re=/<div class="card[ "]/g;let m,n=0,at=-1;
+  while((m=re.exec(b))){n++;if(n===2){at=m.index;break}}
+  return at<0?'<div class="card empty">This shipment cannot be booked now.</div>':b.slice(at);
+}
+function slBookOpen(ref){
+  const U=S.ui.sl;U.ship=ref;U.bk=ref;U.week='';U.first=null;U.second=null;U.pick='first';U.day=null;
+  slBookDraw(true);
+}
+function slBookDraw(first){
+  const U=S.ui.sl,sh=U.bk&&getShip(U.bk);if(!sh){return}
+  const head=`<div class="mh" id="slBookBox"><div><h2>Book a slot: ${esc(sh.ref)}</h2><div class="mu">${esc(whCodeOf(sh))} · ${esc(sh.route)} · ${esc(sh.carrier)}</div></div><button class="x" data-act="close" aria-label="Close">&times;</button></div>`;
+  if(first){openModal(head+slBookBody());const bx=document.querySelector('#modal .mbox');if(bx)bx.style.maxWidth='1000px'}
+  else{const bx=document.querySelector('#modal .mbox');if(!bx)return;const st=bx.scrollTop;bx.innerHTML=head+slBookBody();bx.scrollTop=st}
+}
+{const r0=render;render=function(){
+  const r=r0.apply(this,arguments),U=S.ui&&S.ui.sl;
+  try{if(U&&U.bk){
+    const open=document.getElementById('slBookBox');
+    if(!open||U.ship!==U.bk){if(open)closeModal();U.bk=null}else slBookDraw(false);
+  }}catch(e){}
+  return r}}
+{const c0=closeModal;closeModal=function(){try{if(S.ui.sl)S.ui.sl.bk=null}catch(e){}return c0.apply(this,arguments)}}
+document.addEventListener('click',e=>{
+  const b=e.target&&e.target.closest&&e.target.closest('[data-act=slBookFor]');if(!b)return;
+  e.stopImmediatePropagation();e.preventDefault();slBookOpen(b.dataset.ref);
+},true);
+{const v0=viewSlotReq;viewSlotReq=function(){
+  const U=S.ui.sl;if(U.tab==='book'){U.tab='wait'}
+  let h=v0.apply(this,arguments);
+  h=h.replace(/<button[^>]*data-act="slTab"[^>]*data-t="book"[^>]*>[^<]*<\/button>/,'');
+  if(U.tab!=='wait')return h;
+  const i=h.indexOf('<div class="card"><label class="f" style="max-width:560px">Search shipments');if(i<0)return h;
+  const L=slotBookable().filter(slQ).slice().sort((a,b)=>(a.dueL||'9999').localeCompare(b.dueL||'9999'));
+  const row=s=>{
+    const d=s.dueL?diffDays(s.dueL,S.today):null,late=d!=null&&d<0;
+    const when=d==null?'<span class="mu">No date yet</span>':late?`<span class="late-t"><b>Overdue by ${-d} day${-d===1?'':'s'}</b></span>`:d<=14?`<span class="warn-t">Due in ${d} day${d===1?'':'s'}</span>`:`<span class="mu">Due in ${d} days</span>`;
+    return `<tr class="${late?'rowlate':''}"><td data-label="Shipment"><b>${s.ref}</b><br><small class="mu">${esc(s.route)}</small></td><td data-label="References">${refsCell(s)}</td><td data-label="Delivery to"><b>${esc(whCodeOf(s))}</b><br><small>${s.dueL?esc(dayLab(s.dueL)):'-'}</small><br>${when}</td><td data-label="Goods">${typeBadge(s.stype)}${dgTag(s.nature)}<br><small class="mu">${s.packages||'-'} pkgs, ${s.weight?kg(s.weight):'-'}</small></td><td class="r"><button class="btn pri" data-act="slBookFor" data-ref="${s.ref}">Book a slot</button></td></tr>`};
+  const bar=`<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><label class="f" style="flex:1;min-width:240px;max-width:560px">Search shipments<input id="sl_q" class="in" value="${esc(U.q||'')}" placeholder="HBL, container, warehouse, shipment, invoice or project" autocomplete="off"></label><b>${L.length} shipment${L.length===1?'':'s'} waiting for a slot</b></div></div>`;
+  const tbl=`<div class="card" style="padding:0"><div class="tbw"><table class="tb cards" data-sort="off"><tr><th>Shipment</th><th>References</th><th>Delivery to</th><th>Goods</th><th></th></tr>${L.map(row).join('')||'<tr><td colspan="5" class="empty">Every shipment already has a slot.</td></tr>'}</table></div></div><p class="hint">Most overdue first. A red mark means the expected delivery date has passed. Only shipments with a warehouse in the warehouse list can be booked.</p>`;
+  return h.slice(0,i)+bar+tbl}}
 const pickupCol=()=>colx('Pickup vs plan',sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '-';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?'<span class="ok-t">'+(d===0?'On time':(-d)+' day(s) early')+'</span>':'<span class="late-t">'+d+' day(s) late</span>'},sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?(d===0?'On time':(-d)+' early'):d+' late'});
 const pickupDatesCol=()=>colx('Pickup planned / actual',sh=>fmtS(sh.f.PickupPlanned)+' / '+fmtS(sh.f.PickupActual),sh=>(sh.f.PickupPlanned||'')+' / '+(sh.f.PickupActual||''));
 document.addEventListener('click',e=>{
