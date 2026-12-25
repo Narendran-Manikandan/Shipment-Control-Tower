@@ -1,5 +1,13 @@
 # Change log
 
+## 25 Dec 2026 (layout, chips and redirects)
+
+- **Freight Invoice form:** an "Already submitted for this shipment (N)" table at the top, for first and additional invoices (Reference, Invoice number, Date, Type, Value, Status, Submitted, and a Total submitted line). It shows only the same carrier's invoices, never other carriers'. A red warning appears while typing an invoice number that was already submitted. The check on Submit stays. The list is hidden when nothing has been submitted yet and becomes cards on phones.
+- **Track and Trace cards are compact** (about half the height): title row with commodity, status and date, the timeline beside the facts, a one-line cancelled notice (full text on hover), and the buttons in the card. A small "Matched: PO number" tag replaces the matched-on line.
+- **Short chips everywhere:** ENP, EMD, IB, OB and TO beside shipment IDs; hover shows the full name. The Entity and Movement switches, drop-downs, exports, emails and reports keep the full words.
+- **SCM Search:** new search-form and results-grid layout. An Advanced Search panel (labelled fields, Search, Reset, Save..., Add Fields), a Saved search list, Actions and View menus, quick filters (Status, Delivery, Mode), a sticky header, paging with 25, 50 or 100 rows. A **Columns** button lets each user tick columns on or off, drag or arrow them into order, and reset to default (18 columns to choose from; 11 shown by default). Column choices and saved searches are kept per user. Exports follow the chosen columns. The search logic and data are unchanged.
+- **Redirect requests are easy to find:** a "Request a Redirect" button on the Redirects page (opens a shipment picker, then the request form), a Request redirect button in the header of the shipment window and on each Track and Trace card. For cancelled or delivered shipments the button is greyed out with the reason.
+
 ## 25 Dec 2026 (slots and overdue tiles)
 
 - **Four new tiles** on Carrier Updates and Milestone Management: Overdue Pickup, Overdue Departure, Overdue Arrival and Overdue Delivery. Each filters the main table. A shipment overdue on two milestones counts in both. The existing tile is now "Overdue Updates (all)".

@@ -32,6 +32,14 @@
 - Invoice types are managed in Administration, Finance and payment.
 - With shared storage configured the app hides the demo bar and master-file dock automatically (no code change needed for go-live).
 
+## 3c. Recent features IT should know about
+
+- **Carrier-added shipments** (Carrier Updates): carriers can add a shipment that is not listed; it carries a temporary `NEW-` ID and "Pending verification" until logistics completes Entity, Movement Type, Shipment Type and item details. Switch and To/CC list: Administration, Finance and payment, Carrier-added Shipments.
+- **Container types, TEU and pallets** on the Control Tower; **overdue tiles** on Carrier Updates and Milestones; the **slot booking pop-up** replaces the Book a Slot tab.
+- **Redirects:** the "Redirects: request a redirect" access item decides who sees the request buttons (default on for External Logistics Partner, Partner Executive and Warehouse Team).
+- **SCM Search** column choices and saved searches are stored per user in the app settings (so they follow the user in shared storage).
+- **Short chips** ENP, EMD, IB, OB, TO are display only; stored values and exports use the full words.
+
 ## 3a. Guidance and personal settings
 - Tips, field hints, remembered carrier/warehouse/shipper and spacing choice are stored in each user's own browser (`localStorage`). They are not shared between devices and hold no shipment data.
 
