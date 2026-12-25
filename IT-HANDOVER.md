@@ -38,6 +38,7 @@
 - **Container types, TEU and pallets** on the Control Tower; **overdue tiles** on Carrier Updates and Milestones; the **slot booking pop-up** replaces the Book a Slot tab.
 - **Redirects:** the "Redirects: request a redirect" access item decides who sees the request buttons (default on for External Logistics Partner, Partner Executive and Warehouse Team).
 - **SCM Search** column choices and saved searches are stored per user in the app settings (so they follow the user in shared storage).
+- **Slot capacity** is optional per warehouse (fields `slotCap`, `slotMax`, `slotP20`, `slotP40`, `slotAuto` on the warehouse record). Each slot request carries `pallets`. A warehouse with no capacity set keeps one delivery per slot.
 - **Short chips** ENP, EMD, IB, OB, TO are display only; stored values and exports use the full words.
 
 ## 3a. Guidance and personal settings

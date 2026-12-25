@@ -1,5 +1,15 @@
 # Change log
 
+## 25 Dec 2026 (slot capacity and tidy-ups)
+
+- **Delivery slots can be filled by pallets, so one pallet no longer blocks a whole slot.** Set per warehouse in Delivery Management, Slot Settings: **pallets per slot**, **maximum loads per slot**, what a **20ft and a 40ft container count as** (10 and 20 pallets by default) and an optional **automatic approval when the load fits**. Leave pallets per slot empty to keep one delivery per slot, exactly as before.
+- **Carrier booking pop-up:** a "Pallets in this load" box (filled from the shipment's Pallets field or its container type, editable) and slots that show the room left ("Room for 13") with a bar. Loads bigger than the room left cannot take that slot. A load bigger than a whole slot needs an empty slot.
+- **Warehouse team:** the Schedule shows pallets used against capacity for each slot and every load in it. The request window lists other slots that day that already have loads and enough room, with "Move into 11:00", which sends the carrier a proposal. Approve, propose and reject work as before.
+- The request, its email and the export carry the pallet count. Requests booked before capacity was set count as a full slot.
+- **SCM Search** has no outer boxes now and the column headings are plain bold text, in a flat layout like the reference. Long names wrap so the 11 default columns fit.
+- **Submitted invoices panel** (Freight Invoice form) is softly highlighted: grey panel, thin accent bar, green tick, count badge, a darker Total submitted row, and a divider "New invoice to submit" before the fields.
+- **Request a Redirect picker** has an Invoice number column and finds shipments by invoice number.
+
 ## 25 Dec 2026 (layout, chips and redirects)
 
 - **Freight Invoice form:** an "Already submitted for this shipment (N)" table at the top, for first and additional invoices (Reference, Invoice number, Date, Type, Value, Status, Submitted, and a Total submitted line). It shows only the same carrier's invoices, never other carriers'. A red warning appears while typing an invoice number that was already submitted. The check on Submit stays. The list is hidden when nothing has been submitted yet and becomes cards on phones.

@@ -20,6 +20,17 @@
 .scmfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px}
 .scmcl{list-style:none;margin:0 0 4px;padding:0;max-height:55vh;overflow:auto}.scmcl li{display:flex;justify-content:space-between;align-items:center;padding:4px 6px;border-bottom:1px solid var(--line);cursor:grab}.scmcl li[draggable=false]{cursor:default}.scmcl li span{display:flex;gap:4px}
 @media(max-width:760px){.scmgrid{grid-template-columns:1fr}.scmrow{grid-template-columns:1fr;gap:2px}.scmrow>label{text-align:left}.scmtb,.scmqf{flex-wrap:wrap;gap:10px}}
+.scmp,.scmr{background:none;box-shadow:none;border-radius:0;margin-bottom:14px}.scmph{padding:8px 2px;border-bottom:1px solid var(--line2)}.scmgrid{padding:12px 2px 6px}.scmbar{padding:6px 2px 12px}.scmtb{padding:6px 2px}.scmqf{padding:6px 2px 9px;border-bottom:1px solid var(--line2)}.scmfoot{padding:8px 2px;border-top:1px solid var(--line2)}
+.scmt{width:100%}.scmt th{background:var(--bg,#f3f4f6);border-bottom:2px solid var(--line2)}.scmt td{white-space:normal;vertical-align:top}.scmt td:first-child,.scmt th{white-space:nowrap}.scmt td:nth-child(2),.scmt td:nth-child(3){min-width:150px;max-width:260px}
+.scmph .linkbtn,.scmsort{border:0!important;background:none!important;box-shadow:none!important;padding:2px 0!important;font-weight:700;color:inherit}.scmsort:hover{text-decoration:underline}
+.fisub{background:#f7f8fa;border:1px solid #e3e6ea;border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px 8px;margin:10px 0 6px}.fisub-h{display:flex;align-items:center;gap:8px;margin-bottom:4px}.fick{width:18px;height:18px;border-radius:50%;background:#e8f3ec;color:#1d6b3f;display:inline-grid;place-items:center;font-size:11px;font-weight:700}.ficnt{background:#eceff3;border-radius:99px;padding:0 8px;font-size:11.5px;font-weight:700;color:#374151}
+.fitb th{text-transform:uppercase;letter-spacing:.04em;font-size:10.5px;color:var(--muted)}.fitot td{background:#eef0f3}.finew{display:flex;align-items:center;gap:10px;margin:16px 0 8px;font-weight:700;font-size:13.5px}.finew:after{content:"";flex:1;height:1px;background:var(--line2)}
+:root[data-theme="dark"] .fisub{background:#1e2229;border-color:#2c323b;border-left-color:var(--accent)}:root[data-theme="dark"] .fitot td{background:#262c35}:root[data-theme="dark"] .ficnt{background:#2c323b;color:#d1d5db}:root[data-theme="dark"] .fick{background:#16301F;color:#8FD3A9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fisub{background:#1e2229;border-color:#2c323b;border-left-color:var(--accent)}:root:not([data-theme="light"]) .fitot td{background:#262c35}:root:not([data-theme="light"]) .ficnt{background:#2c323b;color:#d1d5db}:root:not([data-theme="light"]) .fick{background:#16301F;color:#8FD3A9}}
+.capbar{display:block;height:6px;background:#eceff3;border-radius:4px;overflow:hidden;margin-top:3px;text-align:left}.capbar i{display:block;height:100%;float:left;background:#6b7785}.capbar i.me{background:var(--accent)}.slot.capc{padding:4px;text-align:left}.slot.capc .slot{margin-top:3px}.slot.capc small{display:block}
+.slcap{margin:6px 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}.capset{margin:10px 0 4px;padding-top:8px;border-top:1px solid var(--line)}
+:root[data-theme="dark"] .capbar{background:#2c323b}
+.scmt th,.scmt td{padding:5px 6px}.scmt th{white-space:normal;vertical-align:bottom}.scmt td{white-space:normal}.scmt td:first-child{white-space:nowrap}.scmt td:nth-child(2),.scmt td:nth-child(3){min-width:115px;max-width:210px}.scmsort{text-align:left}
 </style>
 <title>Global Shipment Control Tower</title>
 <meta name="robots" content="noindex,nofollow">
@@ -1403,12 +1414,17 @@ const slotHeld=r=>SLOT_HOLD.includes(slotEff(r));
 const slotAt=r=>r.status==='Alternative proposed'&&r.proposal?{date:r.proposal.date,slot:r.proposal.slot}:{date:r.date,slot:r.slot};
 function slotHolder(code,date,n){return S.slots.find(r=>whKey(r.code)===whKey(code)&&slotHeld(r)&&(a=>a.date===date&&a.slot===n)(slotAt(r)))}
 function slotBlockAt(code,date,n){return S.slotBlocks.find(b=>whKey(b.code)===whKey(code)&&b.date===date&&b.slots.includes(n))}
-function slotCell(w,date,n){
+function slotCell(w,date,n,need){
   if(!slotDaysOf(w).includes(isoDow(date)))return {k:'closed',why:'not a working day'};
-  const r=slotHolder(w.code,date,n);if(r)return {k:'held',r,why:'already booked'};
-  const b=slotBlockAt(w.code,date,n);if(b)return {k:'blocked',b,why:b.reason};
-  const L=whLocal(w);if(date<L.date||(date===L.date&&slotFrom(w,n)<=toMin(L.time)))return {k:'past',why:'in the past'};
-  return {k:'free'};
+  const on=slotCapOn(w),hs=slotHolders(w.code,date,n);
+  if(hs.length&&!on)return {k:'held',r:hs[0],why:'already booked'};
+  let cap=null;
+  if(on){const used=hs.reduce((a,x)=>a+slotLoadR(x),0),C=slotCapOf(w),M=slotMaxOf(w),room=Math.max(0,C-used);cap={cap:C,max:M,used,loads:hs.length,room};
+    if(hs.length&&(room<=0||hs.length>=M))return Object.assign({k:'held',r:hs[0],why:hs.length>=M?'maximum loads reached':'full'},cap);
+    const nd=Math.min(Number(need)||0,C);if(hs.length&&nd>room)return Object.assign({k:'held',r:hs[0],why:'room for '+room+' pallet'+(room===1?'':'s')+' only'},cap)}
+  const b=slotBlockAt(w.code,date,n);if(b)return Object.assign({k:'blocked',b,why:b.reason},cap||{});
+  const L=whLocal(w);if(date<L.date||(date===L.date&&slotFrom(w,n)<=toMin(L.time)))return Object.assign({k:'past',why:'in the past'},cap||{});
+  return Object.assign({k:'free'},cap||{});
 }
 const slotCanManage=code=>can('slotmgmt')&&(!isWT()||myWhCodes().some(c=>whKey(c)===whKey(code)));
 function slotVisible(r){
@@ -1434,7 +1450,7 @@ function slotInfoHTML(sh){
   return `<span class="pill ${SLOT_PILL[slotEff(r)]||'chip'}">${esc(slotEff(r))}</span> ${esc(slotWhen(w,at.date,at.slot))}`+(r.flag&&slotHeld(r)?`<br><small class="late-t">${esc(r.flag)}</small>`:'');
 }
 function slotShort(sh){const r=S.slots.find(x=>x.ref===sh.ref&&slotHeld(x));if(!r)return '';const w=whFind(r.code)||{},at=slotAt(r);return slotEff(r)+' '+slotWhen(w,at.date,at.slot)}
-const slotRow=r=>{const w=whFind(r.code)||{};return {RequestID:r.id,ShipmentRef:r.ref,Warehouse:r.code,SlotDate:r.date,SlotNo:r.slot,SlotTime:slotLabel(w,r.slot),Status:r.status,Flag:r.flag,RequestedBy:r.by,RequestedByRole:r.byRole,RequestedOn:r.on,Vehicle:r.vehicle,Driver:r.driver,Phone:r.phone,Note:r.note,SecondChoiceDate:r.alt?r.alt.date:'',SecondChoiceSlot:r.alt?r.alt.slot:'',ProposedDate:r.proposal?r.proposal.date:'',ProposedSlot:r.proposal?r.proposal.slot:'',ProposalReason:r.proposal?r.proposal.reason:'',DecidedBy:r.decision?r.decision.by:'',DecidedOn:r.decision?r.decision.on:'',DecisionReason:r.decision?r.decision.reason:''}};
+const slotRow=r=>{const w=whFind(r.code)||{};return {RequestID:r.id,ShipmentRef:r.ref,Warehouse:r.code,SlotDate:r.date,SlotNo:r.slot,SlotTime:slotLabel(w,r.slot),Status:r.status,Flag:r.flag,RequestedBy:r.by,RequestedByRole:r.byRole,RequestedOn:r.on,Vehicle:r.vehicle,Driver:r.driver,Phone:r.phone,Note:r.note,SecondChoiceDate:r.alt?r.alt.date:'',SecondChoiceSlot:r.alt?r.alt.slot:'',ProposedDate:r.proposal?r.proposal.date:'',ProposedSlot:r.proposal?r.proposal.slot:'',ProposalReason:r.proposal?r.proposal.reason:'',DecidedBy:r.decision?r.decision.by:'',DecidedOn:r.decision?r.decision.on:'',DecisionReason:r.decision?r.decision.reason:'',Pallets:r.pallets||''}};
 const slotNewId=()=>'DS-'+String(Math.max(0,...S.slots.map(r=>Number(r.id.slice(3))||0))+1).padStart(4,'0');
 const slotBlockId=()=>'BL-'+String(Math.max(0,...S.slotBlocks.map(b=>Number(b.id.slice(3))||0))+1).padStart(4,'0');
 const slotLog=(r,text)=>{r.history.push({on:S.today,by:S.email,text})};
@@ -1442,7 +1458,7 @@ const slotMail=(to,subject,body,type)=>{uniq([].concat(to||[]).filter(Boolean)).
 const slotErr=msg=>({ok:false,msg});
 function slotText(r){
   const w=whFind(r.code)||{},sh=getShip(r.ref);
-  return 'Shipment: '+r.ref+(sh?' ('+sh.route+')':'')+'\nCarrier: '+(sh?sh.carrier:'-')+'\nWarehouse: '+r.code+'\nSlot: '+slotWhen(w,r.date,r.slot)+' (local time, '+(w.tz||'')+')\nPackages: '+((sh&&sh.packages)||'-')+'   Weight: '+(sh&&sh.weight?kg(sh.weight):'-')+'   Containers: '+(sh?(sh.containers.filter(Boolean).join(', ')||'-'):'-')+(sh&&sh.nature==='DG'?'\n** DANGEROUS GOODS **':'')+'\nPO: '+(sh?(sh.pos.join(', ')||'-'):'-')+(r.vehicle||r.driver?'\nVehicle: '+(r.vehicle||'-')+(r.driver?'   Driver: '+r.driver+(r.phone?' '+r.phone:''):''):'')+(r.note?'\nNote: '+r.note:'')+'\nThis email contains no costs.';
+  return 'Shipment: '+r.ref+(sh?' ('+sh.route+')':'')+'\nCarrier: '+(sh?sh.carrier:'-')+'\nWarehouse: '+r.code+'\nSlot: '+slotWhen(w,r.date,r.slot)+' (local time, '+(w.tz||'')+')'+(r.pallets?'\nPallets in this load: '+r.pallets:'')+'\nPackages: '+((sh&&sh.packages)||'-')+'   Weight: '+(sh&&sh.weight?kg(sh.weight):'-')+'   Containers: '+(sh?(sh.containers.filter(Boolean).join(', ')||'-'):'-')+(sh&&sh.nature==='DG'?'\n** DANGEROUS GOODS **':'')+'\nPO: '+(sh?(sh.pos.join(', ')||'-'):'-')+(r.vehicle||r.driver?'\nVehicle: '+(r.vehicle||'-')+(r.driver?'   Driver: '+r.driver+(r.phone?' '+r.phone:''):''):'')+(r.note?'\nNote: '+r.note:'')+'\nThis email contains no costs.';
 }
 function slotReflag(){S.slots.forEach(r=>{if(!slotHeld(r)){r.flag='';return}const a=slotAt(r),b=slotBlockAt(r.code,a.date,a.slot);r.flag=b?'Slot blocked: '+b.reason:''})}
 function slotBook(ref,first,second,info){
@@ -1451,16 +1467,17 @@ function slotBook(ref,first,second,info){
   if(!slotEligible(sh))return slotErr(ref+' cannot be booked: it is delivered, its warehouse is not set up, or it is not assigned to you');
   if(slotActive(ref))return slotErr(ref+' already has a slot request in progress. Cancel it first to book another');
   const w=whFind(whCodeOf(sh));
+  const capOn=slotCapOn(w);let pal=0;if(capOn){pal=Math.round(Number((info||{}).pallets));if(!(pal>=1)||pal>999)return slotErr('Enter the number of pallets in this load (1 to 999)')}
   if(!first||!isoOK(first.date)||!(first.slot>=1&&first.slot<=SLOTS_N))return slotErr('Choose a first-choice slot');
-  const c=slotCell(w,first.date,first.slot);if(c.k!=='free')return slotErr('The first-choice slot is not available ('+c.why+')');
+  const c=slotCell(w,first.date,first.slot,pal);if(c.k!=='free')return slotErr('The first-choice slot is not available ('+c.why+')');
   let alt=null;
   if(second&&second.date){
     if(second.date===first.date&&second.slot===first.slot)return slotErr('The second choice must be a different slot');
-    const c2=slotCell(w,second.date,second.slot);if(c2.k!=='free')return slotErr('The second-choice slot is not available ('+c2.why+')');
+    const c2=slotCell(w,second.date,second.slot,pal);if(c2.k!=='free')return slotErr('The second-choice slot is not available ('+c2.why+')');
     alt={date:second.date,slot:second.slot};
   }
   info=info||{};
-  const r={id:slotNewId(),ref,code:w.code,date:first.date,slot:first.slot,alt,status:'Requested',by:S.email,byRole:S.role==='Carrier Partner'?'Carrier, '+S.carrier:'Logistics',on:S.today,vehicle:info.vehicle||'',driver:info.driver||'',phone:info.phone||'',note:info.note||'',proposal:null,decision:null,flag:'',history:[]};
+  const r={id:slotNewId(),ref,code:w.code,date:first.date,slot:first.slot,alt,status:'Requested',by:S.email,byRole:S.role==='Carrier Partner'?'Carrier, '+S.carrier:'Logistics',on:S.today,vehicle:info.vehicle||'',driver:info.driver||'',phone:info.phone||'',note:info.note||'',pallets:capOn?pal:0,proposal:null,decision:null,flag:'',history:[]};
   slotLog(r,'Requested '+slotWhen(w,r.date,r.slot)+(alt?', second choice '+slotWhen(w,alt.date,alt.slot):''));
   S.slots.push(r);
   slotMail(w.emails,'Delivery slot requested: '+ref+', '+slotWhen(w,r.date,r.slot),'Hello '+(w.contact||'warehouse team')+',\n\nA delivery slot has been requested at '+w.code+' by '+r.byRole+'.\n\n'+slotText(r)+(alt?'\nSecond choice: '+slotWhen(w,alt.date,alt.slot):'')+'\n\nPlease approve it, propose a new slot or reject it in Delivery Management.','Slot request');
@@ -1483,7 +1500,7 @@ function slotPropose(id,date,slot,reason){
   if(!['Requested','Approved'].includes(slotEff(r)))return slotErr('A new slot can be proposed for a requested or approved slot');
   if(!String(reason||'').trim())return slotErr('Give a reason for the new schedule');
   const w=whFind(r.code);if(!isoOK(date)||!(slot>=1&&slot<=SLOTS_N))return slotErr('Choose the proposed slot');
-  const c=slotCell(w,date,slot);if(c.k!=='free')return slotErr('The proposed slot is not available ('+c.why+')');
+  const c=slotCell(w,date,slot,slotLoadR(r));if(c.k!=='free')return slotErr('The proposed slot is not available ('+c.why+')');
   r.proposal={date,slot,reason:String(reason).trim(),by:S.email,on:S.today,from:{date:r.date,slot:r.slot,status:r.status}};r.status='Alternative proposed';
   slotReflag();slotLog(r,'Proposed '+slotWhen(w,date,slot)+': '+r.proposal.reason);
   slotMail(r.by,'New delivery slot proposed: '+r.ref+', '+slotWhen(w,date,slot),'The warehouse could not accept your requested slot and proposes a new one.\n\nRequested: '+slotWhen(w,r.date,r.slot)+'\nProposed: '+slotWhen(w,date,slot)+'\nReason: '+r.proposal.reason+'\n\n'+slotText(r)+'\n\nAccept or decline the new slot in Delivery Slot Requests.','Slot proposal');
@@ -1531,7 +1548,7 @@ function slotBlockAdd(code,from,to,slots,reason,note){
     if(dt<L)continue;
     const have=S.slotBlocks.filter(b=>whKey(b.code)===whKey(w.code)&&b.date===dt).flatMap(b=>b.slots),fresh=sl.filter(n=>!have.includes(n));if(!fresh.length)continue;
     S.slotBlocks.push({id:slotBlockId(),code:w.code,date:dt,slots:fresh,reason,note:String(note||'').trim(),by:S.email,on:S.today});created++;
-    fresh.forEach(n=>{const r=slotHolder(w.code,dt,n);if(r&&!hit.includes(r))hit.push(r)});
+    fresh.forEach(n=>{slotHolders(w.code,dt,n).forEach(r=>{if(!hit.includes(r))hit.push(r)})});
   }
   if(!created)return slotErr('Those slots are already blocked');
   slotReflag();
@@ -1561,7 +1578,8 @@ function slotGridHTML(w,wk,o){
   o=o||{};const days=[0,1,2,3,4,5,6].map(i=>addDays(wk,i)),mgmt=o.mode==='manage',sel=o.sel||[];
   const has=(date,n,tag)=>sel.some(x=>x.date===date&&x.slot===n&&(!tag||x.tag===tag));
   const cell=(date,n)=>{
-    const c=slotCell(w,date,n);
+    const c=slotCell(w,date,n,o.need);
+    if(c.cap&&(c.k==='free'||c.k==='held'))return slotCapCell(w,date,n,c,o,mgmt,has);
     if(c.k==='free'){
       if(mgmt)return `<button class="slot free${has(date,n)?' sel1':''}" data-act="${o.act||'dmSel'}" data-d="${date}" data-n="${n}" aria-pressed="${has(date,n)}">${has(date,n)?'Selected':'Free'}</button>`;
       const tg=has(date,n,'first')?'sel1':has(date,n,'second')?'sel2':'';
@@ -1577,7 +1595,7 @@ function slotGridHTML(w,wk,o){
   };
   return `<div class="tbw"><table class="tb slotgrid" data-sort="off"><tr><th>Slot</th>${days.map(dt=>`<th class="${slotDaysOf(w).includes(isoDow(dt))?'':'mu'}">${esc(dayLab(dt))}${mgmt&&slotDaysOf(w).includes(isoDow(dt))?`<br><button class="btn sm" data-act="dmBlockDay" data-d="${dt}">Block day</button>`:''}</th>`).join('')}</tr>
   ${Array.from({length:SLOTS_N},(_,i)=>i+1).map(n=>`<tr><td><b>${n}</b><br><small class="mu">${slotLabel(w,n)}</small></td>${days.map(dt=>`<td>${cell(dt,n)}</td>`).join('')}</tr>`).join('')}</table></div>
-  <p class="hint">Times are local to ${esc(w.code)} (${esc(w.tz||'')}). ${SLOTS_N} one-hour slots a day, one delivery per slot.</p>`;
+  <p class="hint">Times are local to ${esc(w.code)} (${esc(w.tz||'')}). ${SLOTS_N} one-hour slots a day, ${slotCapOn(w)?'up to '+slotCapOf(w)+' pallets'+(slotMaxOf(w)<99?' and '+slotMaxOf(w)+' loads':'')+' per slot.':'one delivery per slot.'}</p>`;
 }
 const slotWkNav=(act,wk)=>`<div class="row" style="gap:6px;margin:6px 0"><button class="btn sm" data-act="${act}" data-d="-7">&larr; Previous week</button><b>${esc(fmtS(wk))} to ${esc(fmtS(addDays(wk,6)))}</b><button class="btn sm" data-act="${act}" data-d="7">Next week &rarr;</button><button class="btn sm" data-act="${act}" data-d="0">This week</button></div>`;
 function slReqRow(r){
@@ -1590,7 +1608,7 @@ function slReqRow(r){
 function slotDetailHTML(r){
   const w=whFind(r.code)||{},sh=getShip(r.ref),at=slotAt(r);
   return `<dl class="kv"><div><small>Shipment</small><dd><b>${esc(r.ref)}</b><br><small class="mu">${esc(sh?sh.route:'')}, ${esc(sh?sh.carrier:'')}</small></dd></div><div><small>Warehouse</small><dd>${esc(r.code)}<br><small class="mu">${esc(w.name||'')}</small></dd></div><div><small>Slot (local time)</small><dd>${esc(slotWhen(w,at.date,at.slot))}</dd></div><div><small>Status</small><dd>${slotPill(r)}</dd></div>
-   <div><small>Requested by</small><dd>${esc(r.byRole)}<br><small class="mu">${esc(r.by)}, ${fmt(r.on)}</small></dd></div><div><small>Vehicle and driver</small><dd>${esc([r.vehicle,r.driver,r.phone].filter(Boolean).join(', ')||'-')}</dd></div>
+   <div><small>Requested by</small><dd>${esc(r.byRole)}<br><small class="mu">${esc(r.by)}, ${fmt(r.on)}</small></dd></div>${r.pallets?`<div><small>Pallets in this load</small><dd>${r.pallets}</dd></div>`:''}<div><small>Vehicle and driver</small><dd>${esc([r.vehicle,r.driver,r.phone].filter(Boolean).join(', ')||'-')}</dd></div>
    <div><small>Goods</small><dd>${sh?esc((sh.packages||'-')+' packages, '+(sh.weight?kg(sh.weight):'-')+', '+(sh.containers.filter(Boolean).join(', ')||'no container')):'-'} ${sh&&sh.nature==='DG'?'<span class="dg" style="margin-left:4px">DG</span>':''}</dd></div><div><small>PO numbers</small><dd>${esc(sh?sh.pos.join(', ')||'-':'-')}</dd></div>
    ${r.alt?`<div><small>Second choice</small><dd>${esc(slotWhen(w,r.alt.date,r.alt.slot))}</dd></div>`:''}${r.note?`<div><small>Note</small><dd>${esc(r.note)}</dd></div>`:''}</dl>
    ${r.proposal&&slotEff(r)==='Alternative proposed'?`<div class="note">Proposed: <b>${esc(slotWhen(w,r.proposal.date,r.proposal.slot))}</b>. ${esc(r.proposal.reason)}</div>`:''}
@@ -1614,7 +1632,7 @@ function slotBookPanel(){
    <dl class="kv" style="margin-top:8px"><div><small>Route</small><dd>${esc(sh.route)}, ${esc(sh.carrier)}</dd></div><div><small>Expected delivery</small><dd>${sh.dueL?esc(dayFull(sh.dueL)):'No date yet'}</dd></div><div><small>Packages, weight</small><dd>${esc((sh.packages||'-')+', '+(sh.weight?kg(sh.weight):'-'))}</dd></div><div><small>Containers</small><dd>${esc(sh.containers.filter(Boolean).join(', ')||'-')}</dd></div><div><small>PO numbers</small><dd>${esc(sh.pos.join(', ')||'-')}</dd></div><div><small>Receiving hours</small><dd>${esc(w.hours||'-')}</dd></div></dl>
    ${sh.nature==='DG'?'<div class="note">Dangerous goods. The warehouse team is told when you book.</div>':''}</div>
   <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Pick a slot</h3><span class="row"><button class="btn sm ${U.pick==='first'?'pri':''}" data-act="slMode" data-m="first" aria-pressed="${U.pick==='first'}">Choosing: first choice</button><button class="btn sm ${U.pick==='second'?'pri':''}" data-act="slMode" data-m="second" aria-pressed="${U.pick==='second'}">Choosing: second choice (optional)</button></span></div>
-   ${slotWkNav('slWeek',wk)}${slotGridHTML(w,wk,{mode:'pick',sel,act:'slPick',showRef:S.role!=='Carrier Partner',showWhy:S.role!=='Carrier Partner',myRef:sh.ref})}
+   ${slCapField(sh,w)}${slotWkNav('slWeek',wk)}${slotGridHTML(w,wk,{mode:'pick',sel,act:'slPick',showRef:S.role!=='Carrier Partner',showWhy:S.role!=='Carrier Partner',myRef:sh.ref,need:slNeed(sh,w)})}
    <div class="row" style="gap:16px;margin-top:6px"><span>First choice: <b>${U.first?esc(slotWhen(w,U.first.date,U.first.slot)):'not chosen'}</b> ${U.first?'<button class="btn sm" data-act="slClear" data-m="first">Clear</button>':''}</span><span>Second choice: <b>${U.second?esc(slotWhen(w,U.second.date,U.second.slot)):'none'}</b> ${U.second?'<button class="btn sm" data-act="slClear" data-m="second">Clear</button>':''}</span></div></div>
   <div class="card"><h3>Delivery details</h3><div class="g4"><label class="f">Vehicle<input id="sl_vehicle" class="in" value="${esc(U.vehicle)}" placeholder="Plate or type"></label><label class="f">Driver<input id="sl_driver" class="in" value="${esc(U.driver)}"></label><label class="f">Driver phone<input id="sl_phone" class="in" value="${esc(U.phone)}"></label><label class="f">Note for the warehouse<input id="sl_note" class="in" value="${esc(U.note)}" placeholder="Optional"></label></div>
    <div class="row sec"><button class="btn pri" data-act="slSubmit" ${U.first?'':'disabled'}>Request this slot</button></div><p class="hint">A request holds the slot until the warehouse team answers. They can approve it, propose another slot, or reject it, and you are emailed.</p></div>`;
@@ -1669,7 +1687,7 @@ function dmSettingsPanel(codes){
   return codes.map(c=>{const w=whFind(c),ok=slotCanManage(c);return `<div class="card"><h3>${esc(c)}</h3><p class="mu" style="margin-bottom:8px">${esc(w.name)}. Times are local (${esc(w.tz)}).</p>
    <div class="row" style="gap:14px;flex-wrap:wrap">${DOWS.map((dn,i)=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-sd="${esc(c)}" data-i="${i}" ${slotDaysOf(w).includes(i)?'checked':''} ${ok?'':'disabled'}> ${WH_DAYS[i]}</label>`).join('')}
    <label class="f">First slot starts at<input type="time" class="in" data-st="${esc(c)}" value="${esc(slotStartOf(w))}" ${ok?'':'disabled'} style="width:auto"></label></div>
-   <p class="hint">${SLOTS_N} one-hour slots: ${Array.from({length:SLOTS_N},(_,i)=>slotLabel(w,i+1)).join(', ')}.</p>${ok?`<div class="row sec"><button class="btn pri" data-act="dmSaveSettings" data-c="${esc(c)}">Save settings</button></div>`:''}</div>`}).join('')||'<div class="card empty">No warehouse.</div>';
+   ${slotCapSettingsHTML(w,c,ok)}<p class="hint">${SLOTS_N} one-hour slots: ${Array.from({length:SLOTS_N},(_,i)=>slotLabel(w,i+1)).join(', ')}.</p>${ok?`<div class="row sec"><button class="btn pri" data-act="dmSaveSettings" data-c="${esc(c)}">Save settings</button></div>`:''}</div>`}).join('')||'<div class="card empty">No warehouse.</div>';
 }
 function viewSlotMgmt(){
   const D=S.ui.dm,codes=dmCodes();
@@ -1688,7 +1706,7 @@ function dmProposeModal(id){
   const r=slotFind(id);if(!r)return;const w=whFind(r.code),D=S.ui.dm,P=D.prop&&D.prop.id===id?D.prop:(D.prop={id,date:'',slot:0,week:weekStart(slotAt(r).date>=whLocal(w).date?slotAt(r).date:whLocal(w).date),reason:'',note:''}),sh=getShip(r.ref);
   openModal(`<div class="mh"><h2>Propose a new slot: ${esc(r.ref)}</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div>
   <p class="mu">Requested: <b>${esc(slotWhen(w,r.date,r.slot))}</b> by ${esc(r.byRole)}${sh?', '+esc(sh.packages||'-')+' packages, '+esc(sh.weight?kg(sh.weight):'-'):''}. Pick a free slot below and give a reason.</p>
-  ${slotWkNav('dmPropWeek',P.week)}${slotGridHTML(w,P.week,{mode:'pick',act:'dmPropPick',sel:P.date?[{date:P.date,slot:P.slot,tag:'first'}]:[],showRef:true,showWhy:true})}
+  ${slotWkNav('dmPropWeek',P.week)}${slotGridHTML(w,P.week,{need:slotLoadR(r),mode:'pick',act:'dmPropPick',sel:P.date?[{date:P.date,slot:P.slot,tag:'first'}]:[],showRef:true,showWhy:true})}
   <p style="margin:8px 0">Proposed slot: <b>${P.date?esc(slotWhen(w,P.date,P.slot)):'not chosen'}</b></p>
   <div class="g2"><label class="f">Reason<select id="dm_reason" class="in"><option value="">Choose a reason</option>${['Dock is busy','Holiday','Audit','Maintenance','Staff not available','Other'].map(x=>`<option ${P.reason===x?'selected':''}>${x}</option>`).join('')}</select></label><label class="f">Details for the requester<input id="dm_note" class="in" value="${esc(P.note)}" placeholder="Optional"></label></div>
   <div class="row sec"><button class="btn pri" data-act="dmPropose" data-id="${id}" ${P.date?'':'disabled'}>Send proposal</button><button class="btn" data-act="close">Cancel</button></div>`);
@@ -3213,7 +3231,7 @@ function monBarHTML(){
 {const s0=addSampleHistory;addSampleHistory=function(){const r=s0.apply(this,arguments);S.lines.forEach(l=>{if(l.Mode)l.Mode=normMode(l.Mode);if(l.ContainerType)l.ContainerType=normCtype(l.ContainerType)});return r}}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='f_ctype'){const b=document.getElementById('setptBox');if(b){b.style.display=isReefer(e.target.value)?'':'none';if(!isReefer(e.target.value)){const i=document.getElementById('f_setpt');if(i)i.value=''}}}});
 /* ========== demo sign-in (email and password), problem log, report a problem ========== */
-const APP_BUILD='site build 2026-12-25 07:20 UTC';
+const APP_BUILD='site build 2026-12-25 08:30 UTC';
 const ErrLog={key:'ect.errors',max:60,
   add(kind,msg,src){try{const a=JSON.parse(localStorage.getItem(this.key)||'[]');a.push({t:new Date().toISOString(),kind,msg:String(msg==null?'':msg).slice(0,300),src:String(src||'').slice(0,160),view:(typeof S!=='undefined'&&S&&S.view)||'',role:(typeof S!=='undefined'&&S&&S.role)||''});while(a.length>this.max)a.shift();localStorage.setItem(this.key,JSON.stringify(a))}catch(e){}},
   list(){try{return JSON.parse(localStorage.getItem(this.key)||'[]')}catch(e){return []}},
@@ -8410,7 +8428,7 @@ function slBookBody(){
   return at<0?'<div class="card empty">This shipment cannot be booked now.</div>':b.slice(at);
 }
 function slBookOpen(ref){
-  const U=S.ui.sl;U.ship=ref;U.bk=ref;U.week='';U.first=null;U.second=null;U.pick='first';U.day=null;
+  const U=S.ui.sl;U.palletsFor='';U.pallets='';U.ship=ref;U.bk=ref;U.week='';U.first=null;U.second=null;U.pick='first';U.day=null;
   slBookDraw(true);
 }
 function slBookDraw(first){
@@ -8451,13 +8469,13 @@ const fiListFor=(ref,carrier)=>fiOf(ref).filter(i=>i.source==='carrier'&&canonCa
 function fiListHTML(ref,carrier){
   const l=fiListFor(ref,carrier);if(!l.length)return '';
   const tot=l.reduce((a,i)=>a+num(i.freight)+num(i.extra),0);
-  return `<div class="fisub" id="fi_sub"><div class="fisub-h"><b>Already submitted for this shipment (${l.length})</b><span class="mu">${esc(carrier)}</span></div><div class="tbw"><table class="tb fitb"><tr><th>Reference</th><th>Invoice number</th><th>Date</th><th>Type</th><th class="r">Value (USD)</th><th>Status</th><th>Submitted</th></tr>${l.map(i=>`<tr><td data-l="Reference">${fiRefTxt(i)}</td><td data-l="Invoice number"><b>${esc(i.invRef)}</b></td><td data-l="Date">${esc(fmtS(i.date))}</td><td data-l="Type">${esc(fiTypeTxt(i))}</td><td class="r" data-l="Value">${usd2(num(i.freight)+num(i.extra))}</td><td data-l="Status"><span class="pill chip">${esc(fiStatus(i))}</span></td><td data-l="Submitted">${esc(fmtS(i.submittedOn))}<span class="mu"> by ${esc((userRole(i.by)||{}).name||i.by||'')}</span></td></tr>`).join('')}<tr class="fitot"><td colspan="4">Total submitted</td><td class="r">${usd2(tot)}</td><td colspan="2"></td></tr></table></div></div>`;
+  return `<div id="fi_wrap"><div class="fisub" id="fi_sub"><div class="fisub-h"><span class="fick" aria-hidden="true">&#10003;</span><b>Already submitted for this shipment</b><span class="ficnt">${l.length}</span><span style="flex:1"></span><span class="mu">${esc(carrier)}</span></div><div class="tbw"><table class="tb fitb"><tr><th>Reference</th><th>Invoice number</th><th>Date</th><th>Type</th><th class="r">Value (USD)</th><th>Status</th><th>Submitted</th></tr>${l.map(i=>`<tr><td data-l="Reference">${fiRefTxt(i)}</td><td data-l="Invoice number"><b>${esc(i.invRef)}</b></td><td data-l="Date">${esc(fmtS(i.date))}</td><td data-l="Type">${esc(fiTypeTxt(i))}</td><td class="r" data-l="Value">${usd2(num(i.freight)+num(i.extra))}</td><td data-l="Status"><span class="pill chip">${esc(fiStatus(i))}</span></td><td data-l="Submitted">${esc(fmtS(i.submittedOn))}<span class="mu"> by ${esc((userRole(i.by)||{}).name||i.by||'')}</span></td></tr>`).join('')}<tr class="fitot"><td colspan="4">Total submitted</td><td class="r">${usd2(tot)}</td><td colspan="2"></td></tr></table></div></div><div class="finew">New invoice to submit</div></div>`;
 }
 {const f0=fiModal;fiModal=function(ref){f0.apply(this,arguments);try{
   const sh=getShip(ref),sel=document.getElementById('iv_carrier'),car=sel?sel.value:sh.carrier,h=fiListHTML(ref,car),m=document.querySelector('#modal .mu');
   if(m&&h)m.insertAdjacentHTML('afterend',h);
 }catch(e){}}}
-function fiRefreshList(ref){const old=document.getElementById('fi_sub');if(old)old.remove();const sel=document.getElementById('iv_carrier'),sh=getShip(ref);if(!sh)return;const h=fiListHTML(ref,sel?sel.value:sh.carrier),m=document.querySelector('#modal .mu');if(m&&h)m.insertAdjacentHTML('afterend',h);fiDupCheck(ref)}
+function fiRefreshList(ref){const old=document.getElementById('fi_wrap');if(old)old.remove();const sel=document.getElementById('iv_carrier'),sh=getShip(ref);if(!sh)return;const h=fiListHTML(ref,sel?sel.value:sh.carrier),m=document.querySelector('#modal .mu');if(m&&h)m.insertAdjacentHTML('afterend',h);fiDupCheck(ref)}
 function fiDupCheck(ref){
   const inp=document.getElementById('iv_no');if(!inp)return;let w=document.getElementById('iv_dup');
   if(!w){w=document.createElement('div');w.id='iv_dup';w.className='fidup';w.setAttribute('role','alert');inp.closest('label').appendChild(w)}
@@ -8495,15 +8513,15 @@ function resultsHTML(){
 {const v0=viewRedirects;viewRedirects=function(){let h=v0.apply(this,arguments);try{if(can('redirectreq')&&!can('redirect')){h=h.replace('<div class="kpis"','<div class="row" style="margin:0 0 12px"><button class="btn pri" data-act="rdPick">Request a Redirect</button><span class="mu sm">Choose one of your shipments that is still on its way.</span></div><div class="kpis"').replace(/<p class="hint">To request a redirect[^<]*<\/p>/,'')}}catch(e){}return h}}
 function rdPickRows(q){
   q=String(q||'').trim().toLowerCase();
-  const all=ships().filter(rdEligible).filter(s=>!q||[s.ref,s.route,s.carrier,s.pos.join(' '),s.containers.join(' '),s.f.HBL_HAWB_Tracking,s.f.MBL_MAWB,whCodeOf(s)].join(' ').toLowerCase().includes(q));
+  const all=ships().filter(rdEligible).filter(s=>!q||[s.ref,s.route,s.carrier,s.pos.join(' '),s.containers.join(' '),s.f.HBL_HAWB_Tracking,s.f.MBL_MAWB,whCodeOf(s),shipInvL(s).join(' ')].join(' ').toLowerCase().includes(q));
   const part=all.slice(0,40);
   if(!all.length)return '<div class="empty">No shipments on their way match. Delivered and cancelled shipments cannot be redirected.</div>';
-  return `<div class="mu sm" style="margin:4px 0">${all.length} shipment${all.length===1?'':'s'} can be redirected${all.length>part.length?' (showing the first '+part.length+', type to narrow)':''}</div><div class="tbw" style="max-height:320px;overflow:auto"><table class="tb" data-sort="off"><tr><th>Shipment</th><th>Route</th><th>PO numbers</th><th>Delivery to</th><th>Due</th><th></th></tr>${part.map(s=>`<tr><td><b>${esc(s.ref)}</b></td><td>${esc(s.route)}</td><td>${esc(s.pos.join(', ')||'-')}</td><td>${esc(whCodeOf(s)||'-')}</td><td>${fmtS(s.due)}</td><td class="r"><button class="btn sm pri" data-act="rdPickSel" data-ref="${esc(s.ref)}">Select</button></td></tr>`).join('')}</table></div>`;
+  return `<div class="mu sm" style="margin:4px 0">${all.length} shipment${all.length===1?'':'s'} can be redirected${all.length>part.length?' (showing the first '+part.length+', type to narrow)':''}</div><div class="tbw" style="max-height:320px;overflow:auto"><table class="tb" data-sort="off"><tr><th>Shipment</th><th>Invoice number</th><th>Route</th><th>PO numbers</th><th>Delivery to</th><th>Due</th><th></th></tr>${part.map(s=>`<tr><td><b>${esc(s.ref)}</b></td><td>${esc(shipInvL(s).join(', ')||'-')}</td><td>${esc(s.route)}</td><td>${esc(s.pos.join(', ')||'-')}</td><td>${esc(whCodeOf(s)||'-')}</td><td>${fmtS(s.due)}</td><td class="r"><button class="btn sm pri" data-act="rdPickSel" data-ref="${esc(s.ref)}">Select</button></td></tr>`).join('')}</table></div>`;
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
   if(a==='rdPick'){e.stopImmediatePropagation();if(!can('redirectreq')&&!can('redirect')){toast('Your role is not allowed to do this','bad');return}
-    openModal(`<div class="mh"><h2>Request a Redirect</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div><p class="mu" style="margin-bottom:8px">Choose the shipment. Next you will pick the new warehouse and the reason.</p><label class="f">Find a shipment<input id="rdq" class="in" autocomplete="off" placeholder="Shipment, PO, container, tracking, warehouse or route"></label><div id="rdpl">${rdPickRows('')}</div>`);return}
+    openModal(`<div class="mh"><h2>Request a Redirect</h2><button class="x" data-act="close" aria-label="Close">&times;</button></div><p class="mu" style="margin-bottom:8px">Choose the shipment. Next you will pick the new warehouse and the reason.</p><label class="f">Find a shipment<input id="rdq" class="in" autocomplete="off" placeholder="Shipment, invoice, PO, container, tracking, warehouse or route"></label><div id="rdpl">${rdPickRows('')}</div>`);return}
   if(a==='rdPickSel'){e.stopImmediatePropagation();const ref=t.dataset.ref;closeModal();redirectModal(ref);return}
 },true);
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='rdq'){const b=document.getElementById('rdpl');if(b)b.innerHTML=rdPickRows(e.target.value)}});
@@ -8533,12 +8551,12 @@ function viewScm(){
   const qf=(k,l,list)=>`<label class="row" style="gap:6px"><b>${l}</b><select class="in" style="width:auto" data-ch="sxQf" data-k="${k}"><option value="">All</option>${list.map(v=>`<option ${a[k]===v?'selected':''}>${esc(v)}</option>`).join('')}</select></label>`;
   const has=Object.values(a).some(Boolean)||S2.q;
   return pageHead('SCM Search','Find shipments by item, PO, invoice, shipment, HBL, container, shipper, consignee or project, with the delivery history of each item and PO.')+
-  `<div class="card scmp"><div class="scmph"><button class="linkbtn" data-act="sxToggle" aria-expanded="${S2.collapsed?'false':'true'}"><b>${S2.collapsed?'&#9656;':'&#9662;'} Advanced Search</b></button><span class="row" style="gap:8px">Saved search<select class="in" style="width:auto;min-width:160px" data-ch="sxSaved" aria-label="Saved search"><option value="">All shipments</option>${P.saved.map(s=>`<option ${S2.savedName===s.name?'selected':''}>${esc(s.name)}</option>`).join('')}</select>${S2.savedName?'<button class="btn sm" data-act="sxSavedDel">Delete</button>':''}</span></div>
+  `<div class="scmp"><div class="scmph"><button class="linkbtn" data-act="sxToggle" aria-expanded="${S2.collapsed?'false':'true'}"><b>${S2.collapsed?'&#9656;':'&#9662;'} Advanced Search</b></button><span class="row" style="gap:8px">Saved search<select class="in" style="width:auto;min-width:160px" data-ch="sxSaved" aria-label="Saved search"><option value="">All shipments</option>${P.saved.map(s=>`<option ${S2.savedName===s.name?'selected':''}>${esc(s.name)}</option>`).join('')}</select>${S2.savedName?'<button class="btn sm" data-act="sxSavedDel">Delete</button>':''}</span></div>
   ${S2.collapsed?'':`<div class="scmgrid">${shown.map(f=>scmFieldHTML(f[0],f[1],a,S2.q||'')).join('')}</div><div class="scmbar"><span class="mu sm">Fill any field, or several to narrow the search. Press Enter or Search.</span><span class="row" style="gap:6px"><button class="btn pri" data-act="sxGo">Search</button><button class="btn" data-act="sxReset">Reset</button><button class="btn" data-act="sxSaveOpen">Save…</button><details class="mnu"><summary class="btn">Add Fields &#9662;</summary><div class="mnuin">${hid.length?hid.map(f=>`<button class="mnui" data-act="sxFldAdd" data-k="${f[0]}">${f[1]}</button>`).join(''):'<span class="mu sm" style="padding:6px 10px;display:block">All fields are shown</span>'}</div></details></span></div>`}</div>
-  <div class="card scmr" style="padding:0"><div class="scmph"><b id="scmCount">Search Results <span class="mu" style="font-weight:400">${rows.length} result${rows.length===1?'':'s'}</span></b><span class="row" style="gap:8px"><button class="btn sm" data-act="sxCsv" ${rows.length?'':'disabled'}>Export CSV</button><button class="btn sm" data-act="sxXls" ${rows.length?'':'disabled'}>Export Excel</button></span></div>
+  <div class="scmr"><div class="scmph"><b id="scmCount">Search Results <span class="mu" style="font-weight:400">${rows.length} result${rows.length===1?'':'s'}</span></b><span class="row" style="gap:8px"><button class="btn sm" data-act="sxCsv" ${rows.length?'':'disabled'}>Export CSV</button><button class="btn sm" data-act="sxXls" ${rows.length?'':'disabled'}>Export Excel</button></span></div>
   <div class="scmtb"><details class="mnu"><summary><b>Actions</b> &#9662;</summary><div class="mnuin"><button class="mnui" data-act="sxCsv" ${rows.length?'':'disabled'}>Export CSV</button><button class="mnui" data-act="sxXls" ${rows.length?'':'disabled'}>Export Excel</button><button class="mnui" data-act="sxReset">Clear search</button></div></details><details class="mnu"><summary><b>View</b> &#9662;</summary><div class="mnuin"><button class="mnui" data-act="sxCols">Choose columns…</button><button class="mnui" data-act="sxColsReset">Reset columns</button>${[25,50,100].map(n=>`<button class="mnui" data-act="sxSize" data-n="${n}">${P.size===n?'&#10003; ':''}${n} rows per page</button>`).join('')}</div></details><span style="flex:1"></span><button class="btn sm" data-act="sxCols">&#9881; Columns (${cols.length} of ${SCM_ALL.length})</button></div>
   <div class="scmqf">${qf('sstatus','Status',ss)}${qf('status','Delivery',['Delivered','Not delivered'])}${qf('mode','Mode',modes)}</div>
-  <div class="scmscroll"><table class="tb scmt" id="scmTbl" data-sort="off"><tr>${cols.map(([k,l])=>`<th class="${k==='qty'?'r':''}"><button class="linkbtn" data-act="sxSort" data-k="${k}" aria-label="Sort by ${l}">${l}${S2.sort.k===k?(S2.sort.dir>0?' &#9650;':' &#9660;'):''}</button></th>`).join('')}</tr>${pg.map(r=>`<tr class="click" data-act="open" data-ref="${esc(r.ref)}">${cols.map(([k])=>`<td${k==='qty'?' class="r"':''}>${k==='ref'?'<b>'+esc(r.ref)+'</b>':esc(scmCell(r,k)||'')}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${cols.length}" class="empty">${has?'No shipments match.':'Type something to search, or leave it empty to see everything you can access.'}</td></tr>`}</table></div>
+  <div class="scmscroll"><table class="tb scmt" id="scmTbl" data-sort="off"><tr>${cols.map(([k,l])=>`<th class="${k==='qty'?'r':''}"><button class="linkbtn scmsort" data-act="sxSort" data-k="${k}" aria-label="Sort by ${l}">${l}${S2.sort.k===k?(S2.sort.dir>0?' &#9650;':' &#9660;'):''}</button></th>`).join('')}</tr>${pg.map(r=>`<tr class="click" data-act="open" data-ref="${esc(r.ref)}">${cols.map(([k])=>`<td${k==='qty'?' class="r"':''}>${k==='ref'?'<b>'+esc(r.ref)+'</b>':esc(scmCell(r,k)||'')}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${cols.length}" class="empty">${has?'No shipments match.':'Type something to search, or leave it empty to see everything you can access.'}</td></tr>`}</table></div>
   <div class="scmfoot"><small class="mu">Rows ${rows.length?(S2.page-1)*S2.size+1:0} to ${Math.min(S2.page*S2.size,rows.length)} of ${rows.length}. Delivered shipments show the actual delivery date. Others show the planned date, and the delivery as TBA.</small><span class="row" style="gap:6px"><button class="btn sm" data-act="sxPage" data-d="-1" ${S2.page<=1?'disabled':''}>Previous</button><span class="mu sm">Page ${S2.page} of ${pages}</span><button class="btn sm" data-act="sxPage" data-d="1" ${S2.page>=pages?'disabled':''}>Next</button></span></div></div>`;
 }
 function scmRead(){const S2=S.ui.scm;const a={};document.querySelectorAll('#view .scmf').forEach(el=>{const k=el.dataset.k;if(k==='q')S2.q=el.value.trim();else a[k]=el.value.trim()});const o=S2.adv||{};['sstatus','mode'].forEach(k=>{if(o[k])a[k]=o[k]});if(!document.querySelector('#view .scmf[data-k=status]')&&o.status)a.status=o.status;if(!document.querySelector('#view .scmf[data-k=wh]')&&o.wh)a.wh=o.wh;S2.adv=a;S2.page=1}
@@ -8582,6 +8600,72 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.c
 document.addEventListener('dragstart',e=>{const li=e.target.closest&&e.target.closest('#scmcl li');if(li){from=Number(li.dataset.i);try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(from))}catch(x){}}});
 document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('#scmcl li'))e.preventDefault()});
 document.addEventListener('drop',e=>{const li=e.target.closest&&e.target.closest('#scmcl li');if(!li||from==null)return;e.preventDefault();const to=Number(li.dataset.i),W=S.ui.scmCol;if(to>=1&&from>=1&&to!==from){const [m]=W.splice(from,1);W.splice(to,0,m);scmColsDraw()}from=null})}
+
+/* ===== b20: delivery slot capacity in pallets ===== */
+const slotCapOn=w=>!!w&&num(w.slotCap)>0;
+const slotCapOf=w=>num(w&&w.slotCap);
+const slotMaxOf=w=>num(w&&w.slotMax)>0?num(w.slotMax):99;
+function slotHolders(code,date,n){return S.slots.filter(r=>whKey(r.code)===whKey(code)&&slotHeld(r)&&(a=>a.date===date&&a.slot===n)(slotAt(r)))}
+function slotLoadOf(sh,w){
+  if(!sh)return 0;const p=palletsOf(sh);if(p>0)return p;
+  const t=normCtype(sh.f.ContainerType),per=TEU_PER[t]||0;if(!per)return 0;
+  const n=num(sh.f.Containers)||(sh.containers||[]).filter(Boolean).length||1;
+  return n*(per===1?(num(w&&w.slotP20)||10):(num(w&&w.slotP40)||20));
+}
+function slotLoadR(r){const w=whFind(r.code);return num(r.pallets)||slotLoadOf(getShip(r.ref),w)||slotCapOf(w)||1}
+function slPalletsNow(){const U=S.ui.sl,sh=U&&U.ship&&getShip(U.ship);if(!sh)return 0;const w=whFind(whCodeOf(sh));if(!slotCapOn(w))return 0;if(U.palletsFor===U.ship&&U.pallets!=='')return Math.round(Number(U.pallets))||0;return slotLoadOf(sh,w)}
+const slNeed=(sh,w)=>slotCapOn(w)?Math.min(slPalletsNow()||0,slotCapOf(w)):0;
+function slCapField(sh,w){
+  if(!slotCapOn(w))return '';const v=slPalletsNow(),known=slotLoadOf(sh,w)>0,mx=slotMaxOf(w);
+  return `<div class="slcap"><div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label class="f" style="margin:0;display:flex;flex-direction:column;gap:4px">Pallets in this load<input id="sl_pallets" class="in" inputmode="numeric" data-ch="slPal" value="${v||''}" style="width:100px"></label>${v&&v<=4?'<span class="pill chip">Small load</span>':''}<span class="mu sm">${known?'Taken from the shipment. Change it if the real load is different.':'Enter the pallets in this load (a 20ft container counts as '+(num(w.slotP20)||10)+', a 40ft as '+(num(w.slotP40)||20)+').'}</span></div><div class="mu sm" style="margin-top:4px">Each slot holds up to ${slotCapOf(w)} pallets${mx<99?' and '+mx+' loads':''}. Small loads can share a slot. Choose a slot with enough room.</div></div>`;
+}
+const slotCapBar=(c,mine)=>`<span class="capbar" title="${c.used} of ${c.cap} pallets used"><i style="width:${Math.min(100,c.used/c.cap*100)}%"></i>${mine?`<i class="me" style="width:${Math.max(0,Math.min(100-c.used/c.cap*100,mine/c.cap*100))}%"></i>`:''}</span>`;
+function slotCapCell(w,date,n,c,o,mgmt,has){
+  const hs=slotHolders(w.code,date,n),cls=r=>({Requested:'rq',Approved:'ap','Alternative proposed':'al'}[r.status]||'');
+  if(mgmt){
+    if(!hs.length)return `<button class="slot free${has(date,n)?' sel1':''}" data-act="${o.act||'dmSel'}" data-d="${date}" data-n="${n}" aria-pressed="${has(date,n)}">${has(date,n)?'Selected':'Free'}</button>`;
+    return `<div class="slot capc">${slotCapBar(c)}<small>${c.used}/${c.cap} pallets, ${c.loads} load${c.loads===1?'':'s'}</small>${hs.map(r=>`<button class="slot held ${cls(r)}${r.flag?' flag':''}" data-act="dmOpen" data-id="${r.id}"><b>${esc(r.ref)}</b> <small>${slotLoadR(r)}p, ${esc(slotEff(r))}${r.flag?', blocked':''}</small></button>`).join('')}</div>`;
+  }
+  if(c.k==='free'){const tg=has(date,n,'first')?'sel1':has(date,n,'second')?'sel2':'';return `<button class="slot free ${tg}" data-act="${o.act||'slPick'}" data-d="${date}" data-n="${n}">${tg==='sel1'?'First choice':tg==='sel2'?'Second choice':'Room for '+c.room}${slotCapBar(c,o.need)}</button>`}
+  const mine=o.myRef&&hs.some(r=>r.ref===o.myRef);
+  return `<span class="slot held${mine?' ap':''}" title="${esc(c.why)}">${mine?'<b>Your request</b>':c.why==='full'?'Full':esc(c.why.charAt(0).toUpperCase()+c.why.slice(1))}${slotCapBar(c)}</span>`;
+}
+function slotCapSettingsHTML(w,c,ok){
+  const d=ok?'':'disabled';
+  return `<div class="capset"><b>Slot capacity</b> <span class="mu sm">Optional. Leave pallets per slot empty to keep one delivery per slot.</span><div class="row" style="gap:14px;flex-wrap:wrap;margin-top:6px;align-items:flex-end"><label class="f">Pallets per slot<input class="in" data-cap="${esc(c)}" inputmode="numeric" value="${w.slotCap||''}" style="width:96px" ${d}></label><label class="f">Maximum loads per slot<input class="in" data-cmax="${esc(c)}" inputmode="numeric" value="${w.slotMax||''}" placeholder="No limit" style="width:110px" ${d}></label><label class="f">A 20ft container counts as (pallets)<input class="in" data-cp20="${esc(c)}" inputmode="numeric" value="${w.slotP20||10}" style="width:96px" ${d}></label><label class="f">A 40ft container counts as (pallets)<input class="in" data-cp40="${esc(c)}" inputmode="numeric" value="${w.slotP40||20}" style="width:96px" ${d}></label><label class="row" style="gap:6px"><input type="checkbox" data-cauto="${esc(c)}" ${w.slotAuto?'checked':''} ${d}> Approve automatically when the load fits</label></div></div>`;
+}
+function slotSettingsSave2(code,days,st){
+  const w=whFind(code);if(!w)return slotErr('Warehouse not found');
+  const g=a=>{const e=[...document.querySelectorAll('['+a+']')].find(x=>x.getAttribute(a)===code);return e};
+  const gv=a=>{const e=g(a);return e?String(e.value).trim():''},whole=(s,lo,hi)=>/^\d+$/.test(s)&&Number(s)>=lo&&Number(s)<=hi;
+  const cap=gv('data-cap'),mx=gv('data-cmax'),p20=gv('data-cp20')||'10',p40=gv('data-cp40')||'20',auto=!!(g('data-cauto')&&g('data-cauto').checked);
+  if(cap!==''&&!whole(cap,1,500))return slotErr('Pallets per slot must be a whole number from 1 to 500, or empty');
+  if(mx!==''&&!whole(mx,1,20))return slotErr('Maximum loads per slot must be a whole number from 1 to 20, or empty');
+  if(!whole(p20,1,100)||!whole(p40,1,100))return slotErr('Container sizes must be whole numbers of pallets (1 to 100)');
+  const r=slotSettingsSave(code,days,st);if(!r.ok)return r;
+  const before=[w.slotCap||0,w.slotMax||0,w.slotP20||10,w.slotP40||20,!!w.slotAuto].join('|');
+  w.slotCap=cap?Number(cap):0;w.slotMax=mx?Number(mx):0;w.slotP20=Number(p20);w.slotP40=Number(p40);w.slotAuto=!!(auto&&w.slotCap>0);
+  if([w.slotCap||0,w.slotMax||0,w.slotP20,w.slotP40,!!w.slotAuto].join('|')!==before)audit('Slot capacity changed',w.code,w.slotCap?w.slotCap+' pallets per slot'+(w.slotMax?', max '+w.slotMax+' loads':'')+(w.slotAuto?', automatic approval':''):'off (one delivery per slot)');
+  return {ok:true,msg:w.code+': slot settings saved'+(w.slotCap?'. Capacity '+w.slotCap+' pallets per slot':'')};
+}
+{const b0=slotBook;slotBook=function(){const r=b0.apply(this,arguments);try{
+  if(r&&r.ok&&r.r){const rec=r.r,w=whFind(rec.code);
+    if(slotCapOn(w)&&w.slotAuto&&rec.status==='Requested'&&!rec.flag){rec.status='Approved';rec.decision={by:'Automatic',on:S.today,reason:'The load fits the slot capacity'};slotLog(rec,'Approved automatically (fits the slot capacity)');
+      slotMail(rec.by,'Delivery slot approved: '+rec.ref+', '+slotWhen(w,rec.date,rec.slot),'Your delivery slot request '+rec.id+' is approved automatically because the load fits the slot capacity.\n\n'+slotText(rec),'Slot approved');
+      audit('Slot approved',rec.ref,'automatic, '+slotWhen(w,rec.date,rec.slot)+' ('+rec.id+')');r.msg=rec.ref+': slot approved automatically for '+slotWhen(w,rec.date,rec.slot)+'.'}}
+}catch(e){}return r}}
+/* warehouse team: other slots that day where this request could be combined */
+{const m0=slotModal;slotModal=function(id){m0.apply(this,arguments);try{
+  const r=slotFind(id),w=r&&whFind(r.code);if(!r||!slotCapOn(w)||!slotCanManage(r.code)||slotEff(r)!=='Requested')return;
+  const need=slotLoadR(r),opts=[];for(let n=1;n<=SLOTS_N;n++){if(n===r.slot)continue;const c=slotCell(w,r.date,n,need);if(c.k==='free'&&c.loads>0&&c.room>=Math.min(need,c.cap))opts.push({n,c})}
+  const mb=document.querySelector('#modal .mbox .row.sec');if(!mb)return;
+  mb.insertAdjacentHTML('beforebegin',`<div class="note" id="cpMove" style="margin-top:10px"><b>Load: ${need} pallet${need===1?'':'s'}.</b> ${opts.length?'Other slots that day that already have loads and enough room (a proposal is sent to the requester):<div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">'+opts.map(o=>`<button class="btn sm" data-act="cpMove" data-id="${esc(id)}" data-n="${o.n}">Move into ${esc(slotLabel(w,o.n).split(' to ')[0])} (room for ${o.c.room})</button>`).join('')+'</div>':'No other slot that day has loads with room for this one.'}</div>`);
+}catch(e){}}}
+document.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('[data-act=cpMove]');if(!t)return;e.stopImmediatePropagation();
+  const r=slotFind(t.dataset.id);if(!r)return;const res=slotPropose(r.id,r.date,Number(t.dataset.n),'Combined with other loads to use the slot fully');toast(res.msg,res.ok?'':'bad');if(res.ok){closeModal();render()}
+},true);
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.ch==='slPal'){const U=S.ui.sl;U.pallets=t.value;U.palletsFor=U.ship;render()}});
 
 const pickupCol=()=>colx('Pickup vs plan',sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '-';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?'<span class="ok-t">'+(d===0?'On time':(-d)+' day(s) early')+'</span>':'<span class="late-t">'+d+' day(s) late</span>'},sh=>{if(!sh.f.PickupActual||!sh.f.PickupPlanned)return '';const d=diffDays(sh.f.PickupActual,sh.f.PickupPlanned);return d<=0?(d===0?'On time':(-d)+' early'):d+' late'});
 const pickupDatesCol=()=>colx('Pickup planned / actual',sh=>fmtS(sh.f.PickupPlanned)+' / '+fmtS(sh.f.PickupActual),sh=>(sh.f.PickupPlanned||'')+' / '+(sh.f.PickupActual||''));
@@ -8989,7 +9073,7 @@ document.addEventListener('click',e=>{
      render();break}
    case 'slClear':{slCollect();S.ui.sl[d.m]=null;render();break}
    case 'slWeek':{slCollect();const U=S.ui.sl,sh=getShip(U.ship),w=sh&&whFind(whCodeOf(sh));if(!w)break;const cur=slBookWeek();U.week=Number(d.d)===0?weekStart(whLocal(w).date):addDays(cur,Number(d.d));render();break}
-   case 'slSubmit':{slCollect();const U=S.ui.sl,r=slotBook(U.ship,U.first,U.second,{vehicle:U.vehicle.trim(),driver:U.driver.trim(),phone:U.phone.trim(),note:U.note.trim()});if(!r.ok){toast(r.msg,'bad');break}
+   case 'slSubmit':{slCollect();const U=S.ui.sl,r=slotBook(U.ship,U.first,U.second,{vehicle:U.vehicle.trim(),driver:U.driver.trim(),phone:U.phone.trim(),note:U.note.trim(),pallets:slPalletsNow()});if(!r.ok){toast(r.msg,'bad');break}
      Object.assign(U,{tab:'my',f:'All',ship:'',week:'',first:null,second:null,pick:'first',vehicle:'',driver:'',phone:'',note:''});render();toast(r.msg);break}
    case 'slOpen':slotModal(d.id);break;
    case 'slAccept':{const r=slotAccept(d.id);closeModal();render();toast(r.msg,r.ok?'':'bad');break}
@@ -9018,7 +9102,7 @@ document.addEventListener('click',e=>{
      else{const mode=(document.querySelector('input[name=bk_mode]:checked')||{}).value,slots=mode==='some'?[...document.querySelectorAll('[data-bks]:checked')].map(e=>Number(e.dataset.bks)):[1,2,3,4,5,6,7,8];r=slotBlockAdd(code,val('bk_from'),val('bk_to')||val('bk_from'),slots,reason,note)}
      if(!r.ok){toast(r.msg,'bad');break}S.ui.dm.sel=[];closeModal();render();toast(r.msg);break}
    case 'dmUnblock':{const r=slotBlockRemove(d.id);render();toast(r.msg,r.ok?'':'bad');break}
-   case 'dmSaveSettings':{const days=[...document.querySelectorAll('[data-sd]')].filter(e=>e.dataset.sd===d.c&&e.checked).map(e=>Number(e.dataset.i)),st=[...document.querySelectorAll('[data-st]')].find(e=>e.dataset.st===d.c).value,r=slotSettingsSave(d.c,days,st);render();toast(r.msg,r.ok?'':'bad');break}
+   case 'dmSaveSettings':{const days=[...document.querySelectorAll('[data-sd]')].filter(e=>e.dataset.sd===d.c&&e.checked).map(e=>Number(e.dataset.i)),st=[...document.querySelectorAll('[data-st]')].find(e=>e.dataset.st===d.c).value,r=slotSettingsSave2(d.c,days,st);render();toast(r.msg,r.ok?'':'bad');break}
    case 'perStep':{const P=S.ui.per,dir=Number(d.d);
      if(P.kind==='year')P.y+=dir;
      else if(P.kind==='quarter'){let q=P.q+dir,y=P.y;if(q<1){q=4;y--}if(q>4){q=1;y++}P.q=q;P.y=y}
