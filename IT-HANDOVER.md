@@ -34,6 +34,8 @@
 
 ## 3c. Recent features IT should know about
 
+- **Shipment window tabs and access (26 Dec):** access items `tab_items`, `tab_docs`, `tab_msgs`, `tab_freight` (module "Shipment window tabs" on the Role access page). Migration flag `settings.permV7` grants the defaults once; the partner roles get them from `defaultPartnerAccess` and `defaultPexecAccess`. Track and Trace range is `S.ui.ttr` (90, 180, 365 or 0 for all).
+
 - **Carrier-added shipments** (Carrier Updates): carriers can add a shipment that is not listed; it carries a temporary `NEW-` ID and "Pending verification" until logistics completes Entity, Movement Type, Shipment Type and item details. Switch and To/CC list: Administration, Finance and payment, Carrier-added Shipments.
 - **Container types, TEU and pallets** on the Control Tower; **overdue tiles** on Carrier Updates and Milestones; the **slot booking pop-up** replaces the Book a Slot tab.
 - **Redirects:** the "Redirects: request a redirect" access item decides who sees the request buttons (default on for External Logistics Partner, Partner Executive and Warehouse Team).

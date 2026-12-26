@@ -1,5 +1,13 @@
 # Change log
 
+## 26 Dec 2026 (Track and Trace time range, compact results, shipment window tabs)
+
+- **Track and Trace shows the last 90 days by default.** A "Show shipments from" selector offers Last 90 days, Last 180 days, Last 1 year and All. The date used is the delivered date for delivered shipments, otherwise the due date. A line under the search shows the count and, when older matches exist, an "N older matches, show all" link. The choice is kept for the next search.
+- **Compact result cards (about 100 px instead of about 190 px):** ID, chips, route and "Matched" tag on the first row; timeline, PO numbers, tracking, container and delivery slot on the second, with the three buttons at the right (below on narrower screens). Several POs show the first one with a "+N" suffix (hover for the full list).
+- **Fixed:** a second, duplicate movement chip (IB, OB, TO) that appeared after the shipment ID on result cards.
+- **Shipment window now has tabs, so the first page is short:** Summary (milestone graph, milestones, customs and free time, History, shipment facts and details, Complete history, Add remark), Items in this shipment, Shipment documents, Messages and Freight documents (confidential, shown with a lock). The freight invoice block, the freight documents and quote approvals moved to the Freight documents tab; the items table moved to its own tab; the shipment documents list and checklist moved to Shipment documents.
+- **Administration, Role access:** a new "Shipment window tabs" group with four access items (Items, Shipment documents, Messages, Freight documents). Summary is always shown. Defaults: Items, Shipment documents and Messages for every role; Freight documents for roles that already have freight cost, invoice, freight audit or settings access, and for Carrier Partner (own invoices only). External Logistics Partner, Partner Executive, Logistics Executive, Associate, Warehouse Lead and Warehouse Team do not get the Freight documents tab until it is switched on. A tab a role cannot see also cannot be opened by link.
+
 ## 25 Dec 2026 (slot capacity and tidy-ups)
 
 - **Delivery slots can be filled by pallets, so one pallet no longer blocks a whole slot.** Set per warehouse in Delivery Management, Slot Settings: **pallets per slot**, **maximum loads per slot**, what a **20ft and a 40ft container count as** (10 and 20 pallets by default) and an optional **automatic approval when the load fits**. Leave pallets per slot empty to keep one delivery per slot, exactly as before.
